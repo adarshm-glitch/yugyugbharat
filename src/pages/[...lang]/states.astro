@@ -22,6 +22,15 @@ type State = { then?: { from: number; to: number; hi: string; en: string; own?: 
 // What the land was at each census: [words, 1 when it was not yet a state of its own].
 const past = (s: State) => data.years.map((y) => { const t = s.then?.find((t) => t.from <= y && y <= t.to); return t ? [t[lang], t.own ? 0 : 1] : null; });
 const rows = data.states.map((s, i) => ({ past: past(s as State), guess: data.years.map((y) => +!!(s as State).estimated?.includes(y)), n: s[lang], india: i === data.states.length - 1, literacy: s.literacy, population: s.population, me: s.en === 'Uttar Pradesh' }));
+// Every row is in its place before the script runs: the last census, literacy, highest first.
+const last = data.years.length - 1;
+let tall = 0;
+const first = new Map(rows.filter((r) => r.literacy[last] !== null).sort((a, b) => b.literacy[last]! - a.literacy[last]!).map((r) => {
+  const words = r.past[last]?.[0] ?? '';
+  const h = words ? 2.75 : 2;
+  tall += h;
+  return [r.n, { words, style: `--at:${tall - h};--h:${h};--w:${r.literacy[last]}%` }];
+}));
 ---
 <Page lang={lang} path="/states/" title={t.states} description={t.statesDescription} picture="states">
   <div class="sheet" data-race data-years={JSON.stringify(data.years)} data-unit-literacy={w.lit} data-unit-population={w.pop} data-play={w.play} data-stop={w.stop} data-guess={w.guess} data-tiny={w.tiny}>
@@ -37,11 +46,11 @@ const rows = data.states.map((s, i) => ({ past: past(s as State), guess: data.ye
     <label class="sr" for="year">{w.year}</label>
     <input id="year" type="range" min="0" max={data.years.length - 1} step="1" value={data.years.length - 1} />
     <p class="ticks num" aria-hidden="true">{data.years.map((y) => <span>{y}</span>)}</p>
-    <p class="key"><i></i><span>{w.key}</span><b class="num"></b></p>
-    <ol>
+    <p class="key off"><i></i><span>{w.key}</span><b class="num"></b></p>
+    <ol style={`--tall:${tall}`}>
       {rows.map((r) => (
-        <li class:list={{ india: r.india }} data-literacy={JSON.stringify(r.literacy)} data-population={JSON.stringify(r.population)} data-past={JSON.stringify(r.past)} data-guess={JSON.stringify(r.guess)}>
-          <button type="button" aria-pressed={r.me ? 'true' : 'false'}><i></i><span class="n">{r.n}<small></small></span><b class="num"></b></button>
+        <li class:list={{ india: r.india }} style={first.get(r.n)?.style} hidden={!first.has(r.n)} data-literacy={JSON.stringify(r.literacy)} data-population={JSON.stringify(r.population)} data-past={JSON.stringify(r.past)} data-guess={JSON.stringify(r.guess)}>
+          <button type="button" aria-pressed={r.me ? 'true' : 'false'}><i></i><span class="n">{r.n}<small>{first.get(r.n)?.words}</small></span><b class="num">{r.literacy[last]}%</b></button>
         </li>
       ))}
     </ol>
@@ -68,7 +77,9 @@ const rows = data.states.map((s, i) => ({ past: past(s as State), guess: data.ye
   #year { width: 100%; height: 2.5rem; margin: 0.25rem 0 0; accent-color: var(--wires); }
   .ticks { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--mut); }
   ol { list-style: none; position: relative; height: calc(var(--tall, 72) * 1rem); margin: 1rem 0; }
-  li { position: absolute; inset: 0 0 auto 0; height: calc(var(--h, 2) * 1rem); transform: translateY(calc(var(--at, 0) * 1rem)); }
+  /* Opaque, so that a row passing another hides it: two lines of words never mix. */
+  li { position: absolute; inset: 0 0 auto 0; background: var(--bg); height: calc(var(--h, 2) * 1rem); transform: translateY(calc(var(--at, 0) * 1rem)); }
+  li:has([aria-pressed='true']) { z-index: 1; }
   li[hidden] { display: block; visibility: hidden; opacity: 0; }
   li button { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: 100%; height: calc(100% - 3px); padding: 0 0.6rem; border: 0; background: none; color: inherit; font: inherit; font-size: 0.9375rem; line-height: 1.1; text-align: start; cursor: pointer; }
   li i { position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); background-color: color-mix(in oklab, var(--wires) 30%, var(--bg)); border-radius: 0 4px 4px 0; }
