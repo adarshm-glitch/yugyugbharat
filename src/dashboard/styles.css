@@ -264,4 +264,4 @@ body{margin:0;background:var(--color-bg);padding:0 16px 40px;-webkit-text-size-a
 @container (min-width:700px){.bi-tabs button small{font-size:.8125rem}.bb-nav.n9{grid-template-columns:repeat(9,minmax(0,1fr))}}
 @container (min-width:700px){.bi-r>summary{grid-template-columns:minmax(0,15em) minmax(0,1fr) 8.5em}.bi-r .v{flex-wrap:wrap;white-space:normal;text-align:end}.bi-r .v.w{display:block}}
 @container (max-width:350px){.bi-nm b{font-size:1.125rem}}
-.bb-s+.bi-g{margin-top:18px}
+.bb[data-sp]>*+*{margin-top:22px}
