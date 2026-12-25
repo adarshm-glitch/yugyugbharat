@@ -7,15 +7,24 @@ export const getStaticPaths = bothLanguages;
 const { lang } = Astro.props;
 const t = text[lang];
 const w = {
-  hi: { literacy: 'साक्षरता', population: 'जनसंख्या', lit: '100 में से इतने साक्षर', pop: 'करोड़ लोग', year: 'जनगणना का वर्ष', play: 'दौड़ आरंभ करें', stop: 'रोकें', tap: 'किसी राज्य को छुइए, वह पूरी दौड़ में अलग रंग में दिखेगा।',
-    note: 'सीमाएँ 2011 वाली हैं और पुराने वर्ष उसी के अनुसार बाँटे गए हैं। जिस वर्ष का अंक नहीं मिला, उस वर्ष वह राज्य दौड़ में नहीं है। 2011 के पश्चात जनगणना नहीं हुई।', source: 'स्रोत' },
-  en: { literacy: 'Literacy', population: 'Population', lit: 'in 100 can read and write', pop: 'crore people', year: 'Census year', play: 'Run the race', stop: 'Stop', tap: 'Tap a state to keep it coloured through the race.',
-    note: 'States have their 2011 borders, and earlier years are divided the same way. A state with no figure for a year is left out of that year. There has been no census since 2011.', source: 'Source' },
+  hi: { literacy: 'साक्षरता', population: 'जनसंख्या', lit: '100 में से इतने साक्षर', pop: 'करोड़ लोग', tiny: '< 0.01', year: 'जनगणना का वर्ष', play: 'दौड़ आरंभ करें', stop: 'रोकें', tap: 'किसी राज्य को छुइए, वह पूरी दौड़ में अलग रंग में दिखेगा।',
+    key: 'धारीदार पट्टी: उस वर्ष यह इस रूप में अलग राज्य नहीं था', guess: 'अनुमान, जनगणना नहीं हुई', borders: 'पुराने वर्ष और नए राज्य',
+    notes: ['1951 में झारखंड, छत्तीसगढ़ अथवा हरियाणा नहीं थे। जनगणना विभाग ने पुराने वर्षों की जनसंख्या 2011 की सीमाओं के अनुसार फिर से जोड़ी है। इसलिए 1951 का झारखंड वही भूभाग है जो 2011 में झारखंड था, और उस वर्ष के बिहार में वह नहीं गिना गया।',
+      'साक्षरता के अंक भी 2011 वाले राज्यों के नाम से छपे हैं, पर वह तालिका यह नहीं बताती कि पुराने वर्षों की सीमाएँ कैसे मिलाई गईं। 1971 तक 5 वर्ष और उससे बड़े लोग गिने गए, 1981 से 7 वर्ष और उससे बड़े।',
+      'तेलंगाना 2014 में और लद्दाख 2019 में बना, इसलिए यहाँ वे आंध्र प्रदेश और जम्मू-कश्मीर के साथ हैं। जिस वर्ष का अंक नहीं मिला, उस वर्ष वह राज्य दौड़ में नहीं है। 2011 के पश्चात की जनगणना अभी पूरी नहीं हुई।'], source: 'स्रोत' },
+  en: { literacy: 'Literacy', population: 'Population', lit: 'in 100 can read and write', pop: 'crore people', tiny: '< 0.01', year: 'Census year', play: 'Run the race', stop: 'Stop', tap: 'Tap a state to keep it coloured through the race.',
+    key: 'Striped bar: not yet a state of its own in this form', guess: 'an estimate, no census held', borders: 'Old years, new states',
+    notes: ['In 1951 there was no Jharkhand, Chhattisgarh or Haryana. The Census office has added up the population of earlier years again within the borders of 2011. So Jharkhand in 1951 is the same land that was Jharkhand in 2011, and it is not counted in Bihar for that year.',
+      'Literacy is also printed under the states of 2011, but that table does not say how it matched the old borders. Up to 1971 it covers people aged 5 and over, from 1981 people aged 7 and over.',
+      'Telangana was formed in 2014 and Ladakh in 2019, so here they are part of Andhra Pradesh and of Jammu and Kashmir. A state with no figure for a year is left out of that year. The census after 2011 is not finished yet.'], source: 'Sources' },
 }[lang];
-const rows = data.states.map((s, i) => ({ n: s[lang], india: i === data.states.length - 1, literacy: s.literacy, population: s.population, me: s.en === 'Uttar Pradesh' }));
+type State = { then?: { from: number; to: number; hi: string; en: string; own?: boolean }[]; estimated?: number[] };
+// What the land was at each census: [words, 1 when it was not yet a state of its own].
+const past = (s: State) => data.years.map((y) => { const t = s.then?.find((t) => t.from <= y && y <= t.to); return t ? [t[lang], t.own ? 0 : 1] : null; });
+const rows = data.states.map((s, i) => ({ past: past(s as State), guess: data.years.map((y) => +!!(s as State).estimated?.includes(y)), n: s[lang], india: i === data.states.length - 1, literacy: s.literacy, population: s.population, me: s.en === 'Uttar Pradesh' }));
 ---
 <Page lang={lang} path="/states/" title={t.states} description={t.statesDescription} picture="states">
-  <div class="sheet" data-race data-years={JSON.stringify(data.years)} data-unit-literacy={w.lit} data-unit-population={w.pop} data-play={w.play} data-stop={w.stop}>
+  <div class="sheet" data-race data-years={JSON.stringify(data.years)} data-unit-literacy={w.lit} data-unit-population={w.pop} data-play={w.play} data-stop={w.stop} data-guess={w.guess} data-tiny={w.tiny}>
     <h1 class="title">{t.states}</h1>
     <p class="lead">{t.statesPlain}</p>
     <div class="set">
@@ -28,16 +37,18 @@ const rows = data.states.map((s, i) => ({ n: s[lang], india: i === data.states.l
     <label class="sr" for="year">{w.year}</label>
     <input id="year" type="range" min="0" max={data.years.length - 1} step="1" value={data.years.length - 1} />
     <p class="ticks num" aria-hidden="true">{data.years.map((y) => <span>{y}</span>)}</p>
+    <p class="key"><i></i><span>{w.key}</span><b class="num"></b></p>
     <ol>
       {rows.map((r) => (
-        <li class:list={{ india: r.india }} data-literacy={JSON.stringify(r.literacy)} data-population={JSON.stringify(r.population)}>
-          <button type="button" aria-pressed={r.me ? 'true' : 'false'}><i></i><span class="n">{r.n}</span><b class="num"></b></button>
+        <li class:list={{ india: r.india }} data-literacy={JSON.stringify(r.literacy)} data-population={JSON.stringify(r.population)} data-past={JSON.stringify(r.past)} data-guess={JSON.stringify(r.guess)}>
+          <button type="button" aria-pressed={r.me ? 'true' : 'false'}><i></i><span class="n">{r.n}<small></small></span><b class="num"></b></button>
         </li>
       ))}
     </ol>
     <p class="quiet">{w.tap}</p>
-    <p class="quiet">{w.note}</p>
-    <p class="quiet">{w.source}: <a href={data.source.url}>{data.source[lang]}</a></p>
+    <h2>{w.borders}</h2>
+    {w.notes.map((n) => <p class="quiet">{n}</p>)}
+    <p class="quiet">{w.source}: {data.sources.map((s, i) => <>{i > 0 && ', '}<a href={s.url}>{s[lang]}</a></>)}</p>
   </div>
 </Page>
 <style>
@@ -56,16 +67,24 @@ const rows = data.states.map((s, i) => ({ n: s[lang], india: i === data.states.l
   .unit { color: var(--mut); }
   #year { width: 100%; height: 2.5rem; margin: 0.25rem 0 0; accent-color: var(--wires); }
   .ticks { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--mut); }
-  ol { list-style: none; position: relative; height: calc(var(--rows, 36) * 2rem); margin: 1rem 0; }
-  li { position: absolute; inset: 0 0 auto 0; height: 2rem; transform: translateY(calc(var(--at, 0) * 2rem)); }
+  ol { list-style: none; position: relative; height: calc(var(--tall, 72) * 1rem); margin: 1rem 0; }
+  li { position: absolute; inset: 0 0 auto 0; height: calc(var(--h, 2) * 1rem); transform: translateY(calc(var(--at, 0) * 1rem)); }
   li[hidden] { display: block; visibility: hidden; opacity: 0; }
-  li button { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: 100%; height: calc(2rem - 3px); padding: 0 0.6rem; border: 0; background: none; color: inherit; font: inherit; font-size: 0.9375rem; line-height: 1.1; text-align: start; cursor: pointer; }
-  li i { position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); background: color-mix(in oklab, var(--wires) 30%, var(--bg)); border-radius: 0 4px 4px 0; }
+  li button { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: 100%; height: calc(100% - 3px); padding: 0 0.6rem; border: 0; background: none; color: inherit; font: inherit; font-size: 0.9375rem; line-height: 1.1; text-align: start; cursor: pointer; }
+  li i { position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); background-color: color-mix(in oklab, var(--wires) 30%, var(--bg)); border-radius: 0 4px 4px 0; }
   li .n, li b { position: relative; }
   li b { font-weight: 650; }
-  li button[aria-pressed='true'] i { background: color-mix(in oklab, var(--people) 55%, var(--bg)); }
+  li button[aria-pressed='true'] i { background-color: color-mix(in oklab, var(--people) 55%, var(--bg)); }
   li button[aria-pressed='true'] .n, .india .n { font-weight: 750; }
-  .india i { background: color-mix(in oklab, var(--ink) 26%, var(--bg)); }
+  li.india i { background-color: color-mix(in oklab, var(--ink) 26%, var(--bg)); }
+  li.past i, .key i { background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in oklab, var(--bg) 70%, transparent) 5px 8px); }
+  small { display: block; font-size: 0.75rem; line-height: 1.25; font-weight: 450; color: color-mix(in oklab, var(--ink) 78%, var(--bg)); }
+  small:empty { display: none; }
+  .key { display: flex; align-items: center; gap: 0.5rem; margin: 0.9rem 0 0; font-size: 0.875rem; line-height: 1.35; }
+  .key i { flex: none; width: 1.75rem; height: 1rem; border-radius: 3px; background-color: color-mix(in oklab, var(--wires) 45%, var(--bg)); }
+  .key b { margin-inline-start: auto; }
+  .key.off { visibility: hidden; }
+  h2 { font-size: 1.125rem; margin: 1.75rem 0 0; }
   .quiet { max-width: 62ch; margin-top: 0.3rem; }
   @media (prefers-reduced-motion: no-preference) {
     li { transition: transform 0.9s cubic-bezier(0.3, 0, 0.2, 1), opacity 0.4s; }
@@ -82,6 +101,7 @@ const rows = data.states.map((s, i) => ({ n: s[lang], india: i === data.states.l
   const rows = [...list.querySelectorAll('li')].map((li) => ({
     li, b: li.querySelector('b')!, india: li.classList.contains('india'),
     literacy: JSON.parse(li.dataset.literacy!) as (number | null)[], population: JSON.parse(li.dataset.population!) as (number | null)[],
+    past: JSON.parse(li.dataset.past!) as ([string, number] | null)[], guess: JSON.parse(li.dataset.guess!) as number[], small: li.querySelector('small')!,
   }));
   const what = () => root.querySelector<HTMLInputElement>('[name=what]:checked')!.value as 'literacy' | 'population';
   const draw = () => {
@@ -90,15 +110,29 @@ const rows = data.states.map((s, i) => ({ n: s[lang], india: i === data.states.l
     // The whole country would dwarf every state, so it runs only in the literacy race.
     const on = rows.filter((r) => r[k][i] !== null && !(k === 'population' && r.india)).sort((a, b) => b[k][i]! - a[k][i]!);
     const top = k === 'literacy' ? 100 : Math.max(...rows.filter((r) => !r.india).flatMap((r) => r.population.map((v) => v ?? 0)));
+    let tall = 0;
+    let count = 0;
+    on.forEach((r) => {
+      const past = r.past[i];
+      const words = [past?.[0], k === 'population' && r.guess[i] ? root.dataset.guess : ''].filter(Boolean).join(', ');
+      const h = words ? 2.75 : 2;
+      r.small.textContent = words;
+      r.li.classList.toggle('past', !!past?.[1]);
+      r.li.style.setProperty('--at', String(tall));
+      r.li.style.setProperty('--h', String(h));
+      tall += h;
+      count += past?.[1] ?? 0;
+    });
     rows.forEach((r) => {
       const at = on.indexOf(r);
       r.li.hidden = at < 0;
       if (at < 0) return;
-      r.li.style.setProperty('--at', String(at));
       r.li.style.setProperty('--w', `${(r[k][i]! / top) * 100}%`);
-      r.b.textContent = k === 'literacy' ? `${number(r[k][i]!, 1)}%` : number(r[k][i]!, 2);
+      r.b.textContent = k === 'literacy' ? `${number(r[k][i]!, 1)}%` : r[k][i]! < 0.01 ? root.dataset.tiny! : number(r[k][i]!, 2);
     });
-    list.style.setProperty('--rows', String(on.length));
+    list.style.setProperty('--tall', String(tall));
+    root.querySelector('.key')!.classList.toggle('off', !count);
+    root.querySelector('.key b')!.textContent = String(count);
     root.querySelector('.year output')!.textContent = String(years[i]);
     root.querySelector('.unit')!.textContent = k === 'literacy' ? root.dataset.unitLiteracy! : root.dataset.unitPopulation!;
     slide.setAttribute('aria-valuetext', String(years[i]));
