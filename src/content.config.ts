@@ -41,7 +41,11 @@ const topics = defineCollection({
       icon: z.string(),
       /** The series drawn on the first page; the first one if left out. */
       headline: z.string().optional(),
+      /** One of the six chapters in src/lib/chapters.ts; it gives the topic its colour. */
+      chapter: z.enum(['people', 'purse', 'earth', 'wires', 'motion', 'pride']),
+      /** The memorable name, the plain words for what is inside, and the one line that sums it up. */
       name: both,
+      plain: both,
       line: both,
       series: z.array(series).min(1),
     })

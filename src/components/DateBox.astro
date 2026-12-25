@@ -1,0 +1,32 @@
+---
+// The date field of "In My Time". On the first page it sends the date along in the part of the address that never leaves the phone.
+import { text, to, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; label: string }
+const { lang, label } = Astro.props;
+const t = text[lang];
+---
+<form class="datebox" action={to(lang, '/since/')} method="get" data-since>
+  <label for="day">{label}</label>
+  <span><input id="day" type="date" min="1900-01-01" required /><button type="submit">{t.go}</button></span>
+</form>
+<style>
+  form { display: grid; gap: 0.35rem; }
+  label { font-weight: 600; }
+  span { display: flex; gap: 0.5rem; }
+  input, button { font: inherit; font-weight: 600; min-height: 3rem; border-radius: 6px; }
+  input { flex: 1 1 10rem; min-width: 0; max-width: 18rem; padding: 0 0.8rem; border: 2px solid var(--ink); background: var(--panel); color: var(--ink); }
+  button { flex: none; padding: 0 1.2rem; border: 0; background: var(--ink); color: var(--bg); cursor: pointer; }
+  button:hover { text-decoration: underline; }
+</style>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-since]').forEach((form) => {
+    const input = form.querySelector('input')!;
+    input.max = new Date().toLocaleDateString('en-CA');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const here = document.querySelector('[data-story]');
+      if (here) here.dispatchEvent(new CustomEvent('day', { detail: input.value }));
+      else location.href = `${form.getAttribute('action')}#${input.value}`;
+    });
+  });
+</script>

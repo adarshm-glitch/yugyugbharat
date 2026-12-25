@@ -1,117 +1,107 @@
 ---
-import { getCollection } from 'astro:content';
+import DateBox from '../../components/DateBox.astro';
 import Icon from '../../components/Icon.astro';
 import Mark from '../../components/Mark.astro';
 import Ruler from '../../components/Ruler.astro';
+import Weave from '../../components/Weave.astro';
 import Page from '../../layouts/Page.astro';
-import { at, DECADES, number, say, scale, shapes, type Point } from '../../lib/chart';
 import { bothLanguages, text, to } from '../../lib/i18n';
-import today from '../../../public/data/today.json';
+import { TABS, tile } from '../../lib/today';
 export const getStaticPaths = bothLanguages;
 const { lang } = Astro.props;
 const t = text[lang];
-const topics = (await getCollection('topics')).map((x) => x.data).sort((a, b) => a.order - b.order);
-const lanes = topics.map((topic) => {
-  const s = topic.series.find((q) => q.id === topic.headline) ?? topic.series[0]!;
-  const pts = s.points as Point[];
-  const { y } = scale(pts, Math.max(...pts.map((p) => p[2])));
-  return { topic, s, pts, y, first: pts[0]!, last: pts[pts.length - 1]!, ...shapes(pts, y) };
-});
-const tabs = [
-  ['bharat', 'india', '#b4540d', 'भारत', 'India'],
-  ['inv', 'factory', '#0d7a60', 'निवेश', 'Invest'],
-  ['gov', 'gavel', '#6a4bd2', 'शासन', 'Govern'],
-  ['infra', 'road', '#1c6acb', 'इंफ्रा', 'Infra'],
-  ['tech', 'cpu', '#bd3a76', 'तकनीक', 'Tech'],
-] as const;
-const projects = number(today.projects.length + today.pending.length, 0);
 ---
 <Page lang={lang} path="/" description={t.description} picture="home" home>
-  <div class="sheet head">
-    <h1><Mark lang={lang} /></h1>
-    <p class="lead">{t.tagline}</p>
+  <div class="doors">
+    <a class="door then" href={to(lang, '/yug/')}>
+      <h1><Mark lang={lang} /></h1>
+      <div class="sub"><p><b>{t.historyPlain}</b><span>{t.historyLine}</span></p><em>{t.open}<Icon name="next" /></em></div>
+      <div class="cloth"><Weave /><Ruler bleed /></div>
+    </a>
+    <section class="door now" aria-labelledby="now">
+      <a class="head" href={to(lang, '/today/')}>
+        <h2 id="now">{t.todayTitle}</h2>
+        <div class="sub"><p><b>{t.todayPlain}</b><span>{t.todayLine}</span></p><em>{t.open}<Icon name="next" /></em></div>
+      </a>
+      <nav aria-label={t.todayTitle}>
+        {TABS.map((tab) => {
+          const x = tile(tab, lang);
+          return (
+            <a href={`${to(lang, '/today/')}#${tab.id}`} style={`--t:${tab.colour}`}>
+              <Icon name={tab.icon} />
+              <span class="n"><b>{tab.name[lang]}</b><small>{tab.plain[lang]}</small></span>
+              <span class="v num"><b>{x.value}</b><small>{x.label}</small></span>
+            </a>
+          );
+        })}
+      </nav>
+    </section>
   </div>
 
-  <section class="cloth" aria-label={t.topics}>
-    <Ruler up bleed />
-    <div class="lanes">
-      <svg class="warp" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        {DECADES.filter((_, i) => i % 2 === 0).map((d) => <rect x={at(d)} y="0" width={at(d + 10) - at(d)} height="100" />)}
-      </svg>
-      {lanes.map(({ topic, s, pts, y, first, last, fill, fillBroken, solid, broken, known }) => (
-        <a href={to(lang, `/topics/${topic.id}/`)} style={`--dye:var(--${topic.id})`}>
-          <span class="who"><Icon name={topic.icon} /><b>{topic.name[lang]}</b><small>{s.name[lang]}</small><Icon name="next" /></span>
-          <span class="tn num"><span>{say(first[2], s.decimals, /^[%₹]/.test(s.unit[lang]) ? s.unit[lang] : '').trim()}</span><strong>{say(last[2], s.decimals, s.unit[lang])}</strong></span>
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            {s.shape === 'dots'
-              ? pts.map((p) => <rect class="fill" x={at(p[0]) - 0.7} width="1.4" y={y(p[2])} height={100 - y(p[2])} />)
-              : <>
-                  <path class:list={['fill', { faint: s.gaps }]} d={fill + fillBroken} />
-                  <path class="one" d={solid} /><path class="one gap" d={broken} />
-                  <path class="dot" d={known.map(([x, py]) => `M${x} ${py}h0`).join('')} />
-                </>}
-          </svg>
-        </a>
-      ))}
-    </div>
-    <Ruler bleed />
-  </section>
-  <div class="sheet"><p class="quiet tap">{t.pick}</p></div>
-
-  <section class="sheet now" aria-labelledby="now">
-    <h2 id="now"><a href={to(lang, '/today/')}>{t.todayTitle}</a></h2>
-    <p>{t.todayLine(projects)}</p>
-    <nav aria-label={t.todayTitle}>
-      {tabs.map(([id, icon, colour, hi, en]) => (
-        <a href={`${to(lang, '/today/')}#${id}`} style={`--t:${colour}`}><Icon name={icon} /><span>{lang === 'hi' ? hi : en}</span></a>
-      ))}
-    </nav>
-  </section>
+  <div class="sheet more">
+    <section class="mine" aria-labelledby="mine">
+      <h2 id="mine"><Icon name="date" /><a href={to(lang, '/since/')}>{t.since}</a></h2>
+      <p>{t.sincePlain}</p>
+      <DateBox lang={lang} label={t.date} />
+    </section>
+    <a class="small" href={to(lang, '/states/')}><Icon name="race" /><span><b>{t.states}</b><small>{t.statesPlain}</small></span></a>
+    <a class="small" href={to(lang, '/guess/')}><Icon name="guess" /><span><b>{t.guess}</b><small>{t.guessPlain}</small></span></a>
+  </div>
 </Page>
 
 <style>
-  .head { padding: 0.5rem 0 1.5rem; }
-  h1 { font-size: clamp(3.4rem, 1.2rem + 10.6vw, 7.5rem); line-height: 1.05; font-weight: 400; margin-inline-start: -0.03em; }
+  .doors { display: grid; gap: 0; }
+  .door { text-decoration: none; padding-inline: max(1rem, env(safe-area-inset-left)); }
+  .sub { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.75rem; }
+  .sub em { flex: none; display: inline-flex; align-items: center; gap: 0.15rem; min-height: 2.25rem; padding: 0 0.5rem 0 0.85rem; border-radius: 6px; background: var(--ink); color: var(--bg); font-style: normal; font-weight: 650; }
+  .now .sub em { background: #e9ecf8; color: #161a3a; }
+  .door p { display: grid; line-height: 1.4; }
+  .door p span { opacity: 0.8; }
+  h1, .now h2 { font-size: clamp(3.1rem, 1.1rem + 10vw, 5.5rem); line-height: 1.05; font-weight: 400; margin-inline-start: -0.03em; }
   h1 :global(.en) { font-size: 0.82em; letter-spacing: -0.02em; }
-  .lead { margin-top: 0.35rem; }
-  .cloth { width: min(100%, 72rem); margin-inline: auto; }
-  .lanes { position: relative; }
-  .warp { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .warp rect { fill: var(--band); }
-  .lanes a { position: relative; display: grid; padding-top: 0.75rem; text-decoration: none; border-bottom: 2px solid var(--dye); }
-  .who, .tn { padding-inline: max(1rem, env(safe-area-inset-left)); display: flex; align-items: center; }
-  .who { gap: 0.5rem; }
-  .who b { font-family: var(--display); font-size: 1.5rem; line-height: 1.2; font-weight: 700; }
-  .who small { font-size: 0.875rem; color: var(--mut); margin-inline-start: 0.1rem; line-height: 1.25; }
-  .who :global(.icon:first-child) { color: var(--dye); font-size: 1.2rem; }
-  .who :global(.icon:last-child) { margin-inline-start: auto; color: var(--mut); }
-  .tn { justify-content: space-between; align-items: baseline; }
-  .tn span { font-size: 1rem; color: var(--ink); }
-  .tn strong { font-size: 1.375rem; line-height: 1.3; font-weight: 720; }
-  .lanes a > svg { width: 100%; height: clamp(4rem, 3rem + 5vw, 6.5rem); margin-top: 0.35rem; }
-  .lanes a path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
-  .lanes a .fill { fill: var(--dye); opacity: 0.82; }
-  .lanes a path.faint { opacity: 0.45; }
-  .one { stroke: var(--dye); stroke-width: 2.5; }
-  .lanes a .gap { stroke-dasharray: 1 6; }
-  .dot { stroke: var(--dye); stroke-width: 8; }
-  .lanes a:hover { background: color-mix(in oklab, var(--dye) 9%, transparent); }
-  .lanes a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-  .lanes a:focus-visible { outline-offset: -3px; }
-  .tap { margin-top: 0.75rem; }
+  .then { display: grid; padding-bottom: 0.75rem; }
+  .then:hover h1, .now .head:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+  .cloth { margin: 0.75rem calc(-1 * max(1rem, env(safe-area-inset-left))) 0; }
+  .cloth :global(.weave) { height: clamp(11rem, 26svh, 17rem); }
   @media (prefers-reduced-motion: no-preference) {
-    /* Once, on opening: the years run from 1950 to now across all six bands. */
-    .lanes a > svg { animation: years 1.5s cubic-bezier(0.3, 0, 0.2, 1) both; }
-    @keyframes years { from { clip-path: inset(-10px 100% 0 0); } to { clip-path: inset(-10px -10px 0 0); } }
+    /* Once, on opening: the years run from 1950 to now across all six threads. */
+    .cloth :global(.weave) { animation: years 1.5s cubic-bezier(0.3, 0, 0.2, 1) both; }
+    @keyframes years { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
   }
-  .now { margin-top: 3.5rem; }
-  .now h2 { font-family: var(--display); font-size: 2.25rem; line-height: 1.2; }
-  .now h2 a { text-decoration: none; }
-  .now h2 a:hover { text-decoration: underline; }
-  .now p { margin: 0.2rem 0 1rem; max-width: 50ch; }
-  .now nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; border-radius: 8px; overflow: hidden; }
-  .now nav a { background: var(--t); color: #fff; min-height: 4.75rem; display: grid; place-content: center; justify-items: center; gap: 0.35rem; text-decoration: none; font-weight: 650; font-size: 0.9375rem; line-height: 1.2; text-align: center; }
-  .now nav a:hover span { text-decoration: underline; }
-  .now nav a:focus-visible { outline-color: #fff; outline-offset: -4px; }
-  .now nav :global(.icon) { font-size: 1.3rem; }
+  .now { background: #161a3a; color: #e9ecf8; padding-block: 1.1rem 1.25rem; }
+  .now h2 { font-family: var(--display); font-weight: 700; font-size: clamp(2.6rem, 1rem + 8vw, 4.6rem); }
+  .now .head { display: block; text-decoration: none; }
+  .now nav { display: grid; gap: 3px; margin-top: 0.9rem; }
+  .now nav a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.75rem; min-height: 3.5rem; padding: 0.4rem 0.9rem; background: var(--t); color: #fff; text-decoration: none; border-radius: 5px; }
+  .now nav a:hover .n b { text-decoration: underline; }
+  .now a:focus-visible { outline-color: #fff; }
+  .now nav :global(.icon) { font-size: 1.35rem; }
+  .n, .v { display: grid; line-height: 1.25; }
+  .n b { font-size: 1.1875rem; font-weight: 700; }
+  .n small, .v small { font-size: 0.8125rem; }
+  .v { text-align: end; }
+  .v b { font-size: 1.125rem; font-weight: 680; }
+
+  .more { display: grid; gap: 0.75rem; margin-top: 2.5rem; }
+  .mine { padding: 1.1rem 1rem 1.25rem; background: var(--panel); border-radius: 8px; border: 1px solid var(--line); display: grid; gap: 0.3rem; }
+  .mine h2 { display: flex; align-items: center; gap: 0.6rem; font-family: var(--display); font-size: 2rem; line-height: 1.2; }
+  .mine h2 a { text-decoration: none; }
+  .mine h2 :global(.icon) { font-size: 1.5rem; color: var(--people); }
+  .mine p { margin-bottom: 0.6rem; }
+  .small { display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
+  .small span { display: grid; }
+  .small b { font-family: var(--display); font-size: 1.5rem; line-height: 1.2; }
+  .small small { font-size: 0.9375rem; line-height: 1.35; }
+  .small :global(.icon) { font-size: 1.5rem; color: var(--wires); }
+  .small:last-child :global(.icon) { color: var(--pride); }
+  .small:hover b { text-decoration: underline; }
+  @media (min-width: 60rem) {
+    .doors { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; width: min(100% - 2rem, 72rem); margin-inline: auto; align-items: start; }
+    .then { padding: 1.25rem 0 0; }
+    .cloth { margin: 1rem 0 0; }
+    .cloth :global(.weave) { height: 20.5rem; }
+    .now { border-radius: 10px; padding: 1.25rem 1.5rem 1.5rem; }
+    .more { grid-template-columns: 1.35fr 1fr 1fr; align-items: stretch; }
+    .small { align-content: center; }
+  }
 </style>

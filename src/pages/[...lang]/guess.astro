@@ -1,0 +1,155 @@
+---
+import Page from '../../layouts/Page.astro';
+import { bothLanguages, text, to } from '../../lib/i18n';
+import { eventList, guessData } from '../../lib/play';
+export const getStaticPaths = bothLanguages;
+const { lang } = Astro.props;
+const t = text[lang];
+const data = JSON.stringify({ series: await guessData(lang), events: eventList(lang) }).replaceAll('<', '\\u003c');
+const w = {
+  hi: { slide: 'पट्टी सरकाइए', tell: 'यही मेरा उत्तर है', next: 'अगला प्रश्न', again: 'फिर खेलें' },
+  en: { slide: 'Move the slider', tell: 'That is my answer', next: 'Next question', again: 'Play again' },
+}[lang];
+---
+<Page lang={lang} path="/guess/" title={t.guess} description={t.guessDescription} picture="guess">
+  <div class="sheet" data-game data-lang={lang} data-topics={to(lang, '/topics/')}>
+    <h1 class="title">{t.guess}</h1>
+    <p class="lead">{t.guessPlain}</p>
+    <ol class="dots" aria-hidden="true">{Array.from({ length: 7 }, () => <li></li>)}</ol>
+    <div class="play">
+      <p class="q"><span></span><b></b></p>
+      <output class="now num" for="guess"></output>
+      <label class="sr" for="guess">{w.slide}</label>
+      <input id="guess" type="range" min="0" max="100" value="50" step="any" />
+      <p class="ends num"><span></span><span></span></p>
+      <div class="answer" aria-live="polite"></div>
+      <button type="button" data-tell={w.tell} data-next={w.next}>{w.tell}</button>
+    </div>
+    <div class="end" hidden>
+      <p class="score num"></p>
+      <p class="word"></p>
+      <button type="button">{w.again}</button>
+    </div>
+  </div>
+  <script type="application/json" id="play" set:html={data} />
+</Page>
+<style>
+  .title { margin-top: 1rem; color: var(--pride); }
+  .dots { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 1.25rem 0 1.5rem; max-width: 40rem; }
+  .dots :global(li) { height: 10px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .dots :global(li)::before { content: ''; display: block; height: 100%; width: var(--got, 0%); background: var(--pride); }
+  .dots :global(li.on) { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .play { max-width: 40rem; --dye: var(--pride); }
+  .q { display: grid; gap: 0.15rem; align-content: end; min-height: 5.6rem; line-height: 1.35; }
+  .q span { font-size: 1.5rem; font-weight: 650; text-wrap: balance; }
+  .q b { font-size: 1.125rem; font-weight: 500; }
+  .now { display: block; font-size: 2.5rem; line-height: 1.3; font-weight: 720; margin-top: 1rem; color: var(--dye); }
+  input { width: 100%; height: 3rem; margin: 0.25rem 0 0; accent-color: var(--dye); cursor: grab; }
+  .ends { display: flex; justify-content: space-between; font-size: 0.875rem; color: var(--mut); }
+  .answer { min-height: 13rem; margin-top: 0.75rem; }
+  .answer :global(p) { font-size: 1.1875rem; line-height: 1.4; }
+  .answer :global(b) { font-weight: 720; }
+  .answer :global(svg) { width: 100%; height: 6.5rem; margin-top: 0.5rem; background: var(--band); overflow: visible; }
+  .answer :global(path) { fill: var(--dye); opacity: 0.85; }
+  .answer :global(line) { stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .answer :global(a) { display: inline-block; padding: 0.5rem 0; font-weight: 600; }
+  button { font: inherit; font-weight: 650; min-height: 3.25rem; padding: 0 1.5rem; border: 0; border-radius: 6px; background: var(--ink); color: var(--bg); cursor: pointer; margin-top: 0.5rem; }
+  button:hover { text-decoration: underline; }
+  .score { font-size: clamp(4rem, 3rem + 8vw, 7rem); line-height: 1; font-weight: 760; color: var(--pride); }
+  .score :global(small) { font-size: 1.25rem; font-weight: 550; color: var(--mut); }
+  .word { font-size: 1.375rem; margin: 0.4rem 0 1rem; }
+</style>
+<script>
+  import { at, ceil, say } from '../../lib/chart';
+  interface Line { t: string; id: string; c: string; name: string; unit: string; d: number; max: number; p: [number, string, number][] }
+  type Ask = { about: string; text: string; low: number; high: number; right: number; show: (v: number) => string; answer: string; dye: string; more: string };
+  const root = document.querySelector<HTMLElement>('[data-game]')!;
+  const hi = root.dataset.lang === 'hi';
+  const data = JSON.parse(document.getElementById('play')!.textContent!) as { series: Line[]; events: [string, string][] };
+  const $ = <T extends HTMLElement>(q: string) => root.querySelector<T>(q)!;
+  const range = $<HTMLInputElement>('input');
+  const button = $<HTMLButtonElement>('.play button');
+  const any = <T,>(list: T[]) => list[Math.floor(Math.random() * list.length)]!;
+  const mix = <T,>(list: T[]) => list.map((x) => [Math.random(), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+
+  const howMuch = (l: Line): Ask => {
+    const [x, label, v] = any(l.p.filter((_, i) => i % Math.max(1, Math.floor(l.p.length / 14)) === 0 || i === l.p.length - 1));
+    const top = l.max || ceil(Math.max(...l.p.map((p) => p[2])) * 1.15);
+    const show = (n: number) => say(n, l.d, l.unit);
+    const peak = Math.max(...l.p.map((p) => p[2]));
+    const area = `M${at(l.p[0]![0])} 100L${l.p.map((p) => `${at(p[0])} ${(100 - (p[2] / peak) * 94).toFixed(1)}`).join('L')}L${at(l.p.at(-1)![0])} 100Z`;
+    return {
+      about: l.name, text: hi ? `${label} में यह अंक क्या था?` : `What was it in ${label}?`,
+      low: 0, high: top, right: v, show, dye: `var(--${l.c})`,
+      answer: hi ? `ठीक उत्तर <b>${show(v)}</b>` : `The answer is <b>${show(v)}</b>`,
+      more: `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${area}"/><line x1="${at(x)}" x2="${at(x)}" y1="0" y2="100"/></svg><a href="${root.dataset.topics}${l.t}/#${l.id}">${hi ? 'पूरी कहानी' : 'The full story'}</a>`,
+    };
+  };
+  const whichYear = ([day, what]: [string, string]): Ask => ({
+    about: what, text: hi ? 'यह किस वर्ष की बात है?' : 'Which year was this?',
+    low: 1950, high: 2026, right: +day.slice(0, 4), show: (n) => String(Math.round(n)), dye: 'var(--pride)',
+    answer: hi ? `ठीक उत्तर <b>${day.slice(0, 4)}</b>` : `The answer is <b>${day.slice(0, 4)}</b>`, more: '',
+  });
+
+  let asks: Ask[] = [];
+  let turn = 0;
+  let told = false;
+  let total = 0;
+  const ask = () => {
+    const a = asks[turn]!;
+    told = false;
+    $('.play').style.setProperty('--dye', a.dye);
+    $('.q span').textContent = a.about;
+    $('.q b').textContent = a.text;
+    range.min = String(a.low);
+    range.max = String(a.high);
+    range.value = String((a.low + a.high) / 2);
+    range.disabled = false;
+    $('.now').textContent = a.show(+range.value);
+    const [from, end] = root.querySelectorAll('.ends span');
+    from!.textContent = a.show(a.low);
+    end!.textContent = a.show(a.high);
+    $('.answer').innerHTML = '';
+    button.textContent = button.dataset.tell!;
+    root.querySelectorAll('.dots li').forEach((li, i) => li.classList.toggle('on', i === turn));
+  };
+  const tell = () => {
+    const a = asks[turn]!;
+    const off = Math.abs(+range.value - a.right) / (a.high - a.low);
+    const got = Math.round(Math.max(0, 1 - off * 2.5) * 100);
+    told = true;
+    total += got;
+    range.disabled = true;
+    $('.answer').innerHTML = `<p>${a.answer}</p><p>${hi ? `आपको 100 में से ${got} अंक मिले` : `You score ${got} out of 100`}</p>${a.more}`;
+    root.querySelectorAll<HTMLElement>('.dots li')[turn]!.style.setProperty('--got', `${got}%`);
+    button.textContent = button.dataset.next!;
+  };
+  const start = () => {
+    const lines = mix(data.series).slice(0, 5).map(howMuch);
+    const days = mix(data.events).slice(0, 2).map(whichYear);
+    asks = [lines[0]!, lines[1]!, days[0]!, lines[2]!, lines[3]!, days[1]!, lines[4]!];
+    turn = total = 0;
+    root.querySelectorAll<HTMLElement>('.dots li').forEach((li) => li.style.removeProperty('--got'));
+    $('.play').hidden = false;
+    $('.end').hidden = true;
+    ask();
+  };
+  const finish = () => {
+    $('.play').hidden = true;
+    $('.end').hidden = false;
+    root.querySelectorAll('.dots li').forEach((li) => li.classList.remove('on'));
+    $('.score').innerHTML = `${total}<small> / 700</small>`;
+    const words = hi
+      ? ['एक बार “युग युग भारत” की परिक्रमा कीजिए, फिर लौटिए।', 'अच्छा अनुमान। अगली बार और निकट पहुँचेंगे।', 'बहुत बढ़िया, देश को आप भली-भाँति जानते हैं।', 'अद्भुत! आपको तो पढ़ाना चाहिए।']
+      : ['Take a walk through Yug Yug Bharat, then come back.', 'Good guessing. Even closer next time.', 'Very good, you know the country’s pulse.', 'Superb! You could teach this.'];
+    $('.word').textContent = words[total < 280 ? 0 : total < 430 ? 1 : total < 580 ? 2 : 3]!;
+  };
+  range.addEventListener('input', () => ($('.now').textContent = asks[turn]!.show(+range.value)));
+  button.addEventListener('click', () => {
+    if (!told) tell();
+    else if (++turn < asks.length) ask();
+    else finish();
+  });
+  $('.end button').addEventListener('click', start);
+  start();
+</script>

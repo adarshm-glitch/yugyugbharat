@@ -1,35 +1,47 @@
 ---
-import { getCollection } from 'astro:content';
 import Chart from '../../../components/Chart.astro';
+import Icon from '../../../components/Icon.astro';
 import Topics from '../../../components/Topics.astro';
 import Page from '../../../layouts/Page.astro';
-import { bothLanguages, text } from '../../../lib/i18n';
+import { allTopics, dye } from '../../../lib/chapters';
+import { bothLanguages, text, to } from '../../../lib/i18n';
 export async function getStaticPaths() {
-  const topics = await getCollection('topics');
+  const topics = await allTopics();
   return bothLanguages().flatMap(({ params, props }) =>
-    topics.map(({ data }) => ({ params: { ...params, topic: data.id }, props: { ...props, topic: data } })),
+    topics.map((data, i) => ({ params: { ...params, topic: data.id }, props: { ...props, topic: data, next: topics[(i + 1) % topics.length]! } })),
   );
 }
-const { lang, topic } = Astro.props;
+const { lang, topic, next } = Astro.props;
+const t = text[lang];
 ---
-<Page lang={lang} path={`/topics/${topic.id}/`} title={topic.name[lang]} description={topic.line[lang]} picture={topic.id}>
-  <div class="sheet" style={`--dye:var(--${topic.id})`}>
+<Page lang={lang} path={`/topics/${topic.id}/`} title={topic.name[lang]} description={`${topic.plain[lang]}: ${topic.line[lang]}`} picture={topic.id}>
+  <div class="sheet" style={dye(topic)}>
     <Topics lang={lang} current={topic.id} />
     <div class="intro">
       <h1 class="title">{topic.name[lang]}</h1>
+      <p class="plain">{topic.plain[lang]}</p>
       <p class="lead">{topic.line[lang]}</p>
-      <p class="quiet hint">{text[lang].touch}</p>
+      <p class="quiet hint">{t.touch}</p>
     </div>
     <div class="charts">
       {topic.series.map((s) => <Chart series={s} topic={topic.id} lang={lang} />)}
     </div>
+    <a class="on" href={to(lang, `/topics/${next.id}/`)} style={dye(next)}><Icon name={next.icon} /><span><small>{t.nextTopic}</small><b>{next.name[lang]}</b></span><Icon name="next" /></a>
   </div>
 </Page>
 <style>
-  .intro { margin: 1.75rem 0 2.25rem; display: grid; gap: 0.4rem; }
+  .intro { margin: 1.75rem 0 2.25rem; display: grid; gap: 0.35rem; }
   .title { color: var(--dye); }
+  .plain { font-weight: 600; }
   .hint { margin-top: 0.2rem; }
   .charts { display: grid; gap: 3.25rem 3.5rem; }
+  .on { display: flex; align-items: center; gap: 0.8rem; margin-top: 3.5rem; padding: 0.9rem 1rem; border-radius: 6px; background: var(--dye); color: light-dark(#fff, #0d1024); text-decoration: none; }
+  .on span { display: grid; }
+  .on b { font-family: var(--display); font-size: 1.5rem; line-height: 1.2; }
+  .on small { font-size: 0.875rem; line-height: 1.3; }
+  .on :global(.icon) { font-size: 1.35rem; }
+  .on :global(.icon:last-child) { margin-inline-start: auto; }
+  .on:hover b { text-decoration: underline; }
   @media (min-width: 60rem) {
     .charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .charts > :global(:first-child) { grid-column: 1 / -1; }

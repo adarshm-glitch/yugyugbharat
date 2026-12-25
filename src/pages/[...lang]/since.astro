@@ -1,0 +1,260 @@
+---
+import DateBox from '../../components/DateBox.astro';
+import Ruler from '../../components/Ruler.astro';
+import Weave from '../../components/Weave.astro';
+import Page from '../../layouts/Page.astro';
+import { bothLanguages, text, to } from '../../lib/i18n';
+import { counts, eventList, sinceData } from '../../lib/play';
+export const getStaticPaths = bothLanguages;
+const { lang } = Astro.props;
+const t = text[lang];
+const data = JSON.stringify({ series: await sinceData(lang), events: eventList(lang), counts: await counts() }).replaceAll('<', '\\u003c');
+const w = {
+  hi: {
+    kinds: ['जन्म', 'विवाह', 'पहला कार्य-दिवस', 'कोई और दिन'], what: 'यह तिथि किस दिन की है?', private: 'यह तिथि आपके फ़ोन में ही रहती है, कहीं भेजी नहीं जाती।',
+    example: 'कोई तिथि लिखिए, अथवा इनमें से किसी वर्ष को देखिए', changed: 'तब और अब', saw: 'इस बीच देश में', events: 'स्मरणीय दिन', share: 'चित्र भेजें',
+    note: '“तब” के साथ वह वर्ष लिखा है, जिसका सबसे निकट का अंक मिला। गिनती आपकी तिथि के पश्चात के वर्षों की है।',
+  },
+  en: {
+    kinds: ['Birth', 'Wedding', 'First day at work', 'Another day'], what: 'What is this date?', private: 'The date stays on your phone. It is not sent anywhere.',
+    example: 'Enter a date, or look at one of these years', changed: 'Then and now', saw: 'In the years between', events: 'The big days', share: 'Share as a picture',
+    note: 'The year beside each “then” is the nearest one with a figure. Counts cover the years after your date.',
+  },
+}[lang];
+---
+<Page lang={lang} path="/since/" title={t.since} description={t.sinceDescription} picture="since">
+  <div class="sheet" data-story data-lang={lang} data-topics={to(lang, '/topics/')} data-site={t.site}>
+    <h1 class="title">{t.since}</h1>
+    <p class="lead">{t.sincePlain}</p>
+
+    <fieldset class="kinds"><legend>{w.what}</legend>{w.kinds.map((k, i) => <label><input type="radio" name="kind" value={i} checked={i === 0} /><span>{k}</span></label>)}</fieldset>
+    <DateBox lang={lang} label={t.date} />
+    <p class="quiet">{w.private}</p>
+    <div class="try"><p>{w.example}</p><p class="num">{['1955-08-15', '1983-06-25', '1991-07-24', '2000-01-01'].map((d) => <button type="button" data-day={d}>{d.slice(0, 4)}</button>)}</p></div>
+
+    <div class="story" hidden>
+      <section class="top" aria-live="polite">
+        <p class="weekday"></p>
+        <p class="big num"></p>
+        <p class="part"></p>
+      </section>
+      <div class="cloth"><div class="pair"><Weave /><i></i></div><Ruler bleed /></div>
+      <p class="hundred num"><span class="hy"></span><strong></strong></p>
+
+      <h2>{w.changed}</h2>
+      <div class="cards"></div>
+      <h2>{w.saw}</h2>
+      <ul class="counts num"></ul>
+      <h2>{w.events}</h2>
+      <ol class="events num"></ol>
+      <button class="share" type="button">{w.share}</button>
+      <p class="quiet">{w.note}</p>
+    </div>
+  </div>
+  <script type="application/json" id="play" set:html={data} />
+</Page>
+<style>
+  .title { margin-top: 1rem; }
+  .lead { margin: 0.2rem 0 1.25rem; }
+  .kinds { border: 0; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .kinds legend { font-weight: 600; margin-bottom: 0.35rem; padding: 0; }
+  .kinds label { position: relative; }
+  .kinds input { position: absolute; opacity: 0; inset: 0; }
+  .kinds span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.9rem; border: 2px solid var(--line); border-radius: 6px; background: var(--panel); font-weight: 600; }
+  .kinds input:checked + span { background: var(--people); border-color: var(--people); color: light-dark(#fff, #0d1024); }
+  .kinds input:focus-visible + span { outline: 3px solid var(--motion); outline-offset: 2px; }
+  .quiet { margin-top: 0.5rem; max-width: 62ch; }
+  .try { margin-top: 1.5rem; }
+  .try .num { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+  button { font: inherit; font-weight: 600; min-height: 2.75rem; padding: 0 1rem; border-radius: 6px; border: 2px solid var(--ink); background: none; color: inherit; cursor: pointer; }
+  button:hover { background: var(--band); }
+  .story { margin-top: 2.5rem; }
+  .weekday { font-weight: 600; }
+  .big { font-family: var(--display); font-weight: 700; font-size: clamp(2.5rem, 1.6rem + 5vw, 4.5rem); line-height: 1.1; color: var(--people); }
+  .part { font-size: 1.1875rem; line-height: 1.45; margin-top: 0.25rem; }
+  .cloth { margin: 1.25rem calc(50% - 50vw) 0; }
+  .pair { position: relative; }
+  .pair :global(.weave) { height: clamp(8rem, 5rem + 12vw, 14rem); }
+  .pair i { position: absolute; inset: 0 auto 0 0; width: var(--at, 0%); background: color-mix(in oklab, var(--bg) 78%, transparent); border-right: 3px solid var(--ink); }
+  .hundred { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: 1.75rem; padding: 0.9rem 1rem; background: var(--purse); color: light-dark(#fff, #0d1024); border-radius: 8px; line-height: 1.3; }
+  .hundred b { font-size: 1.375rem; }
+  .hundred strong { font-size: 2.25rem; line-height: 1; }
+  h2 { font-family: var(--display); font-size: 2rem; line-height: 1.2; margin: 2.5rem 0 0.75rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.2rem), 1fr)); gap: 3px; }
+  .cards :global(a) { display: grid; grid-template-rows: 1fr auto auto; gap: 0.3rem; padding: 0.7rem 0.75rem 0; background: var(--panel); border-top: 4px solid var(--dye); text-decoration: none; min-width: 0; }
+  .cards :global(a:hover .n) { text-decoration: underline; }
+  .cards :global(.n) { font-weight: 600; line-height: 1.3; }
+  .cards :global(.n small) { font-weight: 450; color: var(--mut); font-size: 0.8125rem; }
+  .cards :global(.v) { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.4rem; }
+  .cards :global(.v span) { display: grid; line-height: 1.15; }
+  .cards :global(.v span:last-child) { text-align: end; }
+  .cards :global(.v small) { font-size: 0.75rem; color: var(--mut); }
+  .cards :global(.v b) { font-size: 1rem; }
+  .cards :global(.v span:last-child b) { font-size: 1.25rem; }
+  .cards :global(.long b) { font-size: 0.875rem; }
+  .cards :global(.long span:last-child b) { font-size: 1rem; }
+  .cards :global(svg) { width: calc(100% + 1.5rem); margin-inline: -0.75rem; height: 3rem; }
+  .cards :global(path) { fill: var(--dye); opacity: 0.25; }
+  .cards :global(path.on) { opacity: 0.85; }
+  .counts { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.2rem), 1fr)); gap: 1rem 1.25rem; }
+  .counts :global(b) { display: block; font-size: 2.5rem; line-height: 1.05; font-weight: 720; }
+  .counts :global(span) { line-height: 1.35; display: block; }
+  .events { list-style: none; border-inline-start: 3px solid var(--people); padding-inline-start: 1rem; }
+  .events :global(li) { position: relative; padding: 0.45rem 0; line-height: 1.4; }
+  .events :global(li)::before { content: ''; position: absolute; left: calc(-1rem - 7.5px); top: 0.85rem; width: 12px; height: 12px; border-radius: 50%; background: var(--people); border: 2px solid var(--bg); }
+  .events :global(b) { font-weight: 700; }
+  .events :global(small) { color: var(--mut); font-size: 0.875rem; }
+  .share { margin-top: 2rem; min-height: 3.25rem; background: var(--ink); color: var(--bg); padding-inline: 1.4rem; }
+  .share:hover { background: var(--ink); text-decoration: underline; }
+  @media (min-width: 48rem) { .events { columns: 2; column-gap: 3rem; } .events :global(li) { break-inside: avoid; } }
+</style>
+<script>
+  import { at, number, say } from '../../lib/chart';
+  interface Line { t: string; id: string; c: string; name: string; unit: string; d: number; p: [number, string, number][] }
+  const root = document.querySelector<HTMLElement>('[data-story]')!;
+  const hi = root.dataset.lang === 'hi';
+  const { series, events, counts } = JSON.parse(document.getElementById('play')!.textContent!) as {
+    series: Line[]; events: [string, string][];
+    counts: { elections: number[]; states: string[]; satellites: [number, number][]; medals: [number, number][]; heritage: [number, number][]; hundred: [number, number][] };
+  };
+  const $ = <T extends HTMLElement>(q: string) => root.querySelector<T>(q)!;
+  const DAY = 86400000;
+  const utc = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
+  const today = new Date().toLocaleDateString('en-CA');
+  const locale = hi ? 'hi-IN-u-nu-latn' : 'en-IN';
+  const kind = () => +root.querySelector<HTMLInputElement>('[name=kind]:checked')!.value;
+  const near = (p: Line['p'], y: number) => p.reduce((a, b) => (Math.abs(b[0] - y) < Math.abs(a[0] - y) ? b : a));
+  const plain = (l: Line, v: number) => say(v, l.d, /^[%₹]/.test(l.unit) ? l.unit : '').trim();
+  const small = (l: Line) => (/^%/.test(l.unit) ? l.unit.replace(/^%\s*/, '') : l.unit === '₹' ? '' : l.unit);
+  /** Whole years between two days, as a birthday counts them. */
+  const years = (a: string, b: string) => +b.slice(0, 4) - +a.slice(0, 4) - (b.slice(5) < a.slice(5) ? 1 : 0);
+
+  const spark = (l: Line, y: number) => {
+    const top = Math.max(...l.p.map((p) => p[2])) || 1;
+    const pt = (p: Line['p'][number]) => `${at(p[0])} ${(100 - (p[2] / top) * 96).toFixed(1)}`;
+    const area = (list: Line['p']) => (list.length < 2 ? '' : `<path class="on" d="M${at(list[0]![0])} 100L${list.map(pt).join('L')}L${at(list.at(-1)![0])} 100Z"/>`);
+    const now = near(l.p, y);
+    return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${area(l.p).replace(' class="on"', '')}${area(l.p.filter((p) => p[0] >= now[0]))}</svg>`;
+  };
+
+  let day = '';
+  const tell = (iso: string) => {
+    if (!/^\d{4}-\d\d-\d\d$/.test(iso) || Number.isNaN(utc(iso)) || iso > today || iso < '1900-01-01') return;
+    day = iso;
+    const y = +iso.slice(0, 4);
+    const k = kind();
+    const gone = Math.round((utc(today) - utc(iso)) / DAY);
+    const d = new Date(utc(iso));
+    root.querySelector<HTMLInputElement>('#day')!.value = iso;
+    $('.weekday').textContent = d.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    $('.big').textContent = hi ? `${number(gone, 0)} दिन` : `${number(gone, 0)} days`;
+    const republic = utc('1950-01-26');
+    const part = Math.min(100, ((utc(today) - utc(iso)) / (utc(today) - republic)) * 100);
+    const p = number(part, part < 10 ? 1 : 0);
+    $('.part').textContent =
+      iso <= '1950-01-26'
+        ? hi ? 'यह तिथि हमारे गणतंत्र से भी पुरानी है। पूरी यात्रा इसके पश्चात की है।' : 'This date is older than the republic itself. The whole journey came after it.'
+        : hi ? `गणतंत्र की ${p}% यात्रा ${['आपने देखी है', 'आपके विवाह के पश्चात की है', 'आपके कार्यारंभ के पश्चात की है', 'इस दिन के पश्चात की है'][k]}।` : `${p}% of the republic’s journey has happened ${['in your lifetime', 'since your wedding', 'since your first day at work', 'since this day'][k]}.`;
+    $('.pair').style.setProperty('--at', `${Math.max(0, at(y + (d.getUTCMonth() + 0.5) / 12))}%`);
+
+    const h = counts.hundred.reduce((a, b) => (Math.abs(b[0] - y) < Math.abs(a[0] - y) ? b : a));
+    const h1 = counts.hundred.at(-1)!;
+    $('.hy').textContent = hi ? `जो ${h[0]} में ₹100 में आता था, आज` : `What cost ₹100 in ${h[0]} now costs`;
+    $('.hundred strong').textContent = `₹${number((100 * h1[1]) / h[1], 0)}`;
+    $('.hundred').title = `${h1[0]}`;
+
+    $('.cards').innerHTML = series.map((l) => {
+      const a = near(l.p, y);
+      const b = l.p.at(-1)!;
+      if (a[0] >= b[0]) return '';
+      return `<a href="${root.dataset.topics}${l.t}/#${l.id}" style="--dye:var(--${l.c})"><span class="n">${l.name}${small(l) ? ` <small>${small(l)}</small>` : ''}</span><span class="v num${(plain(l, a[2]) + plain(l, b[2])).length > 13 ? ' long' : ''}"><span><small>${a[1]}</small><b>${plain(l, a[2])}</b></span><span><small>${b[1]}</small><b>${plain(l, b[2])}</b></span></span>${spark(l, y)}</a>`;
+    }).join('');
+
+    const after = (list: [number, number][]) => list.reduce((n, [x, v]) => n + (x > y ? v : 0), 0);
+    const tally: [number, string, string][] = [
+      [counts.elections.filter((x) => x > y).length, 'लोकसभा चुनाव', 'Lok Sabha elections'],
+      [counts.states.filter((x) => x > iso).length, 'नए राज्य बने', 'new states formed'],
+      [after(counts.satellites), 'भारतीय उपग्रह छोड़े गए', 'Indian satellites launched'],
+      [after(counts.medals), 'ओलंपिक और एशियाई पदक', 'Olympic and Asian Games medals'],
+      [after(counts.heritage), 'स्थल विश्व धरोहर बने', 'sites joined World Heritage'],
+      [Math.max(0, +today.slice(0, 4) - y - (today.slice(5) < '01-26' ? 1 : 0)), 'गणतंत्र दिवस', 'Republic Days'],
+    ];
+    $('.counts').innerHTML = tally.filter(([n]) => n > 0).map(([n, a, b]) => `<li><b>${n}</b><span>${hi ? a : b}</span></li>`).join('');
+
+    const age = (when: string) => {
+      const n = years(iso, when);
+      if (when.slice(0, 4) === iso.slice(0, 4)) return hi ? 'उसी वर्ष' : 'that same year';
+      if (k === 0) return n < 1 ? (hi ? 'आप एक वर्ष के भी नहीं थे' : 'you were not yet one') : hi ? `आप ${n} वर्ष के थे` : `you were ${n}`;
+      return n < 1 ? (hi ? 'एक वर्ष के भीतर' : 'within a year') : hi ? `${n} वर्ष पश्चात` : `${n} ${n === 1 ? 'year' : 'years'} later`;
+    };
+    $('.events').innerHTML = events.filter(([when]) => when.slice(0, 4) >= iso.slice(0, 4)).map(([when, what]) => {
+      const before = when < iso ? (hi ? 'उसी वर्ष' : 'that same year') : age(when);
+      return `<li><b>${when.slice(0, 4)}</b> ${what} <small>${before}</small></li>`;
+    }).join('');
+    $('.story').hidden = false;
+    $('.try').hidden = true;
+    // Kept only after the # sign, which browsers never send to a server.
+    history.replaceState(null, '', `#${iso}`);
+  };
+
+  const share = async () => {
+    const c = document.createElement('canvas');
+    c.width = 1080;
+    c.height = 1350;
+    const g = c.getContext('2d')!;
+    const css = getComputedStyle(document.documentElement);
+    const probe = document.createElement('i');
+    root.append(probe);
+    const colour = (name: string) => { probe.style.color = `var(--${name})`; return getComputedStyle(probe).color; };
+    const [bg, ink, mut] = ['bg', 'ink', 'mut'].map(colour) as [string, string, string];
+    const face = css.getPropertyValue('--text');
+    const display = css.getPropertyValue('--display');
+    const write = (t: string, x: number, y: number, size: number, weight: number, fill: string, align: CanvasTextAlign = 'left', family = face, room = 940) => {
+      g.textAlign = align;
+      g.fillStyle = fill;
+      do { g.font = `${weight} ${size}px ${family}`; size -= 2; } while (g.measureText(t).width > room && size > 20);
+      g.fillText(t, x, y);
+    };
+    g.fillStyle = bg;
+    g.fillRect(0, 0, 1080, 1350);
+    write(document.querySelector('h1')!.textContent!, 70, 130, 84, 700, colour('people'), 'left', display);
+    write(`${day.slice(0, 4)} – ${today.slice(0, 4)}: ${$('.big').textContent}`, 70, 196, 40, 600, ink);
+    const y = +day.slice(0, 4);
+    const rows = series.filter((l) => near(l.p, y)[0] < l.p.at(-1)![0]).slice(0, 8);
+    rows.forEach((l, i) => {
+      const top = 250 + i * 122;
+      const a = near(l.p, y);
+      const b = l.p.at(-1)!;
+      g.fillStyle = colour(l.c);
+      g.fillRect(70, top, 940, 5);
+      write(`${l.name}${small(l) ? `, ${small(l)}` : ''}`, 70, top + 42, 30, 600, ink);
+      write(`${a[1]}: ${plain(l, a[2])}`, 70, top + 96, 40, 500, mut, 'left', face, 440);
+      write(plain(l, b[2]), 1010, top + 98, 54, 700, ink, 'right', face, 440);
+    });
+    write(root.dataset.site!, 70, 1300, 40, 700, ink, 'left', display);
+    write('yugyugbharat.netlify.app', 1010, 1300, 32, 500, mut, 'right');
+    probe.remove();
+    const blob = await new Promise<Blob>((ok) => c.toBlob((b) => ok(b!), 'image/png'));
+    const file = new File([blob], `yugyugbharat-${day.slice(0, 4)}.png`, { type: 'image/png' });
+    if (navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file] }).catch(() => {});
+    } else {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = file.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+  };
+
+  const open = (iso: string) => {
+    tell(iso);
+    if (day === iso) $('.story').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  root.addEventListener('day', (e) => open((e as CustomEvent<string>).detail));
+  root.querySelectorAll<HTMLButtonElement>('[data-day]').forEach((b) => b.addEventListener('click', () => open(b.dataset.day!)));
+  root.querySelectorAll('[name=kind]').forEach((r) => r.addEventListener('change', () => day && tell(day)));
+  $('.share').addEventListener('click', share);
+  const asked = location.hash.slice(1);
+  if (asked) tell(asked);
+</script>

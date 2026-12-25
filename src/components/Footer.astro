@@ -1,14 +1,18 @@
 ---
-import { text, type Lang } from '../lib/i18n';
+import { text, to, type Lang } from '../lib/i18n';
 interface Props { lang: Lang }
-const t = text[Astro.props.lang];
+const { lang } = Astro.props;
+const t = text[lang];
+const links = [['/yug/', t.history], ['/today/', t.today], ['/since/', t.since], ['/states/', t.states], ['/guess/', t.guess], ['/sources/', t.sources]] as const;
 ---
 <footer class="yy-foot">
+  <nav aria-label={t.site}>{links.map(([href, label]) => <a href={to(lang, href)}>{label}</a>)}</nav>
   <p>{t.footer}</p>
-  <p><a href="https://github.com/adarshm-glitch/yugyugbharat">{t.code}</a></p>
 </footer>
 <style>
-  .yy-foot { font-family: var(--text); line-height: 1.5; margin-top: 4rem; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--mut); font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; justify-content: space-between; }
-  .yy-foot p { margin: 0; max-width: 60ch; }
-  .yy-foot a { color: inherit; display: inline-block; padding: 0.25rem 0; }
+  .yy-foot { font-family: var(--text); line-height: 1.5; margin-top: 4rem; padding: 1rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--mut); font-size: 0.875rem; }
+  .yy-foot p { margin: 0.5rem 0 0; max-width: 62ch; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  a { color: var(--ink); font-weight: 550; display: inline-flex; align-items: center; min-height: 2.5rem; text-decoration: none; }
+  a:hover { text-decoration: underline; }
 </style>

@@ -6,7 +6,9 @@ const words = Astro.props.lang === 'hi' ? ['युग', 'युग', 'भार�
 ---
 <span class:list={['mark', Astro.props.lang]}>{words.map((w, i) => <><span class={`w${i}`}>{w}</span>{' '}</>)}</span>
 <style>
-  .mark { font-family: 'Mark', 'Display', var(--display); white-space: nowrap; }
+  .mark { font-family: 'Mark', 'Display Latin', var(--display); white-space: nowrap; }
+  /* The vowel signs hang below the line, so the Hindi name needs room under it. */
+  .hi { display: inline-block; padding-bottom: 0.2em; }
   .w0 { font-weight: 300; font-stretch: 75%; }
   .w1 { font-weight: 520; font-stretch: 96%; }
   .w2 { font-weight: 800; font-stretch: 125%; }

@@ -1,17 +1,15 @@
 ---
-import { getCollection } from 'astro:content';
 import Icon from '../../components/Icon.astro';
 import Ruler from '../../components/Ruler.astro';
 import Page from '../../layouts/Page.astro';
-import { at, number, type Point } from '../../lib/chart';
+import { at, type Point } from '../../lib/chart';
+import { allTopics, dye } from '../../lib/chapters';
 import { bothLanguages, text, to } from '../../lib/i18n';
 import today from '../../../public/data/today.json';
 export const getStaticPaths = bothLanguages;
 const { lang } = Astro.props;
 const t = text[lang];
-const topics = (await getCollection('topics')).map((x) => x.data).sort((a, b) => a.order - b.order);
-const rows = Object.entries(today).filter(([k]) => k !== 'board').flatMap(([, list]) => list as Record<string, unknown>[]);
-const hosts = new Set(rows.flatMap((r) => Object.entries(r).filter(([k]) => /^url\d?$/.test(k)).map(([, v]) => String(v))));
+const topics = await allTopics();
 const checked = new Date(`${today.board[0]!.checked_on}T00:00:00Z`).toLocaleDateString(lang === 'hi' ? 'hi-IN-u-nu-latn' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const strip = (pts: Point[]) => pts.map((p) => `M${at(p[0])} 0V10`).join('');
 ---
@@ -22,9 +20,9 @@ const strip = (pts: Point[]) => pts.map((p) => `M${at(p[0])} 0V10`).join('');
     <p class="quiet"><i class="tick"></i>{t.coverage}</p>
 
     {topics.map((topic) => (
-      <section style={`--dye:var(--${topic.id})`}>
+      <section style={dye(topic)}>
         <header>
-          <h2><Icon name={topic.icon} />{topic.name[lang]}</h2>
+          <h2><Icon name={topic.icon} /><span>{topic.name[lang]} <small>{topic.plain[lang]}</small></span></h2>
           <a href={`/data/${topic.id}.csv`} download>{t.csv}</a>
         </header>
         <ul>
@@ -42,7 +40,7 @@ const strip = (pts: Point[]) => pts.map((p) => `M${at(p[0])} 0V10`).join('');
 
     <section class="plain">
       <header><h2>{t.todayTitle}</h2><a href="/data/today.json" download>JSON</a></header>
-      <p>{t.todaySources(number(rows.length, 0), number(hosts.size, 0))}</p>
+      <p>{t.todaySources}</p>
       <p class="quiet">{t.checked}: {checked}</p>
     </section>
 
@@ -61,6 +59,7 @@ const strip = (pts: Point[]) => pts.map((p) => `M${at(p[0])} 0V10`).join('');
   header a { font-size: 0.9375rem; padding: 0.6rem 0; }
   h2 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.375rem; line-height: 1.3; }
   h2 :global(.icon) { color: var(--dye); }
+  h2 small { display: block; font-size: 0.9375rem; font-weight: 450; color: var(--mut); }
   ul { list-style: none; }
   li { padding: 0.6rem 0 0.7rem; border-top: 1px solid var(--line); }
   li p { line-height: 1.45; }

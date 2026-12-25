@@ -1,4 +1,4 @@
-/* White cloth with a touch of neel, indigo ink, and six dyes for the six topics:
+/* White cloth with a touch of neel, indigo ink, and six dyes for the six chapters:
    madder, turmeric, henna, peacock, indigo and the violet of voting ink. */
 :root {
   color-scheme: light dark;
@@ -9,11 +9,11 @@
   --mut: light-dark(#565c7e, #a5accc);
   --line: light-dark(#cdd4e8, #333a61);
   --people: light-dark(#b3262e, #e8646c);
-  --economy: light-dark(#b07800, #c99426);
-  --farming: light-dark(#3c6b1c, #5c9f50);
-  --power: light-dark(#008a99, #35afc0);
-  --railways: light-dark(#3248ac, #7187ee);
-  --democracy: light-dark(#9a43b3, #ca78c6);
+  --purse: light-dark(#b07800, #c99426);
+  --earth: light-dark(#3c6b1c, #5c9f50);
+  --wires: light-dark(#008a99, #35afc0);
+  --motion: light-dark(#3248ac, #7187ee);
+  --pride: light-dark(#9a43b3, #ca78c6);
   --text: 'Inter Latin', 'Noto Devanagari', system-ui, 'Kohinoor Devanagari', sans-serif;
-  --display: 'Display', 'Inter Latin', 'Noto Devanagari', system-ui, sans-serif;
+  --display: 'Display', 'Display Latin', 'Inter Latin', 'Noto Devanagari', system-ui, sans-serif;
 }

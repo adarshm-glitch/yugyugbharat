@@ -1,33 +1,37 @@
 ---
-import Mark from './Mark.astro';
+import Icon from './Icon.astro';
 import { text, to, type Lang } from '../lib/i18n';
 interface Props { lang: Lang; path: string; home?: boolean }
 const { lang, path, home = false } = Astro.props;
 const t = text[lang];
 const other: Lang = lang === 'hi' ? 'en' : 'hi';
-const links = [['/today/', t.today], ['/sources/', t.sources]] as const;
+const links = [['/yug/', t.history], ['/today/', t.today], ['/since/', t.sinceNav]] as const;
+const here = (href: string) => path === href || (href === '/yug/' && path.startsWith('/topics/'));
 ---
 <a class="skip" href="#main">{t.skip}</a>
 <header class="yy-top">
-  {!home && <a class="yy-name" href={to(lang)} aria-label={t.site}><Mark lang={lang} /></a>}
-  <nav aria-label={t.menu}>
-    {links.map(([href, label]) => <a href={to(lang, href)} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
-  </nav>
-  <a class="yy-lang" href={to(other, path)} lang={other} hreflang={other}>{t.otherLang}</a>
+  {!home && <a class="yy-home" href={to(lang)} aria-label={t.homeLink}><Icon name="home" /></a>}
+  {!home && (
+    <nav aria-label={t.menu}>
+      {links.map(([href, label]) => <a href={to(lang, href)} aria-current={path === href ? 'page' : here(href) ? 'true' : undefined}>{label}</a>)}
+    </nav>
+  )}
+  <a class="yy-lang" href={to(other, path)} lang={other} hreflang={other} aria-label={t.otherLang}>{home ? t.otherLang : lang === 'hi' ? 'En' : 'हि'}</a>
 </header>
 <style>
   .skip { position: absolute; left: 1rem; top: -4rem; z-index: 9; padding: 0.6rem 1rem; background: var(--ink); color: var(--bg); border-radius: 6px; }
   .skip:focus { top: 0.5rem; }
-  .yy-top { font-family: var(--text); color: var(--ink); display: flex; align-items: center; gap: 0 1.125rem; min-height: 3.5rem; font-size: 1rem; font-weight: 550; }
+  .yy-top { font-family: var(--text); color: var(--ink); display: flex; align-items: center; gap: 0 1rem; min-height: 3.5rem; font-size: 0.9375rem; font-weight: 600; line-height: 1.2; }
   .yy-top, .yy-top * { box-sizing: border-box; }
-  .yy-top a { color: inherit; text-decoration: none; }
-  .yy-name { font-size: 1.375rem; line-height: 1; padding: 0.6rem 0; }
-  .yy-name:lang(en) { font-size: 1.2rem; }
-  nav { display: flex; gap: 1.125rem; margin-inline-start: auto; }
+  .yy-top a { color: inherit; text-decoration: none; white-space: nowrap; }
+  .yy-home { display: grid; place-items: center; width: 2.25rem; min-height: 2.75rem; margin-inline-start: -0.45rem; font-size: 1.15rem; }
+  .yy-home :global(svg) { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  nav { display: flex; gap: 1rem; }
   nav a, .yy-lang { display: inline-flex; align-items: center; min-height: 2.75rem; }
-  nav a { box-shadow: inset 0 -2px 0 transparent; }
   nav a:hover, .yy-lang:hover { text-decoration: underline; }
   nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.4em; }
-  .yy-lang { padding: 0 0.8rem; min-height: 2.25rem; border: 1.5px solid var(--line); border-radius: 6px; font-size: 0.9375rem; }
-  @media (max-width: 24rem) { .yy-top { gap: 0 0.8rem; } nav { gap: 0.8rem; } .yy-top { font-size: 0.9375rem; } .yy-name { font-size: 1.2rem; } .yy-name:lang(en) { font-size: 1.05rem; } .yy-lang { padding: 0 0.6rem; font-size: 0.875rem; } }
+  .yy-lang { margin-inline-start: auto; padding: 0 0.7rem; min-height: 2.25rem; border: 1.5px solid var(--line); border-radius: 6px; }
+  @media (max-width: 26rem) { .yy-top, nav { gap: 0 0.7rem; } .yy-top { font-size: 0.875rem; } .yy-lang { padding: 0 0.5rem; } .yy-home { width: 1.75rem; } }
+  @media (max-width: 22rem) { .yy-top, nav { gap: 0 0.5rem; } .yy-top { font-size: 0.8125rem; } .yy-lang { padding: 0 0.4rem; } }
+  @media (min-width: 48rem) { .yy-top { font-size: 1rem; } nav { gap: 1.5rem; } }
 </style>

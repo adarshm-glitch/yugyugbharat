@@ -8,9 +8,13 @@ A personal, unofficial project. It is not connected with the Government of India
 
 | Address | What it shows |
 |---|---|
-| `/` | Six topics on one timeline from 1950 |
-| `/topics/<topic>/` | Every line of one topic, with its source, notes and all figures |
-| `/today/` | The dashboard: projects, investment, governance, infrastructure and technology now |
+| `/` | Two doors: युग युग भारत (since 1950) and आज का भारत (now) |
+| `/yug/` | Nineteen stories in six chapters on one timeline |
+| `/topics/<topic>/` | Every line of one story, with its source, notes and all figures |
+| `/today/` | What the country is building now: figures, capital, governance, construction, invention |
+| `/since/` | Enter a date and see how far the country has come since. The date never leaves the phone |
+| `/states/` | Literacy and population of the states, 1951 to 2011, as a race |
+| `/guess/` | Seven questions made from the site's own figures |
 | `/sources/` | Where each figure comes from, the years it covers, and downloads |
 
 Every page is also in English under `/en/`.
@@ -19,7 +23,9 @@ Every page is also in English under `/en/`.
 
 | Path | What it is |
 |---|---|
-| `src/data/topics/*.json` | The figures from 1950, one file per topic, one line per year |
+| `src/data/topics/*.json` | The figures from 1950, one file per story, one line per year |
+| `src/lib/chapters.ts` | The six chapters and their colours |
+| `src/data/play/` | The big days, and the states at every census |
 | `public/data/today.json` | The dashboard's data, one row per line |
 | `src/dashboard/` | The dashboard's layout, styles and script |
 | `src/dashboard/english.json` | Hindi to English for the dashboard, one line per phrase |
@@ -37,14 +43,13 @@ npm run build    # check everything and make the site in dist/
 
 Netlify builds and publishes every commit on `main`, so send related changes in one commit.
 
-## Refreshing the dashboard
+## Language
 
-This happens every Sunday morning, Japan time.
+Hindi here is Sanskrit-based and free of Persian and Arabic words. `python3 tools/shuddh.py` lists any that slip in. Both languages should read as if a person wrote them.
 
-1. `python3 tools/build_data.py projects=<file> pending=<file> …` writes `public/data/today.json` from the saved tables.
-2. `python3 tools/english.py` lists the phrases that have no English yet. Write them as `{"हिंदी": "English"}` in a file and run `python3 tools/english.py add <file>`.
-3. `npm run build` must finish without errors.
-4. Commit everything together and push to `main`.
+## Refreshing आज का भारत
+
+This happens every Sunday morning, Japan time. `docs/weekly.md` has the whole procedure and every field.
 
 ## Adding a figure
 

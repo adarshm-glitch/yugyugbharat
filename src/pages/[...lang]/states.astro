@@ -1,0 +1,126 @@
+---
+import Icon from '../../components/Icon.astro';
+import Page from '../../layouts/Page.astro';
+import { bothLanguages, text } from '../../lib/i18n';
+import data from '../../data/play/states.json';
+export const getStaticPaths = bothLanguages;
+const { lang } = Astro.props;
+const t = text[lang];
+const w = {
+  hi: { literacy: 'साक्षरता', population: 'जनसंख्या', lit: '100 में से इतने साक्षर', pop: 'करोड़ लोग', year: 'जनगणना का वर्ष', play: 'दौड़ आरंभ करें', stop: 'रोकें', tap: 'किसी राज्य को छुइए, वह पूरी दौड़ में अलग रंग में दिखेगा।',
+    note: 'सीमाएँ 2011 वाली हैं और पुराने वर्ष उसी के अनुसार बाँटे गए हैं। जिस वर्ष का अंक नहीं मिला, उस वर्ष वह राज्य दौड़ में नहीं है। 2011 के पश्चात जनगणना नहीं हुई।', source: 'स्रोत' },
+  en: { literacy: 'Literacy', population: 'Population', lit: 'in 100 can read and write', pop: 'crore people', year: 'Census year', play: 'Run the race', stop: 'Stop', tap: 'Tap a state to keep it coloured through the race.',
+    note: 'States have their 2011 borders, and earlier years are divided the same way. A state with no figure for a year is left out of that year. There has been no census since 2011.', source: 'Source' },
+}[lang];
+const rows = data.states.map((s, i) => ({ n: s[lang], india: i === data.states.length - 1, literacy: s.literacy, population: s.population, me: s.en === 'Uttar Pradesh' }));
+---
+<Page lang={lang} path="/states/" title={t.states} description={t.statesDescription} picture="states">
+  <div class="sheet" data-race data-years={JSON.stringify(data.years)} data-unit-literacy={w.lit} data-unit-population={w.pop} data-play={w.play} data-stop={w.stop}>
+    <h1 class="title">{t.states}</h1>
+    <p class="lead">{t.statesPlain}</p>
+    <div class="set">
+      <fieldset><legend class="sr">{t.states}</legend>
+        {(['literacy', 'population'] as const).map((k, i) => <label><input type="radio" name="what" value={k} checked={i === 0} /><span>{w[k]}</span></label>)}
+      </fieldset>
+      <button type="button" class="go"><Icon name="play" /><span>{w.play}</span></button>
+    </div>
+    <div class="year"><output class="num">2011</output><span class="unit">{w.lit}</span></div>
+    <label class="sr" for="year">{w.year}</label>
+    <input id="year" type="range" min="0" max={data.years.length - 1} step="1" value={data.years.length - 1} />
+    <p class="ticks num" aria-hidden="true">{data.years.map((y) => <span>{y}</span>)}</p>
+    <ol>
+      {rows.map((r) => (
+        <li class:list={{ india: r.india }} data-literacy={JSON.stringify(r.literacy)} data-population={JSON.stringify(r.population)}>
+          <button type="button" aria-pressed={r.me ? 'true' : 'false'}><i></i><span class="n">{r.n}</span><b class="num"></b></button>
+        </li>
+      ))}
+    </ol>
+    <p class="quiet">{w.tap}</p>
+    <p class="quiet">{w.note}</p>
+    <p class="quiet">{w.source}: <a href={data.source.url}>{data.source[lang]}</a></p>
+  </div>
+</Page>
+<style>
+  .title { margin-top: 1rem; color: var(--wires); }
+  .lead { margin: 0.2rem 0 1.25rem; }
+  .set { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between; }
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 0.4rem; }
+  label { position: relative; }
+  label input { position: absolute; inset: 0; opacity: 0; }
+  label span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--line); border-radius: 6px; background: var(--panel); font-weight: 600; }
+  label input:checked + span { background: var(--wires); border-color: var(--wires); color: light-dark(#fff, #0d1024); }
+  label input:focus-visible + span { outline: 3px solid var(--motion); outline-offset: 2px; }
+  .go { display: inline-flex; align-items: center; gap: 0.5rem; font: inherit; font-weight: 650; min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: 6px; background: var(--ink); color: var(--bg); cursor: pointer; }
+  .year { display: flex; align-items: baseline; gap: 0.8rem; margin-top: 1.25rem; }
+  .year output { font-size: 3.25rem; line-height: 1; font-weight: 760; }
+  .unit { color: var(--mut); }
+  #year { width: 100%; height: 2.5rem; margin: 0.25rem 0 0; accent-color: var(--wires); }
+  .ticks { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--mut); }
+  ol { list-style: none; position: relative; height: calc(var(--rows, 36) * 2rem); margin: 1rem 0; }
+  li { position: absolute; inset: 0 0 auto 0; height: 2rem; transform: translateY(calc(var(--at, 0) * 2rem)); }
+  li[hidden] { display: block; visibility: hidden; opacity: 0; }
+  li button { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: 100%; height: calc(2rem - 3px); padding: 0 0.6rem; border: 0; background: none; color: inherit; font: inherit; font-size: 0.9375rem; line-height: 1.1; text-align: start; cursor: pointer; }
+  li i { position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); background: color-mix(in oklab, var(--wires) 30%, var(--bg)); border-radius: 0 4px 4px 0; }
+  li .n, li b { position: relative; }
+  li b { font-weight: 650; }
+  li button[aria-pressed='true'] i { background: color-mix(in oklab, var(--people) 55%, var(--bg)); }
+  li button[aria-pressed='true'] .n, .india .n { font-weight: 750; }
+  .india i { background: color-mix(in oklab, var(--ink) 26%, var(--bg)); }
+  .quiet { max-width: 62ch; margin-top: 0.3rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    li { transition: transform 0.9s cubic-bezier(0.3, 0, 0.2, 1), opacity 0.4s; }
+    li i { transition: width 0.9s cubic-bezier(0.3, 0, 0.2, 1); }
+  }
+</style>
+<script>
+  import { number } from '../../lib/chart';
+  const root = document.querySelector<HTMLElement>('[data-race]')!;
+  const years: number[] = JSON.parse(root.dataset.years!);
+  const slide = root.querySelector<HTMLInputElement>('#year')!;
+  const go = root.querySelector<HTMLButtonElement>('.go')!;
+  const list = root.querySelector('ol')!;
+  const rows = [...list.querySelectorAll('li')].map((li) => ({
+    li, b: li.querySelector('b')!, india: li.classList.contains('india'),
+    literacy: JSON.parse(li.dataset.literacy!) as (number | null)[], population: JSON.parse(li.dataset.population!) as (number | null)[],
+  }));
+  const what = () => root.querySelector<HTMLInputElement>('[name=what]:checked')!.value as 'literacy' | 'population';
+  const draw = () => {
+    const k = what();
+    const i = +slide.value;
+    // The whole country would dwarf every state, so it runs only in the literacy race.
+    const on = rows.filter((r) => r[k][i] !== null && !(k === 'population' && r.india)).sort((a, b) => b[k][i]! - a[k][i]!);
+    const top = k === 'literacy' ? 100 : Math.max(...rows.filter((r) => !r.india).flatMap((r) => r.population.map((v) => v ?? 0)));
+    rows.forEach((r) => {
+      const at = on.indexOf(r);
+      r.li.hidden = at < 0;
+      if (at < 0) return;
+      r.li.style.setProperty('--at', String(at));
+      r.li.style.setProperty('--w', `${(r[k][i]! / top) * 100}%`);
+      r.b.textContent = k === 'literacy' ? `${number(r[k][i]!, 1)}%` : number(r[k][i]!, 2);
+    });
+    list.style.setProperty('--rows', String(on.length));
+    root.querySelector('.year output')!.textContent = String(years[i]);
+    root.querySelector('.unit')!.textContent = k === 'literacy' ? root.dataset.unitLiteracy! : root.dataset.unitPopulation!;
+    slide.setAttribute('aria-valuetext', String(years[i]));
+  };
+  let timer = 0;
+  const stop = () => { clearInterval(timer); timer = 0; go.lastElementChild!.textContent = root.dataset.play!; };
+  go.addEventListener('click', () => {
+    if (timer) return stop();
+    slide.value = '0';
+    draw();
+    go.lastElementChild!.textContent = root.dataset.stop!;
+    timer = window.setInterval(() => {
+      slide.value = String(+slide.value + 1);
+      draw();
+      if (+slide.value >= years.length - 1) stop();
+    }, 1500);
+  });
+  slide.addEventListener('input', () => { stop(); draw(); });
+  root.querySelectorAll('[name=what]').forEach((r) => r.addEventListener('change', draw));
+  list.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest('button');
+    b?.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  });
+  draw();
+</script>

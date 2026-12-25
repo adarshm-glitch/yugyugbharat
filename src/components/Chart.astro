@@ -78,7 +78,7 @@ const rows = [...new Set([...pts, ...also].map((p) => p[0]))].sort((a, b) => a -
     </svg>
     {lines.map(({ v, py, right }) => v !== 0 && <span class:list={['ax num', { right }]} style={`top:${py}%`}>{short(v)}</span>)}
     {s.marks?.map((m) => (
-      <span class:list={['ev', { below: m.below, end: m.x > 2005 }]} style={`left:${at(m.x)}%;top:${y(beside(m.x, m.below))}%`}>{m[lang]}</span>
+      <span class:list={['ev', { below: m.below, end: m.x > 2005, side: !m.below && y(beside(m.x)) < 16 }]} style={`left:${at(m.x)}%;top:${y(beside(m.x, m.below))}%`}>{m[lang]}</span>
     ))}
     <div class="cur" hidden><i></i><i class="b"></i><output class="num"></output></div>
   </div>
@@ -142,6 +142,9 @@ const rows = [...new Set([...pts, ...also].map((p) => p[0]))].sort((a, b) => a -
   .ev.below { transform: translate(-50%, 0.35rem); }
   .ev.end { transform: translate(-78%, calc(-100% - 0.6rem)); }
   .ev.end.below { transform: translate(-78%, 0.35rem); }
+  /* A name at the very top of the plot stands beside its year, so it never runs into the heading. */
+  .ev.side { transform: translate(0.55rem, 0); }
+  .ev.side.end { transform: translate(calc(-100% - 0.55rem), 0); }
   .cur { position: absolute; inset: 0 auto 0 0; width: 0; border-left: 1.5px solid var(--ink); pointer-events: none; z-index: 2; }
   .cur[hidden] { display: none; }
   .cur i { position: absolute; left: -7px; width: 13px; height: 13px; margin-top: -6.5px; border-radius: 50%; background: var(--dye); border: 2.5px solid var(--bg); }
