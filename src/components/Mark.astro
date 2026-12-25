@@ -1,0 +1,13 @@
+---
+// The name grows from word to word, narrow and light to wide and heavy, as the country did.
+import type { Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const words = Astro.props.lang === 'hi' ? ['युग', 'युग', 'भारत'] : ['Yug', 'Yug', 'Bharat'];
+---
+<span class:list={['mark', Astro.props.lang]}>{words.map((w, i) => <><span class={`w${i}`}>{w}</span>{' '}</>)}</span>
+<style>
+  .mark { font-family: 'Mark', 'Display', var(--display); white-space: nowrap; }
+  .w0 { font-weight: 300; font-stretch: 75%; }
+  .w1 { font-weight: 520; font-stretch: 96%; }
+  .w2 { font-weight: 800; font-stretch: 125%; }
+</style>

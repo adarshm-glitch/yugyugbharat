@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from '../../components/Icon.astro';
+import Ruler from '../../components/Ruler.astro';
+import Page from '../../layouts/Page.astro';
+import { at, number, type Point } from '../../lib/chart';
+import { bothLanguages, text, to } from '../../lib/i18n';
+import today from '../../../public/data/today.json';
+export const getStaticPaths = bothLanguages;
+const { lang } = Astro.props;
+const t = text[lang];
+const topics = (await getCollection('topics')).map((x) => x.data).sort((a, b) => a.order - b.order);
+const rows = Object.entries(today).filter(([k]) => k !== 'board').flatMap(([, list]) => list as Record<string, unknown>[]);
+const hosts = new Set(rows.flatMap((r) => Object.entries(r).filter(([k]) => /^url\d?$/.test(k)).map(([, v]) => String(v))));
+const checked = new Date(`${today.board[0]!.checked_on}T00:00:00Z`).toLocaleDateString(lang === 'hi' ? 'hi-IN-u-nu-latn' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const strip = (pts: Point[]) => pts.map((p) => `M${at(p[0])} 0V10`).join('');
+---
+<Page lang={lang} path="/sources/" title={t.sources} description={t.sourcesDescription} picture="sources">
+  <div class="sheet">
+    <h1 class="title">{t.sources}</h1>
+    <p class="lead">{t.sourcesLine}</p>
+    <p class="quiet"><i class="tick"></i>{t.coverage}</p>
+
+    {topics.map((topic) => (
+      <section style={`--dye:var(--${topic.id})`}>
+        <header>
+          <h2><Icon name={topic.icon} />{topic.name[lang]}</h2>
+          <a href={`/data/${topic.id}.csv`} download>{t.csv}</a>
+        </header>
+        <ul>
+          {topic.series.map((s) => (
+            <li>
+              <p><a class="s" href={`${to(lang, `/topics/${topic.id}/`)}#${s.id}`}>{s.name[lang]}</a> <span class="quiet num">{t.points(s.points.length)}</span></p>
+              <svg viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label={`${s.points[0]![1]} – ${s.points.at(-1)![1]}`}><path d={strip(s.points as Point[])} /></svg>
+              <p class="from">{s.sources.map((q, i) => <>{i > 0 && <br />}<a href={q.url}>{q.name[lang]}</a></>)}</p>
+            </li>
+          ))}
+        </ul>
+        <Ruler />
+      </section>
+    ))}
+
+    <section class="plain">
+      <header><h2>{t.todayTitle}</h2><a href="/data/today.json" download>JSON</a></header>
+      <p>{t.todaySources(number(rows.length, 0), number(hosts.size, 0))}</p>
+      <p class="quiet">{t.checked}: {checked}</p>
+    </section>
+
+    <section class="plain">
+      <h2>{t.method}</h2>
+      <dl>{t.rules.map(([a, b]) => <><dt>{a}</dt><dd>{b}</dd></>)}</dl>
+    </section>
+  </div>
+</Page>
+<style>
+  .title { margin-top: 1rem; }
+  .lead { margin: 0.3rem 0 0.6rem; }
+  .tick { display: inline-block; width: 3px; height: 0.9em; background: currentColor; margin-inline: 0.2rem 0.55rem; vertical-align: -0.1em; }
+  section { margin-top: 2.75rem; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.25rem; }
+  header a { font-size: 0.9375rem; padding: 0.6rem 0; }
+  h2 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.375rem; line-height: 1.3; }
+  h2 :global(.icon) { color: var(--dye); }
+  ul { list-style: none; }
+  li { padding: 0.6rem 0 0.7rem; border-top: 1px solid var(--line); }
+  li p { line-height: 1.45; }
+  .s { font-weight: 600; text-decoration-color: var(--line); }
+  li svg { width: 100%; height: 0.8rem; margin: 0.35rem 0; background: var(--band); overflow: visible; }
+  li path { stroke: var(--dye); stroke-width: 3; vector-effect: non-scaling-stroke; }
+  .from { font-size: 0.875rem; }
+  .plain p { max-width: 60ch; margin-top: 0.25rem; }
+  dl { margin-top: 0.5rem; max-width: 62ch; }
+  dt { font-weight: 650; margin-top: 0.8rem; }
+</style>

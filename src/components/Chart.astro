@@ -1,0 +1,229 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Ruler from './Ruler.astro';
+import { at, DECADES, number, say, scale, shapes, type Point } from '../lib/chart';
+import { text, type Lang } from '../lib/i18n';
+interface Props { series: CollectionEntry<'topics'>['data']['series'][number]; topic: string; lang: Lang }
+const { series: s, topic, lang } = Astro.props;
+const t = text[lang];
+const pts = s.points as Point[];
+const also = (s.also?.points ?? []) as Point[];
+const { top, bottom, y } = scale([...pts, ...also], s.max);
+const main = shapes(pts, y);
+const second = shapes(also, y);
+const unit = s.unit[lang];
+const first = pts[0]!;
+const last = pts[pts.length - 1]!;
+const fmt = (v: number) => say(v, s.decimals, unit);
+const ratio = last[2] / first[2];
+const change =
+  s.change === 'times'
+    ? ratio >= 1 ? t.times(number(ratio, ratio < 10 ? 1 : 0)) : t.less(number((1 - ratio) * 100, 0))
+    : s.change === 'diff' ? t.more(number(last[2] - first[2], 0), unit) : '';
+const lines = (bottom < 0 ? [top, top / 2, 0, bottom / 2] : [top, top / 2]).map((v) => {
+  const py = y(v);
+  // The figure on a grid line moves to the right edge when the first years would run through it.
+  const crowded = pts.some((p) => p[0] < 1960 && y(p[2]) > py - 5 && y(p[2]) < py + 12) && s.shape !== 'bar';
+  return { v, py, right: crowded };
+});
+const short = (v: number) => (unit.startsWith('%') ? `${number(v, 1)}%` : number(v, 1));
+/** Where a named year is written: clear of the line on either side of it. */
+const beside = (x: number, below?: boolean) => {
+  const near = pts.filter((p) => Math.abs(p[0] - x) <= (below ? 3 : 8)).map((p) => p[2]);
+  return below ? Math.min(...near) : Math.max(...near);
+};
+const stems = pts.map((p) => `M${at(p[0])} ${y(0)}V${y(p[2])}`).join('');
+const rows = [...new Set([...pts, ...also].map((p) => p[0]))].sort((a, b) => a - b).map((x) => {
+  const a = pts.find((p) => p[0] === x);
+  const b = also.find((p) => p[0] === x);
+  return { x, label: (a ?? b)![1], a, b };
+});
+---
+<figure class="chart" id={s.id} data-top={top} data-bottom={bottom}>
+  <figcaption>
+    <h2>{s.name[lang]} {!/^[%₹]/.test(unit) && <small>{unit}</small>}{unit.startsWith('₹') && <small>{unit}</small>}</h2>
+    {s.shape !== 'bar' && (
+      <p class="tn num">
+        <span><small>{first[1]}</small><b>{number(first[2], s.decimals)}{unit.startsWith('%') && '%'}</b></span>
+        <svg viewBox="0 0 44 16" aria-hidden="true"><path d="M1 8H42M35 1.500 42 8l-7 6.500" /></svg>
+        <span class="now"><small>{last[1]}</small><b>{number(last[2], s.decimals)}{unit.startsWith('%') && '%'}</b></span>
+        {change && <em>{change}</em>}
+      </p>
+    )}
+    {s.also && (
+      <p class="key"><span><i class="a"></i>{s.name[lang]}</span><span><i class="b"></i>{s.also.name[lang]}</span></p>
+    )}
+  </figcaption>
+  <div class="plot" tabindex="0" role="img" aria-label={t.chart(s.name[lang], first[1], fmt(first[2]), last[1], fmt(last[2]))}>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {DECADES.filter((_, i) => i % 2 === 0).map((d) => <rect class="band" x={at(d)} y="0" width={at(Math.min(d + 10, 2027)) - at(d)} height="100" />)}
+      {lines.map(({ v, py }) => <path class:list={['grid', { zero: v === 0 }]} d={`M0 ${py}H100`} />)}
+      {s.shape === 'line' && (
+        <>
+          <path class="fill" d={main.fill} />
+          <path class="fill faint" d={main.fillBroken} />
+          {s.also && <><path class="two" d={second.solid} /><path class="two gap" d={second.broken} /></>}
+          <path class="one" d={main.solid} />
+          <path class="one gap" d={main.broken} />
+          <path class="dot" d={main.known.map(([x, py]) => `M${x} ${py}h0`).join('')} />
+        </>
+      )}
+      {s.shape === 'dots' && <><path class="stem" d={stems} /><path class="dot big" d={pts.map((p) => `M${at(p[0])} ${y(p[2])}h0`).join('')} /></>}
+      {s.shape === 'bar' && pts.map((p) => {
+        const w = 0.9;
+        const h = Math.abs(y(p[2]) - y(0));
+        return <rect class:list={['bar', { minus: p[2] < 0 }]} x={at(p[0]) - w / 2} width={w} y={Math.min(y(p[2]), y(0))} height={h} />;
+      })}
+      {s.breaks?.map((b) => <path class="break" d={`M${at(b.x)} 0V100`} />)}
+    </svg>
+    {lines.map(({ v, py, right }) => v !== 0 && <span class:list={['ax num', { right }]} style={`top:${py}%`}>{short(v)}</span>)}
+    {s.marks?.map((m) => (
+      <span class:list={['ev', { below: m.below, end: m.x > 2005 }]} style={`left:${at(m.x)}%;top:${y(beside(m.x, m.below))}%`}>{m[lang]}</span>
+    ))}
+    <div class="cur" hidden><i></i><i class="b"></i><output class="num"></output></div>
+  </div>
+  <Ruler marks={s.breaks} />
+  <div class="under">
+    {s.breaks?.map((b) => <p><i class="dia"></i><span><b class="num">{b.x}</b> {b[lang]}</span></p>)}
+    {s.gaps && <p class="pair"><span><i class="spot"></i>{t.known}</span><span><i class="dash"></i>{t.between}</span></p>}
+    {s.note && <p>{s.note[lang]}</p>}
+    <p class="src">{t.source}: {s.sources.map((q, i) => <>{i > 0 && ', '}<a href={q.url}>{q.name[lang]}</a></>)}</p>
+  </div>
+  <details>
+    <summary>{t.all}</summary>
+    <div class="scroll" tabindex="0">
+      <table class="num">
+        <thead><tr><th scope="col">{t.year}</th><th scope="col">{s.name[lang]}</th>{s.also && <th scope="col">{s.also.name[lang]}</th>}</tr></thead>
+        <tbody>{rows.map((r) => (
+          <tr data-x={r.x} data-a={r.a?.[2]} data-b={r.b?.[2]}><th scope="row">{r.label}</th><td>{r.a ? fmt(r.a[2]) : ''}</td>{s.also && <td>{r.b ? fmt(r.b[2]) : ''}</td>}</tr>
+        ))}</tbody>
+      </table>
+    </div>
+    <p><a href={`/data/${topic}.csv`} download>{t.csv}</a></p>
+  </details>
+</figure>
+
+<style>
+  .chart { --h: clamp(11.5rem, 9rem + 14vw, 17rem); min-width: 0; }
+  h2 { font-size: 1.375rem; line-height: 1.3; font-weight: 700; }
+  h2:last-child { margin-bottom: 0.75rem; }
+  h2 small { font-size: 0.9375rem; font-weight: 450; color: var(--mut); }
+  .tn { display: flex; align-items: flex-end; gap: 0.75rem; margin: 0.3rem 0 0.75rem; }
+  .tn span { display: grid; }
+  .tn small { font-size: 0.8125rem; line-height: 1.3; color: var(--mut); }
+  .tn b { font-size: 1.25rem; line-height: 1.15; font-weight: 600; }
+  .tn .now b { font-size: 1.875rem; line-height: 1; font-weight: 720; }
+  .tn svg { width: 2.75rem; height: 1rem; margin-bottom: 0.3rem; fill: none; stroke: var(--dye); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .tn em { font-style: normal; font-weight: 600; font-size: 0.9375rem; line-height: 1.2; margin-inline-start: auto; text-align: end; }
+  .key { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; font-size: 0.875rem; margin-bottom: 0.5rem; }
+  .key span { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .key i { width: 1.25rem; height: 0; border-top: 3px solid var(--dye); }
+  .key .b { border-top: 2px solid var(--ink); }
+  .plot { position: relative; height: var(--h); touch-action: pan-y; cursor: crosshair; }
+  .plot > svg { width: 100%; height: 100%; overflow: visible; }
+  .plot path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+  .band { fill: var(--band); }
+  .grid { stroke: var(--line); stroke-width: 1; }
+  .zero { stroke: var(--mut); }
+  .plot .fill { fill: var(--dye); opacity: 0.2; }
+  .plot .faint { opacity: 0.1; }
+  .one { stroke: var(--dye); stroke-width: 3; }
+  .two { stroke: var(--ink); stroke-width: 1.75; }
+  .plot .gap { stroke-dasharray: 1 6; }
+  .dot { stroke: var(--dye); stroke-width: 9; }
+  .big { stroke-width: 11; }
+  .stem { stroke: var(--dye); stroke-width: 4; opacity: 0.4; }
+  .bar { fill: var(--dye); }
+  .minus { fill: var(--ink); }
+  .break { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 4; opacity: 0.65; }
+  .ax { position: absolute; left: 0; font-size: 0.75rem; line-height: 1; padding: 0.15rem 0.3rem 0 0; color: var(--mut); }
+  .ax.right { left: auto; right: 0; padding: 0.15rem 0 0; }
+  .ev { position: absolute; transform: translate(-50%, calc(-100% - 0.6rem)); font-size: 0.8125rem; line-height: 1.2; font-weight: 600; white-space: nowrap; }
+  .ev.below { transform: translate(-50%, 0.35rem); }
+  .ev.end { transform: translate(-78%, calc(-100% - 0.6rem)); }
+  .ev.end.below { transform: translate(-78%, 0.35rem); }
+  .cur { position: absolute; inset: 0 auto 0 0; width: 0; border-left: 1.5px solid var(--ink); pointer-events: none; z-index: 2; }
+  .cur[hidden] { display: none; }
+  .cur i { position: absolute; left: -7px; width: 13px; height: 13px; margin-top: -6.5px; border-radius: 50%; background: var(--dye); border: 2.5px solid var(--bg); }
+  .cur .b { background: var(--ink); }
+  .cur output { position: absolute; top: 0.3rem; left: 0; transform: translateX(var(--shift, -50%)); padding: 0.3rem 0.6rem; border-radius: 5px; background: var(--ink); color: var(--bg); font-size: 0.875rem; line-height: 1.3; font-weight: 600; white-space: nowrap; }
+  .cur.low output { top: auto; bottom: 0.4rem; }
+  .under { display: grid; gap: 0.3rem; margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.5; color: var(--mut); }
+  .under p { max-width: 62ch; }
+  .under p:has(.dia), .pair, .pair span { display: flex; gap: 0.5rem; align-items: center; }
+  .pair { flex-wrap: wrap; gap: 0.1rem 1.1rem; }
+  .under b { color: var(--ink); font-weight: 600; }
+  .dia { width: 9px; height: 9px; transform: rotate(45deg); border: 2px solid var(--ink); flex: none; margin: 0 2px; }
+  .spot { width: 9px; height: 9px; border-radius: 50%; background: var(--dye); }
+  .dash { width: 1.4rem; border-top: 3px dotted var(--dye); }
+  details { margin-top: 0.25rem; font-size: 0.9375rem; }
+  summary { min-height: 2.75rem; display: inline-flex; align-items: center; cursor: pointer; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .scroll { max-height: 20rem; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 0.35rem 0.75rem; text-align: end; font-weight: 450; border-top: 1px solid var(--line); }
+  th:first-child { text-align: start; }
+  thead th { position: sticky; top: 0; background: var(--panel); font-weight: 650; border: 0; box-shadow: 0 1px 0 var(--line); }
+  details p a { display: inline-block; padding: 0.6rem 0; }
+</style>
+
+<script>
+  // Touch one chart and every chart on the page shows the same year.
+  const FROM = 1950;
+  const TO = 2027;
+  const charts = [...document.querySelectorAll<HTMLElement>('.chart')].map((el) => ({
+    plot: el.querySelector<HTMLElement>('.plot')!,
+    cur: el.querySelector<HTMLElement>('.cur')!,
+    out: el.querySelector<HTMLOutputElement>('output')!,
+    dots: [...el.querySelectorAll<HTMLElement>('.cur i')],
+    top: +el.dataset.top!,
+    bottom: +el.dataset.bottom!,
+    rows: [...el.querySelectorAll<HTMLTableRowElement>('tbody tr')].map((r) => ({
+      x: +r.dataset.x!,
+      values: [r.dataset.a, r.dataset.b],
+      said: [...r.cells].map((c) => c.textContent!.trim()),
+    })),
+  }));
+
+  let year = 0;
+  const show = (x: number) => {
+    year = Math.max(FROM, Math.min(TO, x));
+    for (const c of charts) {
+      const row = c.rows.reduce((a, b) => (Math.abs(b.x - year) < Math.abs(a.x - year) ? b : a));
+      const left = ((row.x - FROM) / (TO - FROM)) * 100;
+      c.cur.hidden = false;
+      c.cur.style.left = `${left}%`;
+      c.cur.style.setProperty('--shift', `${-Math.min(88, Math.max(12, left))}%`);
+      c.dots.forEach((dot, i) => {
+        const v = row.values[i];
+        dot.hidden = v === undefined;
+        dot.style.display = v === undefined ? 'none' : '';
+        if (v !== undefined) dot.style.top = `${100 - ((+v - c.bottom) / (c.top - c.bottom)) * 100}%`;
+      });
+      // The figure sits at the far end of the line from the point, so it never hides it.
+      c.cur.classList.toggle('low', parseFloat(c.dots[0]!.style.top) < 32);
+      c.out.textContent = `${row.said[0]}: ${row.said.slice(1).filter(Boolean).join(' / ')}`;
+    }
+  };
+  const hide = () => charts.forEach((c) => (c.cur.hidden = true));
+
+  for (const c of charts) {
+    const read = (e: PointerEvent) => {
+      const box = c.plot.getBoundingClientRect();
+      show(FROM + ((e.clientX - box.left) / box.width) * (TO - FROM));
+    };
+    c.plot.addEventListener('pointerdown', read);
+    c.plot.addEventListener('pointermove', read);
+    c.plot.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && hide());
+    c.plot.addEventListener('keydown', (e) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1, PageDown: -10, PageUp: 10 }[e.key];
+      if (e.key === 'Escape') hide();
+      if (!step) return;
+      e.preventDefault();
+      show((year || (step > 0 ? FROM : TO - 1)) + step);
+    });
+  }
+  document.addEventListener('pointerdown', (e) => {
+    if (!(e.target as Element).closest('.plot')) hide();
+  });
+</script>

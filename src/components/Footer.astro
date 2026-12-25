@@ -1,0 +1,14 @@
+---
+import { text, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const t = text[Astro.props.lang];
+---
+<footer class="yy-foot">
+  <p>{t.footer}</p>
+  <p><a href="https://github.com/adarshm-glitch/yugyugbharat">{t.code}</a></p>
+</footer>
+<style>
+  .yy-foot { font-family: var(--text); line-height: 1.5; margin-top: 4rem; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--mut); font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; justify-content: space-between; }
+  .yy-foot p { margin: 0; max-width: 60ch; }
+  .yy-foot a { color: inherit; display: inline-block; padding: 0.25rem 0; }
+</style>

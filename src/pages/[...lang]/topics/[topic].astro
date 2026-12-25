@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Chart from '../../../components/Chart.astro';
+import Topics from '../../../components/Topics.astro';
+import Page from '../../../layouts/Page.astro';
+import { bothLanguages, text } from '../../../lib/i18n';
+export async function getStaticPaths() {
+  const topics = await getCollection('topics');
+  return bothLanguages().flatMap(({ params, props }) =>
+    topics.map(({ data }) => ({ params: { ...params, topic: data.id }, props: { ...props, topic: data } })),
+  );
+}
+const { lang, topic } = Astro.props;
+---
+<Page lang={lang} path={`/topics/${topic.id}/`} title={topic.name[lang]} description={topic.line[lang]} picture={topic.id}>
+  <div class="sheet" style={`--dye:var(--${topic.id})`}>
+    <Topics lang={lang} current={topic.id} />
+    <div class="intro">
+      <h1 class="title">{topic.name[lang]}</h1>
+      <p class="lead">{topic.line[lang]}</p>
+      <p class="quiet hint">{text[lang].touch}</p>
+    </div>
+    <div class="charts">
+      {topic.series.map((s) => <Chart series={s} topic={topic.id} lang={lang} />)}
+    </div>
+  </div>
+</Page>
+<style>
+  .intro { margin: 1.75rem 0 2.25rem; display: grid; gap: 0.4rem; }
+  .title { color: var(--dye); }
+  .hint { margin-top: 0.2rem; }
+  .charts { display: grid; gap: 3.25rem 3.5rem; }
+  @media (min-width: 60rem) {
+    .charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .charts > :global(:first-child) { grid-column: 1 / -1; }
+  }
+</style>

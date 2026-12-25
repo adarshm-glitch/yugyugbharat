@@ -1,0 +1,33 @@
+---
+import Mark from './Mark.astro';
+import { text, to, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; path: string; home?: boolean }
+const { lang, path, home = false } = Astro.props;
+const t = text[lang];
+const other: Lang = lang === 'hi' ? 'en' : 'hi';
+const links = [['/today/', t.today], ['/sources/', t.sources]] as const;
+---
+<a class="skip" href="#main">{t.skip}</a>
+<header class="yy-top">
+  {!home && <a class="yy-name" href={to(lang)} aria-label={t.site}><Mark lang={lang} /></a>}
+  <nav aria-label={t.menu}>
+    {links.map(([href, label]) => <a href={to(lang, href)} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+  </nav>
+  <a class="yy-lang" href={to(other, path)} lang={other} hreflang={other}>{t.otherLang}</a>
+</header>
+<style>
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 9; padding: 0.6rem 1rem; background: var(--ink); color: var(--bg); border-radius: 6px; }
+  .skip:focus { top: 0.5rem; }
+  .yy-top { font-family: var(--text); color: var(--ink); display: flex; align-items: center; gap: 0 1.125rem; min-height: 3.5rem; font-size: 1rem; font-weight: 550; }
+  .yy-top, .yy-top * { box-sizing: border-box; }
+  .yy-top a { color: inherit; text-decoration: none; }
+  .yy-name { font-size: 1.375rem; line-height: 1; padding: 0.6rem 0; }
+  .yy-name:lang(en) { font-size: 1.2rem; }
+  nav { display: flex; gap: 1.125rem; margin-inline-start: auto; }
+  nav a, .yy-lang { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  nav a { box-shadow: inset 0 -2px 0 transparent; }
+  nav a:hover, .yy-lang:hover { text-decoration: underline; }
+  nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.4em; }
+  .yy-lang { padding: 0 0.8rem; min-height: 2.25rem; border: 1.5px solid var(--line); border-radius: 6px; font-size: 0.9375rem; }
+  @media (max-width: 24rem) { .yy-top { gap: 0 0.8rem; } nav { gap: 0.8rem; } .yy-top { font-size: 0.9375rem; } .yy-name { font-size: 1.2rem; } .yy-name:lang(en) { font-size: 1.05rem; } .yy-lang { padding: 0 0.6rem; font-size: 0.875rem; } }
+</style>

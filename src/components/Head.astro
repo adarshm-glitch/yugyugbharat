@@ -1,0 +1,35 @@
+---
+import { text, to, type Lang } from '../lib/i18n';
+import deva from '../fonts/noto-devanagari.woff2?url';
+import inter from '../fonts/inter-latin.woff2?url';
+import mark from '../fonts/mark-devanagari.woff2?url';
+interface Props { lang: Lang; path: string; title?: string; description: string; picture: string }
+const { lang, path, title, description, picture } = Astro.props;
+const t = text[lang];
+const full = title ? `${title} | ${t.site}` : `${t.site}: ${t.tagline}`;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const preload = lang === 'hi' ? [deva, inter, mark] : [inter];
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{full}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={abs(to(lang, path))} />
+<link rel="alternate" hreflang="hi" href={abs(to('hi', path))} />
+<link rel="alternate" hreflang="en" href={abs(to('en', path))} />
+<link rel="alternate" hreflang="x-default" href={abs(to('hi', path))} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={t.site} />
+<meta property="og:title" content={title ?? t.site} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={abs(to(lang, path))} />
+<meta property="og:locale" content={lang === 'hi' ? 'hi_IN' : 'en_IN'} />
+<meta property="og:image" content={abs(`/og/${lang}-${picture}.png`)} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#11142b" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+{preload.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}

@@ -1,0 +1,92 @@
+<div class="bi-wrap"><div class="bi">
+  <header id="top" class="bi-top">
+    <h1>आज का भारत</h1>
+    <p class="bi-mut"><span data-draw="checked" data-source="board" data-field="checked_on" data-row="0">—</span> तक</p>
+  </header>
+  <p class="bi-ask" id="ask"><i data-draw="ic" data-i="tap"></i>कोई भी विषय चुनें</p>
+  <nav class="bi-tabs" id="tabs" aria-label="विषय चुनें">
+    <button type="button" data-tab="bharat" aria-pressed="true" style="--t:var(--t-bharat)"><i data-draw="ic" data-i="india"></i><span>भारत</span></button>
+    <button type="button" data-tab="inv" aria-pressed="false" style="--t:var(--t-inv)"><i data-draw="ic" data-i="factory"></i><span>निवेश</span></button>
+    <button type="button" data-tab="gov" aria-pressed="false" style="--t:var(--t-gov)"><i data-draw="ic" data-i="gavel"></i><span>शासन</span></button>
+    <button type="button" data-tab="infra" aria-pressed="false" style="--t:var(--t-infra)"><i data-draw="ic" data-i="road"></i><span>इंफ्रा</span></button>
+    <button type="button" data-tab="tech" aria-pressed="false" style="--t:var(--t-tech)"><i data-draw="ic" data-i="cpu"></i><span>तकनीक</span></button>
+  </nav>
+  <div class="bi-pane bb" data-pane="bharat" id="bharat">
+    <p class="bi-what"><b data-draw="n-bharat" data-source="bcount" data-field="n" data-row="0">—</b> सूचक: देश तब कहाँ था, अब कहाँ है</p>
+    <p class="bb-key bi-mut"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke="var(--c1)" stroke-width="4"/><path d="M20 9.5A10.5 10.5 0 0 1 20 30.5" stroke="var(--then)" stroke-width="3"/></svg><span>बाहरी घेरा अब, भीतरी घेरा तब। किसी भी गोले पर टैप करें, उसकी पूरी टाइमलाइन खुलेगी।</span></p>
+    <nav class="bb-nav" aria-label="विषय"><button type="button" data-go="b-econ" style="--c:var(--c1)"><i data-draw="ic" data-i="rupee"></i>अर्थ</button><button type="button" data-go="b-trade" style="--c:var(--c2)"><i data-draw="ic" data-i="ship"></i>व्यापार</button><button type="button" data-go="b-prod" style="--c:var(--c3)"><i data-draw="ic" data-i="factory"></i>उत्पादन</button><button type="button" data-go="b-swa" style="--c:var(--g)"><i data-draw="ic" data-i="home"></i>स्वदेशी</button><button type="button" data-go="b-power" style="--c:var(--c4)"><i data-draw="ic" data-i="zap"></i>बिजली</button><button type="button" data-go="b-health" style="--c:var(--c5)"><i data-draw="ic" data-i="heart"></i>स्वास्थ्य</button><button type="button" data-go="b-soc" style="--c:var(--c6)"><i data-draw="ic" data-i="users"></i>समाज</button></nav>
+    <section id="b-econ" class="bb-s" style="--c:var(--c1)"><h2><i data-draw="ic" data-i="rupee"></i>अर्थव्यवस्था</h2><div class="bb-g" data-draw="b-grid" data-g="econ" data-source="stats bstat">—</div></section>
+    <section id="b-trade" class="bb-s" style="--c:var(--c2)"><h2><i data-draw="ic" data-i="ship"></i>निर्यात और आयात</h2><div class="bb-g" data-draw="b-grid" data-g="trade" data-source="stats bstat">—</div>
+      <h3 id="b-sectors">किस चीज़ में कितना</h3><p class="bi-mut bb-lg"><span><i class="im"></i>आयात</span><span><i class="ex"></i>निर्यात</span><span>अरब डॉलर, 2024-25 या उससे नया। ख़ाली तरफ़ का आँकड़ा नहीं मिला।</span></p>
+      <div class="bt" data-draw="b-trade" data-source="trade">—</div></section>
+    <section id="b-prod" class="bb-s" style="--c:var(--c3)"><h2><i data-draw="ic" data-i="factory"></i>उत्पादन</h2><div class="bb-g" data-draw="b-grid" data-g="prod" data-source="stats bstat">—</div></section>
+    <section id="b-swa" class="bb-s" style="--c:var(--g)"><h2><i data-draw="ic" data-i="home"></i>आत्मनिर्भरता: तब और अब</h2>
+      <div class="bb-two"><div><p class="bi-mut bb-lg"><span><i class="im"></i>बाहर से</span><span><i class="ex"></i>देश में बना</span></p>
+      <div class="bs" data-draw="b-pair" data-source="swadeshi">—</div></div>
+      <div><h3 id="b-still">अब भी बाहर पर निर्भर</h3><p class="bi-mut">ज़रूरत में आयात का हिस्सा</p><div class="bb-nw" data-draw="b-now" data-source="swadeshi" style="margin-top:12px">—</div></div></div></section>
+    <section id="b-power" class="bb-s" style="--c:var(--c4)"><h2><i data-draw="ic" data-i="zap"></i>बिजली</h2><div class="bb-g" data-draw="b-grid" data-g="power" data-source="stats bstat">—</div></section>
+    <section id="b-health" class="bb-s" style="--c:var(--c5)"><h2><i data-draw="ic" data-i="heart"></i>स्वास्थ्य</h2><div class="bb-g" data-draw="b-grid" data-g="health" data-source="stats bstat">—</div></section>
+    <section id="b-soc" class="bb-s" style="--c:var(--c6)"><h2><i data-draw="ic" data-i="users"></i>समाज</h2><div class="bb-g" data-draw="b-grid" data-g="soc" data-source="stats bstat">—</div></section>
+    <footer class="bi-mut" id="b-notes"><p>हर अंक के साथ उसका साल और स्रोत टैप करने पर दिखता है। "तब" आम तौर पर करीब दस साल पहले है; जहाँ उतना पुराना आँकड़ा नहीं, वहाँ सबसे पुराना उपलब्ध साल। ज़्यादातर शृंखलाएँ MoSPI के सरकारी पोर्टल और आर्थिक सर्वेक्षण से हैं।</p></footer>
+  </div>
+  <div class="bi-pane bb" data-pane="inv" id="inv" hidden>
+    <p class="bi-what">पैसा कहाँ लगा, कितने कारख़ाने बने</p>
+    <nav class="bb-nav n6" aria-label="इस टैब के हिस्से"><button type="button" data-go="i-nat" style="--c:var(--c1)"><i data-draw="ic" data-i="rupee"></i>देश</button><button type="button" data-go="i-up" style="--c:var(--c2)"><i data-draw="ic" data-i="factory"></i>यूपी</button><button type="button" data-go="i-umit" style="--c:var(--c4)"><i data-draw="ic" data-i="funnel"></i>समिट</button><button type="button" data-go="i-park" style="--c:var(--c5)"><i data-draw="ic" data-i="park"></i>पार्क</button><button type="button" data-go="i-chip" style="--c:var(--c3)"><i data-draw="ic" data-i="cpu"></i>चिप</button><button type="button" data-go="i-dcor" style="--c:var(--c6)"><i data-draw="ic" data-i="shield"></i>रक्षा</button></nav>
+    <p class="bi-key bi-mut" style="margin:0!important"><span><i style="background:var(--g)"></i>हो गया</span><span><i style="background:var(--a)"></i>चल रहा है</span><span><i style="background:var(--b)"></i>बाक़ी या सिर्फ़ प्रस्ताव</span></p>
+    <section class="bi-chg" data-chg="inv"><h2>ताज़ा बदलाव</h2><div class="bi-cards" data-draw="changes" data-t="inv" data-source="changes">—</div></section>
+    <section id="i-nat" class="bb-s" style="--c:var(--c1)"><h2><i data-draw="ic" data-i="rupee"></i>देश में निवेश</h2><div class="bb-g" data-draw="b-grid" data-g="inv" data-source="stats bstat">—</div></section>
+    <section id="i-up" class="bb-s" style="--c:var(--c2)"><h2><i data-draw="ic" data-i="factory"></i>यूपी की अर्थव्यवस्था और कारख़ाने</h2><div class="bb-g" data-draw="b-grid" data-g="up" data-source="stats bstat">—</div></section>
+    <section id="i-umit" class="bb-s" style="--c:var(--c4)"><h2><i data-draw="ic" data-i="funnel"></i>यूपी: समिट से ज़मीन तक</h2><div class="bi-rz" data-draw="rowz" data-g="umit" data-source="projects pending">—</div></section>
+    <section id="i-park" class="bb-s" style="--c:var(--c5)"><h2><i data-draw="ic" data-i="park"></i>औद्योगिक शहर, पार्क और कारख़ाने</h2><div class="bi-rz" data-draw="rowz" data-g="park" data-source="projects pending">—</div></section>
+    <section id="i-chip" class="bb-s" style="--c:var(--c3)"><h2><i data-draw="ic" data-i="cpu"></i>चिप कारख़ाने</h2><p class="bi-ks bi-mut"><span><i data-draw="ic" data-i="gov"></i>मंज़ूरी</span><span><i data-draw="ic" data-i="hat"></i>निर्माण</span><span><i data-draw="ic" data-i="flask"></i>पायलट</span><span><i data-draw="ic" data-i="factory"></i>उत्पादन</span></p><div class="bi-rz" data-draw="rowz" data-g="plant" data-source="projects pending">—</div></section>
+    <section id="i-dcor" class="bb-s" style="--c:var(--c6)"><h2><i data-draw="ic" data-i="shield"></i>डिफ़ेंस कॉरिडोर और रक्षा कारख़ाने</h2><div class="bi-rz" data-draw="rowz" data-g="dcor" data-source="projects pending">—</div></section>
+    <footer class="bi-mut" id="i-notes"><p>किसी पट्टी या अंक पर टैप करें, ब्योरा और स्रोत खुलेंगे। हल्के रंग की पट्टियाँ पुरानी जानकारी हैं; उनका स्रोत-लिंक अभी नहीं जुड़ा।</p></footer>
+  </div>
+  <div class="bi-pane bb" data-pane="gov" id="gov" hidden>
+    <p class="bi-what">अदालत, ज़मीन और दफ़्तर कितने डिजिटल हुए</p>
+    <nav class="bb-nav n5" aria-label="इस टैब के हिस्से"><button type="button" data-go="g-court" style="--c:var(--c1)"><i data-draw="ic" data-i="gavel"></i>न्याय</button><button type="button" data-go="g-land" style="--c:var(--c6)"><i data-draw="ic" data-i="land"></i>ज़मीन</button><button type="button" data-go="g-digi" style="--c:var(--c3)"><i data-draw="ic" data-i="phone"></i>डिजिटल</button><button type="button" data-go="g-sys" style="--c:var(--c4)"><i data-draw="ic" data-i="users"></i>दफ़्तर</button><button type="button" data-go="g-bldg" style="--c:var(--c5)"><i data-draw="ic" data-i="gov"></i>भवन</button></nav>
+    <p class="bi-key bi-mut" style="margin:0!important"><span><i style="background:var(--g)"></i>हो गया</span><span><i style="background:var(--a)"></i>चल रहा है</span><span><i style="background:var(--b)"></i>बाक़ी या सिर्फ़ प्रस्ताव</span></p>
+    <section class="bi-chg" data-chg="gov"><h2>ताज़ा बदलाव</h2><div class="bi-cards" data-draw="changes" data-t="gov" data-source="changes">—</div></section>
+    <section id="g-court" class="bb-s" style="--c:var(--c1)"><h2><i data-draw="ic" data-i="gavel"></i>न्यायपालिका</h2><div class="bi-rz" data-draw="rowz" data-g="court" data-source="projects pending">—</div></section>
+    <section id="g-land" class="bb-s" style="--c:var(--c6)"><h2><i data-draw="ic" data-i="land"></i>ज़मीन, राजस्व और किसान</h2><div class="bi-rz" data-draw="rowz" data-g="land" data-source="projects pending">—</div></section>
+    <section id="g-digi" class="bb-s" style="--c:var(--c3)"><h2><i data-draw="ic" data-i="phone"></i>डिजिटल सेवाएँ</h2><div class="bb-g" data-draw="b-grid" data-g="digi" data-source="stats bstat">—</div><div class="bi-rz" data-draw="rowz" data-g="digi" data-source="projects pending">—</div></section>
+    <section id="g-sys" class="bb-s" style="--c:var(--c4)"><h2><i data-draw="ic" data-i="users"></i>जनगणना, पुलिस और दफ़्तर</h2><div class="bi-rz" data-draw="rowz" data-g="gsys" data-source="projects pending">—</div></section>
+    <section id="g-bldg" class="bb-s" style="--c:var(--c5)"><h2><i data-draw="ic" data-i="gov"></i>संसद, सचिवालय और सरकारी भवन</h2><div class="bi-rz" data-draw="rowz" data-g="bldg" data-source="projects pending">—</div></section>
+    <footer class="bi-mut" id="g-notes"><p>किसी पट्टी या अंक पर टैप करें, ब्योरा और स्रोत खुलेंगे। हल्के रंग की पट्टियाँ पुरानी जानकारी हैं; उनका स्रोत-लिंक अभी नहीं जुड़ा।</p></footer>
+  </div>
+  <div class="bi-pane" data-pane="proj" id="infra" hidden>
+  <p class="bi-what" id="tech"><b data-draw="n-proj" data-source="counts">—</b><span data-draw="what"></span></p>
+  <nav class="bb-nav bi-th" id="themes" aria-label="इंफ्रा का हिस्सा चुनें"><button type="button" data-grp="r" aria-pressed="false" style="--c:var(--c3)"><i data-draw="ic" data-i="road"></i>सड़क</button><button type="button" data-grp="b" aria-pressed="false" style="--c:var(--c2)"><i data-draw="ic" data-i="bridge"></i>पुल</button><button type="button" data-grp="t" aria-pressed="false" style="--c:var(--c4)"><i data-draw="ic" data-i="track"></i>रेल</button><button type="button" data-grp="m" aria-pressed="false" style="--c:var(--c5)"><i data-draw="ic" data-i="metro"></i>मेट्रो</button><button type="button" data-grp="w" aria-pressed="false" style="--c:var(--c1)"><i data-draw="ic" data-i="drop"></i>पानी</button><button type="button" data-grp="e" aria-pressed="false" style="--c:var(--c4)"><i data-draw="ic" data-i="zap"></i>बिजली</button><button type="button" data-grp="p" aria-pressed="false" style="--c:var(--c6)"><i data-draw="ic" data-i="anchor"></i>बंदरगाह</button></nav>
+  <div class="bi-a">
+    <section id="pipeline" aria-label="परियोजनाएँ किस चरण पर हैं">
+      <div class="bi-pipe" data-draw="pipe" data-source="projects pending">—</div>
+      <p class="bi-key bi-mut"><span><i style="background:var(--g)"></i>हो गया</span><span><i style="background:linear-gradient(90deg,var(--a) 55%,var(--aa) 55%)"></i>चल रहा है</span><span><i style="background:linear-gradient(90deg,var(--b) 50%,var(--bb) 50%)"></i>बाक़ी</span><span><i class="q"></i>पता नहीं</span></p>
+    </section>
+    <section id="changes" data-chg="">
+      <h2>ताज़ा बदलाव</h2>
+      <div class="bi-cards" data-draw="changes" data-source="changes">—</div>
+      <button type="button" class="bi-more" id="all-changes">और बदलाव</button>
+    </section>
+  </div>
+  <section id="built" class="bb bb-s off" style="--c:var(--c1)"><h2><i data-draw="ic" data-i="road"></i>अब तक देश में कितना बना</h2><div class="bb-g" data-draw="b-grid" data-g="net" data-source="stats bstat">—</div></section>
+  <div class="bi-b">
+    <section id="filters" class="bi-f">
+      <div class="bi-chips" role="group" aria-label="जगह">
+        <button type="button" data-place="प्रयागराज" aria-pressed="false">प्रयागराज</button>
+        <button type="button" data-place="वाराणसी" aria-pressed="false">वाराणसी</button>
+        <button type="button" data-place="उत्तर प्रदेश" aria-pressed="false">यूपी</button>
+        <button type="button" data-place="दिल्ली NCR" aria-pressed="false">दिल्ली</button>
+        <button type="button" data-place="पूर्वोत्तर" aria-pressed="false">पूर्वोत्तर</button>
+      </div>
+      <details class="bi-map" id="map"><summary><i data-draw="ic" data-i="map"></i>राज्य नक्शे से चुनें</summary>
+        <div class="bi-tiles" data-draw="tiles" data-source="projects pending">—</div>
+      </details>
+      <label class="bi-q"><i data-draw="ic" data-i="search"></i><input id="q" type="search" placeholder="सब टैब में खोजें" aria-label="सब टैब में परियोजना खोजें" autocomplete="off"></label>
+      <button type="button" class="bi-reset" id="reset" hidden>सब दिखाएँ</button>
+    </section>
+    <section id="list" data-draw="list" data-source="projects pending lines">—</section>
+  </div>
+  <footer class="bi-mut" id="notes"><p>पट्टी पर टैप करने से ब्योरा और स्रोत खुलते हैं। हल्के रंग वाली <b data-draw="n-old" data-source="counts" data-field="old_infra" data-row="0">—</b> परियोजनाएँ पुरानी जानकारी हैं; उनका स्रोत-लिंक अभी नहीं जुड़ा।</p></footer>
+  </div>
+  <button type="button" class="bi-next" id="next"></button>
+</div></div>
