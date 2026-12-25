@@ -65,4 +65,4 @@ Stats: `s` is "year|value;…" from old to new; a year is 2025, 2025-26, 2026M11
 2. `python3 tools/english.py` lists phrases without English; write them as {"हिन्दी": "English"} in a file outside the repository and run `python3 tools/english.py add <file>` until it ends at 0. Numbers and the signs | and ; stay as they are.
 3. `npm ci && npm run build` finishes without errors.
 4. `git diff --stat` shows only `public/data/today.json` and `src/dashboard/english.json` (and a topic file, if a new yearly figure was added to its `points`). One commit, one push to `main`, never forced: each push uses Netlify credits.
-5. The same rows also live in the owner's Claude dashboard. `python3 tools/mirror.py give <folder> <table>=<saved file> …` works out what to write there, so it is never edited by hand.
+5. The owner's Claude dashboard shows a copy of the same rows: `python3 tools/today.py split <folder>` writes its eight files.

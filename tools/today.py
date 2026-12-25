@@ -4,6 +4,8 @@
   python3 tools/today.py show projects              id, group, name, percent and date of every row of a table
   python3 tools/today.py show projects chip-jewar   one whole row
   python3 tools/today.py apply edits.json           makes the changes, or none if anything is wrong
+  python3 tools/today.py split <folder>             one JSON file per table, for the copy in the Claude dashboard
+  python3 tools/today.py join <folder>              the way back, if the copy is ever newer than this file
 
 edits.json is a list:
   {"table": "projects", "id": "vindhya", "set": {"pct": 12, "as_of": "2027-01-03"}, "remove": ["tag"]}
@@ -105,6 +107,22 @@ def apply(path):
     print('rows', {t: len(rows) for t, rows in data.items()})
 
 
+def split(folder):
+    folder = pathlib.Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    for table, rows in load().items():
+        (folder / f'{table}.json').write_text(json.dumps(rows, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        print((folder / f'{table}.json').resolve(), len(rows), 'rows')
+
+
+def join(folder):
+    data = {t: json.loads((pathlib.Path(folder) / f'{t}.json').read_text(encoding='utf-8')) for t in load()}
+    problems = list(wrong(data))
+    if problems:
+        sys.exit('nothing written:\n' + '\n'.join(problems))
+    save(data)
+
+
 def show(table, row_id=None):
     for r in load()[table]:
         if row_id:
@@ -117,6 +135,8 @@ def show(table, row_id=None):
 if __name__ == '__main__':
     if sys.argv[1:2] == ['apply'] and len(sys.argv) == 3:
         apply(sys.argv[2])
+    elif sys.argv[1:2] in (['split'], ['join']) and len(sys.argv) == 3:
+        {'split': split, 'join': join}[sys.argv[1]](sys.argv[2])
     elif sys.argv[1:2] == ['show'] and len(sys.argv) in (3, 4):
         show(*sys.argv[2:])
     else:
