@@ -1,5 +1,4 @@
 import all from '../data/words.json';
-import names from '../fonts/names.json';
 import { finder } from './phrases.js';
 
 /** One file of src/languages. A new file there is a new language on every page; docs/languages.md says how. */
@@ -78,7 +77,3 @@ export const sayDate = (lang: Lang, iso: string) => {
   const [y, m, d] = iso.split('-').map(Number);
   return `${d} ${language(lang).months[m! - 1]} ${y}`;
 };
-
-/** The site's name is set in one line, so a longer name is set smaller. tools/fonts.mjs measures it in its own letters;
- *  5.9 letter heights is what the narrowest phone has room for. */
-export const nameSize = (lang: Lang) => +Math.min(1, 5.9 / ((names as Record<string, number>)[lang] ?? 8.5)).toFixed(3);

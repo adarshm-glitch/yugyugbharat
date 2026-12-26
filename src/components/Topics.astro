@@ -12,7 +12,7 @@ const chapter = CHAPTERS.find((c) => c.id === me.chapter)!;
 const topics = all.filter((x) => x.chapter === me.chapter);
 ---
 <nav class="topics" aria-label={words(lang).chapter} style={`--dye:var(--${chapter.id})`}>
-  <a class="up" href={`${to(lang, '/yug/')}#${chapter.id}`}>{words(lang).chapters[chapter.id].name}</a>
+  <a class="up" href={`${to(lang, '/adhunik/')}#${chapter.id}`}>{words(lang).chapters[chapter.id].name}</a>
   {topics.map((x) => <a href={to(lang, `/topics/${x.id}/`)} aria-current={x.id === current ? 'page' : undefined}><Icon name={x.icon} />{tr(x.name)}</a>)}
 </nav>
 <style>

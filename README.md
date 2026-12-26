@@ -1,6 +1,6 @@
 # युग युग भारत / Yug Yug Bharat
 
-How India changed from 1950 to today, in eleven languages (Hindi, English, Bangla, Marathi, Telugu, Tamil, Kannada, Malayalam, Odia, Assamese, Sanskrit): https://yugyugbharat.netlify.app
+The journey of Bharat in five eras, from the Sindhu-Saraswati to today, in eleven languages (Hindi, English, Bangla, Marathi, Telugu, Tamil, Kannada, Malayalam, Odia, Assamese, Sanskrit): https://yugyugbharat.netlify.app
 
 A personal, unofficial project. It is not connected with the Government of India or any ministry.
 
@@ -8,18 +8,21 @@ A personal, unofficial project. It is not connected with the Government of India
 
 | Address | What it shows |
 |---|---|
-| `/` | Two doors: युग युग भारत (since 1950) and आज का भारत (now) |
-| `/yug/` | Nineteen stories in six chapters on one timeline |
-| `/before/` | पूर्वकथा: twenty figures from 1595 to 1950, in three layers going down (British Raj, Company Rule, Mughals and Marathas) |
-| `/dhara/` | सनातन धारा: the culture of Bharat from the Vedas to today, as one day in twelve chapters, with sound. Hindi and English only; other languages link to the nearer of the two |
+| `/` | The name, and a door to each of the five eras. Nothing else: no figures and no charts |
+| `/prachin/` | प्राचीन भारत: सिंधु-सरस्वती सभ्यता, वैदिक सभ्यता (धर्म and राजधर्म) and उत्तर-वैदिक काल. Hindi and English only; other languages link to the nearer of the two |
+| `/prachin/sindhu/`, `/prachin/rajdharma/`, `/prachin/uttar/` | Seventeen chapters, each with a scene to touch, what the texts hold, the evidence and the sources |
+| `/dhara/` | सनातन धारा, the Dharma of the Vedic part: from the Vedas to today, as one day in twelve chapters, with sound. Hindi and English only |
+| `/madhya/` | मध्यकालीन भारत, 650 to 1757: which kingdoms stood in which year, and the accounts of Akbar's time |
+| `/british/` | ब्रिटिश भारत, 1757 to 1947: the Raj and the Company in figures, and the archives |
+| `/adhunik/` | आधुनिक भारत, from 1950: nineteen stories in six chapters on one timeline |
+| `/today/` | आज का भारत: what the country is building now |
 | `/topics/<topic>/` | Every line of one story, with its source, notes and all figures. Fourteen of them have an "इससे पहले" button that draws the older years |
-| `/today/` | What the country is building now: figures, capital, governance, construction, invention |
 | `/since/` | Enter a date and see how far the country has come since. The date never leaves the phone |
 | `/states/` | The states at every census as a race: population from 1901, literacy from 1951 |
 | `/guess/` | Seven questions made from the site's own figures |
 | `/sources/` | Where each figure comes from, the years it covers, and downloads |
 
-Hindi is at these addresses; every other language has the same pages under its code: `/en/`, `/ta/`, `/bn/`.
+Hindi is at these addresses; every other language has the same pages under its code: `/en/`, `/ta/`, `/bn/`. The old addresses `/yug/` and `/before/` lead to `/adhunik/` and `/british/` (`netlify.toml`).
 
 ## Where things are
 
@@ -27,7 +30,10 @@ Hindi is at these addresses; every other language has the same pages under its c
 |---|---|
 | `src/data/topics/*.json` | The figures from 1950, one file per story, one line per year |
 | `src/data/before/*.json` | The figures before 1950, one file per figure |
-| `src/data/play/eras.json` | The three layers, their big days, and the archives |
+| `src/data/play/eras.json` | The layers before 1950, their big days, and the archives |
+| `src/data/play/rajya.json` | The kingdoms of मध्यकालीन भारत: years, seat, one line in Hindi and English |
+| `src/lib/eras.ts`, `src/lib/stamps.ts` | The five eras with their addresses, and the drawing that stands for each |
+| `src/data/prachin/`, `src/lib/prachin/`, `src/styles/prachin.css` | प्राचीन भारत: its texts, its scenes and its look |
 | `src/data/dhara/`, `src/lib/dhara/`, `src/styles/dhara.css` | सनातन धारा: its texts and maps, its twelve scenes with the sound and the panchang, and its look |
 | `public/dhara/rigveda.json` | All 1,028 hymns with seer, deity, metre and first line, fetched only by the second chapter |
 | `src/lib/chapters.ts` | The six chapters and their colours |
@@ -37,7 +43,7 @@ Hindi is at these addresses; every other language has the same pages under its c
 | `src/languages/<code>.json` | One language each: every phrase of the site, listed under its Hindi |
 | `src/data/words.json` | The site's own words, in Hindi and English |
 | `src/lib/phrases.js` | How a phrase is found in a language file |
-| `src/fonts/scripts.json` | The fonts of each script |
+| `src/fonts/scripts.json`, `src/fonts/names.json` | The fonts of each script, and the site's name as drawings |
 | `src/content.config.ts` | The rules a topic file must pass; a wrong row stops the build |
 | `tools/` | Scripts for the dashboard's data, the languages, the fonts and the preview pictures |
 
@@ -77,12 +83,24 @@ The page keeps the traditional Vedic view, and says so at its opening.
 - Every chapter in `src/data/dhara/chapters.ts` has `held`, what the tradition says, and `proof`, what a text, the sky or a count shows. A claim names its text and verse. A date in `places.ts` is the one that person's own tradition gives, and says whose it is where traditions differ.
 - `LEAVES` in `chapters.ts` holds the count of manuscripts; when a newer official figure comes, change it together with the dates in `proof` of the last chapter.
 - The sounds are made in the browser by `src/lib/dhara/sound.ts`; there are no recordings.
-- After changing any word of the page run `node tools/dhara-fonts.mjs <folder with a copy of google/fonts>`: the verse font holds only the letters that the page uses.
+- After changing any word of the page run `FONT_FOLDER=<the folder of npm run fonts> node tools/dhara-fonts.mjs <folder with a copy of google/fonts>`: the verse font holds only the letters that the page uses.
 - Text of the Rigveda from VedaWeb (University of Cologne), seers and metres from the Anukramani dataset of Mahesh and Bhattacharya, coasts and rivers from Natural Earth, letters Tiro Devanagari Sanskrit and Noto (SIL Open Font Licence).
+
+## प्राचीन भारत
+
+- The page tells India's story from India's side. The Sindhu-Saraswati Civilisation is shown as Vedic culture, and the Vedas as older than it; `proof` of the chapter says in one line where scholars do not agree, and that the script has not been read.
+- Varna is shown as the ideal of the texts: limbs of one Purusha, each with its work, its duties and its share in the king's council, with the verse for every statement. The page praises no wrong done in its name and does not argue about it.
+- Only Hindu traditions appear in धर्म. A name such as the Anguttara Nikaya may stand as the source of a list, never as a subject.
+- Every statement about polity or economy names its text and verse, or the inscription. `src/data/prachin/*.ts` holds all of it.
+- After changing a verse run `tools/dhara-fonts.mjs`; after changing a title in `names.json` run `tools/name.mjs`.
+
+## मध्यकालीन भारत
+
+A point on the map is the seat of a kingdom, never its borders. One line in `rajya.json` is one kingdom; every kingdom, whoever ruled it, gets the same plain treatment: what it built, defended or was.
 
 ## Figures before 1950
 
-One file in `src/data/before/` is one figure on `/before/`. `topic` and `line` join it to a line of our own time, which then gets the "इससे पहले" button. Three rules keep it honest:
+One file in `src/data/before/` is one figure on `/british/` or `/madhya/`. `topic` and `line` join it to a line of our own time, which then gets the "इससे पहले" button. Three rules keep it honest:
 
 - `area` says which land the figure covers: today's borders, undivided India, British India without the princely states, or Akbar's empire. Where the land or the way of counting changes inside a line, a year in `cuts` breaks it and `breaks` says why.
 - `kind` is `counted` (full line) or `estimated` (dotted line). Where scholars disagree, `ranges` shows the lowest and the highest.

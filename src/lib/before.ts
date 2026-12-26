@@ -1,12 +1,16 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Drawing, Point, Span } from './chart';
 
-/** The three layers of "पूर्वकथा", from 1950 downwards. Their names are in src/data/words.json. */
+/** The three layers of the time before 1950, from 1950 downwards. Their names are in src/data/words.json. */
 export const ERAS = [
   { id: 'raj', from: 1858, to: 1947 },
   { id: 'company', from: 1757, to: 1858 },
   { id: 'mughal', from: 1595, to: 1757 },
 ] as const;
+/** The exhibits of one layer. Income is told on both sides of 1757, since its line falls through the whole of British rule. */
+export const exhibitsOf = (list: Exhibit[], era: (typeof ERAS)[number]['id']) => [...list.filter((x) => x.era === era), ...(era === 'company' ? list.filter((x) => x.id === 'income') : [])];
+/** The page an exhibit is on. */
+export const pageOf = (x: Exhibit) => (x.era === 'mughal' && x.id !== 'income' ? '/madhya/' : '/british/');
 export const DEEP: Span = { from: 1590, to: 1950 };
 
 export type Exhibit = CollectionEntry<'before'>['data'];

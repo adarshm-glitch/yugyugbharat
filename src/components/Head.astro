@@ -6,7 +6,8 @@ const { lang, path, title, description, picture, langs = LANGS } = Astro.props;
 const t = words(lang);
 const full = title ? `${title} | ${t.site}` : `${t.site}: ${t.tagline}`;
 const abs = (p: string) => new URL(p, Astro.site).href;
-const { css, preload } = fontsOf(lang);
+const { css, preload, name } = fontsOf(lang);
+if (path === '/') preload.push(name);
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />

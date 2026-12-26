@@ -1,0 +1,13 @@
+---
+import Walk from '../../../components/prachin/Walk.astro';
+import { CHAPTERS } from '../../../data/prachin/sindhu';
+import { b } from '../../../data/prachin/chapter';
+import { DHARA } from '../../../lib/dhara/page';
+import { to, type Lang } from '../../../lib/i18n';
+export const getStaticPaths = () => DHARA.map((lang) => ({ params: { lang: lang === 'hi' ? undefined : lang }, props: { lang } }));
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Walk lang={lang} path="/prachin/sindhu/" picture="sindhu" chapters={CHAPTERS} name={b('सिंधु-सरस्वती सभ्यता', 'Sindhu-Saraswati Civilisation')} line={b('वेद की नदियों के तट पर बसे संसार के सबसे सुनियोजित नगर', 'The best planned cities of the ancient world, on the banks of the rivers of the Veda')}
+  description={b('सिंधु और सरस्वती के नगर: समय के साथ बदलता मानचित्र, नगर की योजना, तुला और व्यापार, और वे रीतियाँ जो आज भी जीवित हैं।', 'The cities of the Sindhu and the Sarasvati: a map that moves with time, the plan of a city, its scales and trade, and customs that are still alive.')}
+  onward={[{ name: b('वैदिक सभ्यता: धर्म', 'Vedic Civilisation: Dharma'), href: to(lang, '/dhara/') }, { name: b('वैदिक सभ्यता: राजधर्म', 'Vedic Civilisation: Rajadharma'), href: to(lang, '/prachin/rajdharma/') }]} />

@@ -1,0 +1,198 @@
+/* "प्राचीन भारत": six grounds, each a thing of its time. Red pottery and river sand for the Sindhu and the Sarasvati,
+   turmeric and kumkum for the Vedic court, leaf and pink stone for the age after. The tools are those of dhara.css. */
+.mitti { color-scheme: dark; --bg: #9a3018; --ink: #fff0de; --mut: #f6cfb4; --line: #bd5638; --clay: #7f260e; --edge: #d07a58; --hot: #ffcf8a; --gold: #ffd79c; --lit-ink: #2a0b03; }
+.ret { color-scheme: light; --bg: #ecc590; --ink: #2a0f06; --mut: #67351c; --line: #c79558; --clay: #dcae72; --edge: #a5683a; --hot: #8f2a12; --gold: #7a260d; --lit-ink: #fff3e0; }
+.haldi { color-scheme: light; --bg: #f0b32f; --ink: #35110a; --mut: #6a3209; --line: #c98a10; --clay: #e19f18; --edge: #a56505; --hot: #7d1122; --gold: #7a1020; --lit-ink: #fff0d0; }
+.kumkum { color-scheme: dark; --bg: #7a1021; --ink: #fff0e2; --mut: #f3c4bb; --line: #a23746; --clay: #610818; --edge: #b75460; --hot: #f7b733; --gold: #ffd27a; --lit-ink: #35060a; }
+.patta { color-scheme: dark; --bg: #17503a; --ink: #f1ffe6; --mut: #bfe0c6; --line: #357858; --clay: #0e3c2a; --edge: #55997a; --hot: #f4b942; --gold: #ffd984; --lit-ink: #1d2a05; }
+.shila { color-scheme: light; --bg: #ebbba0; --ink: #2e100b; --mut: #693526; --line: #c98d70; --clay: #dca487; --edge: #a8634a; --hot: #17503a; --gold: #7b2a18; --lit-ink: #f1ffe6; }
+
+.yatra section { scroll-margin-top: 0; }
+.yatra .start { padding: 1.5rem 0 2.5rem; }
+.yatra .start > div { width: var(--page); margin-inline: auto; }
+.yatra h1.era { font-family: Name, var(--display); font-size: clamp(2.3rem, 1.2rem + 5vw, 4.6rem); line-height: 1.3; }
+.yatra h1.era:lang(en) { line-height: 1.1; }
+.yatra .start .lead { margin: 0.35rem 0 1.4rem; font-size: 1.1875rem; max-width: 36rem; }
+.yatra .chapter { border-top: 6px solid color-mix(in oklab, var(--edge) 55%, var(--bg)); }
+.yatra .chapter > header { display: block; }
+.yatra .chapter > header p { max-width: 40rem; }
+.yatra .stage { min-height: 26rem; }
+.yatra .stage .pair { display: grid; gap: 1.1rem 2.75rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 52rem) { .yatra .stage .pair { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; } }
+.yatra .brick[aria-pressed='true'], .yatra .brick.lead { background: var(--hot); color: var(--lit-ink); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--hot) 70%, #3a0a00); }
+.yatra input[type='range']::-webkit-slider-thumb { rotate: 0deg; border-radius: 50%; background: var(--hot); box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--hot); width: 1.25rem; height: 1.25rem; margin-top: -7px; }
+.yatra input[type='range']::-moz-range-thumb { rotate: 0deg; border-radius: 50%; background: var(--hot); box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--hot); width: 1.25rem; height: 1.25rem; }
+.yatra .stage .pair > .card { gap: 0.45rem; }
+.yatra .huge { font-size: clamp(2.6rem, 1.9rem + 3vw, 4rem); line-height: 1.15; font-weight: 760; letter-spacing: -0.02em; }
+.yatra .huge small { font-size: 1.125rem; font-weight: 600; letter-spacing: 0; }
+.yatra .card .mantra { font-size: 1.5rem; line-height: 1.7; }
+.yatra svg text { font-family: var(--text); fill: var(--ink); }
+.yatra svg .middle { font: 400 27px var(--verse); text-anchor: middle; }
+.yatra svg .middle.num { font: 700 25px var(--text); }
+.yatra :is(.touch) { fill: transparent; }
+.yatra svg [role='button'] { cursor: pointer; }
+.yatra svg [role='button']:focus { outline: none; }
+.yatra svg [role='button']:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.yatra .next { width: var(--page); margin: 0 auto; padding: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+.yatra .next a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 650; }
+
+/* ---- maps */
+.atlas { width: 100%; height: auto; max-height: 38rem; border-radius: 3px; background: color-mix(in oklab, var(--clay) 70%, var(--bg)); }
+.atlas .far { fill: color-mix(in oklab, var(--bg) 82%, var(--edge)); }
+.atlas .land { fill: color-mix(in oklab, var(--bg) 60%, var(--edge)); stroke: none; }
+.atlas .river { fill: none; stroke: #8fd0ea; stroke-width: 1; stroke-dasharray: none; stroke-linejoin: round; opacity: 0.75; transition: none; }
+.shila .atlas .river { stroke: #2f7fa8; }
+.atlas .river.saraswati { stroke-linecap: round; }
+.shila .atlas .river.saraswati, .patta .atlas .river.saraswati { stroke-dasharray: 1.5 3; }
+.light circle { transition: opacity 0.5s; }
+.light .glow { fill: var(--hot); opacity: 0; }
+.light .dot { fill: var(--ink); opacity: 0.55; }
+.light.lit .dot { fill: var(--hot); opacity: 1; }
+.light.lit .glow { opacity: 0.3; }
+.light.on .dot { fill: var(--ink); opacity: 1; }
+.light.on .glow { opacity: 0.6; }
+.light.yet { opacity: 0; pointer-events: none; }
+.light.gone .dot { fill: none; stroke: var(--ink); stroke-width: 0.7; opacity: 0.7; }
+.light .member { fill: var(--hot); }
+.light.on .member { fill: var(--ink); }
+.yatra .atlas .tag { font-family: var(--text); font-weight: 700; paint-order: stroke; stroke: var(--bg); stroke-width: 0.3em; stroke-linejoin: round; fill: var(--ink); pointer-events: none; }
+.trek { fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 0.1 4; opacity: 0; transition: opacity 0.8s; }
+.trek.on { opacity: 1; }
+.key-line { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.6rem; align-items: center; }
+.key-line svg { width: 1.5rem; fill: var(--hot); }
+@media (prefers-reduced-motion: no-preference) { .trek.on { animation: march 1.1s linear infinite; } @keyframes march { to { stroke-dashoffset: -4.1; } } }
+
+/* ---- the city */
+.plan-city { width: 100%; height: auto; }
+.plan-city .rampart { fill: var(--clay); stroke: var(--ink); stroke-width: 4; }
+.plan-city .street { fill: color-mix(in oklab, var(--bg) 82%, #fff); }
+.plan-city .house { fill: #a5472a; stroke: #6d230f; stroke-width: 1; }
+.plan-city .yard { fill: #f3d5a8; }
+.plan-city .wall { fill: none; stroke: #6d230f; stroke-width: 1; }
+.plan-city .mound { fill: #cf9458; stroke: #6d230f; stroke-width: 1.4; }
+.plan-city .mound.in { fill: #ddab6e; }
+.plan-city .stair { fill: #c98a55; stroke: #6d230f; stroke-width: 1; }
+.plan-city .water { fill: #3f8fb0; stroke: #235f7a; stroke-width: 1; }
+.plan-city .ring { fill: #6d230f; }
+.plan-city .drain, .plan-city .link { fill: none; stroke: #3f8fb0; stroke-width: 2.4; stroke-dasharray: 5 2.5; }
+.plan-city .pit { fill: #235f7a; }
+.plan-city .wave { fill: none; stroke: #cdeaf5; stroke-width: 1.2; }
+.plan-city .boat { fill: #6d230f; stroke: none; }
+.plan-city g { transition: opacity 0.35s; }
+.plan-city.chosen g:not(.on) { opacity: 0.3; }
+.plan-city.chosen g.on { opacity: 1; }
+
+/* ---- the scales */
+.scales { width: 100%; height: auto; max-width: 34rem; margin-inline: auto; }
+.scales .post { fill: var(--clay); stroke: var(--edge); stroke-width: 1.5; }
+.scales .beam { fill: var(--hot); }
+.scales .pin { fill: var(--ink); }
+.scales .cord { fill: none; stroke: var(--mut); stroke-width: 1.4; }
+.scales .dish { fill: var(--hot); }
+.scales .cubes rect { fill: #cfc4b2; stroke: #5a4a3c; stroke-width: 1.2; }
+.heap circle { stroke: rgb(0 0 0 / 0.35); stroke-width: 0.8; }
+.heap.g0 circle { fill: #e4552b; } .heap.g1 circle { fill: #fffaf0; } .heap.g2 circle { fill: none; stroke: #fff6e8; stroke-width: 2.6; } .heap.g3 circle { fill: #c9743b; }
+.cubes-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; max-width: 30rem; }
+.cube { display: grid; grid-template-rows: 2.4rem auto; justify-items: center; align-items: end; gap: 0.3rem; padding: 0.5rem 0.1rem 0.4rem; border: 0; border-radius: 3px; background: var(--clay); color: var(--ink); cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--edge); font: inherit; }
+.cube i { width: var(--c); height: var(--c); background: linear-gradient(135deg, #efe6d6, #b9ab95); box-shadow: inset 0 0 0 1px #5a4a3c; }
+.cube[aria-pressed='true'] { background: var(--hot); color: var(--lit-ink); }
+.level .scales .dish, .level .scales .beam { fill: #9fe08a; }
+
+/* ---- stamps to touch */
+.yatra .stage .stamps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; align-content: start; }
+.yatra .stage .stamps.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.five .stampy { font-size: clamp(0.6875rem, 0.45rem + 1.1vw, 0.9375rem); padding-inline: 0.1rem; }
+.five .stampy svg { width: 2.2rem; height: 2.2rem; }
+.stampy { display: grid; justify-items: center; align-content: center; gap: 0.35rem; min-height: 5.8rem; padding: 0.7rem 0.3rem 0.6rem; border: 0; border-radius: 3px; background: var(--clay); color: var(--ink); font: 600 0.9375rem/1.25 var(--text); cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--edge); overflow-wrap: anywhere; }
+.stampy svg { width: 2.7rem; height: 2.7rem; }
+.stampy path, .then-now svg path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.stampy:not(:has(svg)) { min-height: 3.1rem; padding-block: 0.4rem; }
+.stampy.seen { background: color-mix(in oklab, var(--clay) 62%, var(--hot)); }
+.stampy[aria-pressed='true'] { background: var(--hot); color: var(--lit-ink); }
+.then-now svg { width: 6.5rem; height: 6.5rem; color: var(--gold); }
+.then-now svg path { stroke-width: 1.5; }
+.then-now dl { margin: 0.6rem 0 0; display: grid; gap: 3px; }
+.then-now dl > div { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 0.75rem; align-items: baseline; padding: 0.7rem 0.9rem 0.8rem; background: var(--clay); border-radius: 3px; }
+.then-now dt { font: 400 1.375rem/1.3 var(--verse); color: var(--gold); }
+.then-now dd { margin: 0; line-height: 1.5; }
+
+/* ---- the Vedic court */
+.circles, .jewels, .dial, .thali { width: min(100%, 27rem); height: auto; margin-inline: auto; overflow: visible; }
+.circle .disc { fill: var(--clay); stroke: var(--edge); stroke-width: 1.5; transition: fill 0.4s; }
+.circle.in .disc { fill: color-mix(in oklab, var(--clay) 60%, var(--bg)); }
+.circle.on .disc { fill: var(--hot); }
+.circle .seat { fill: var(--edge); }
+.circle.on .seat { fill: var(--gold); fill: color-mix(in oklab, var(--hot) 45%, #fff); }
+.circles .ring-name { font: 650 14.5px var(--text); text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: var(--clay); stroke-width: 4px; stroke-linejoin: round; }
+.circles:has(.on) .ring-name { stroke: none; }
+.circles .ring-name.lit { fill: var(--lit-ink); }
+.jewels .orbit { fill: none; stroke: var(--edge); stroke-width: 1.4; stroke-dasharray: 2 5; }
+.gem .stone { fill: var(--clay); stroke: var(--edge); stroke-width: 1.5; transition: fill 0.4s; }
+.gem .cut-line { fill: none; stroke: var(--edge); stroke-width: 1; }
+.gem.seen .stone { fill: color-mix(in oklab, var(--hot) 55%, var(--clay)); }
+.gem.on .stone { fill: var(--hot); stroke: #fff; }
+.gem.on .cut-line { stroke: #8a4a00; }
+.king path { fill: #fff6e6; }
+.jewels .under { font: 550 14px var(--text); text-anchor: middle; fill: var(--mut); }
+.verdict { width: min(76%, 19rem); height: auto; margin-inline: auto; }
+.wedge { fill: var(--clay); stroke: none; transition: fill 0.4s; }
+.wedge.yes { fill: var(--hot); } .wedge.no { fill: color-mix(in oklab, var(--clay) 55%, #5a3a10); } .wedge.on { fill: color-mix(in oklab, var(--clay) 40%, #fff); }
+.hub-disc { fill: var(--bg); }
+.ask { min-height: 17rem; display: grid; gap: 0.7rem; align-content: start; }
+.ask .go { min-width: 6.5rem; }
+.purusha { width: min(66%, 15rem); height: auto; margin-inline: auto; }
+.limb path { fill: var(--clay); stroke: var(--edge); stroke-width: 2; stroke-linejoin: round; transition: fill 0.5s; }
+.limb.seen path { fill: color-mix(in oklab, var(--hot) 60%, var(--clay)); }
+.limb.on path { fill: var(--hot); }
+.purusha .rays { stroke: var(--hot); stroke-width: 3; stroke-linecap: round; opacity: 0.22; transition: opacity 0.8s; }
+.purusha.whole .rays { opacity: 1; }
+.purusha.whole .limb path { fill: var(--hot); stroke: #fff3d8; }
+.for-all { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 2px solid var(--line); display: grid; gap: 1rem; }
+.for-all .card { max-width: 46rem; min-height: 11rem; }
+.thali .plate { fill: #b9791a; stroke: #7a4a06; stroke-width: 2; } .thali .plate.in { fill: #cf9130; stroke: #a56505; }
+.bowl .rim { fill: #7a4a06; } .bowl .grainy { fill: none; stroke: rgb(0 0 0 / 0.32); stroke-width: 1.5; stroke-linecap: round; }
+.bowl.on .rim { fill: #7d1122; }
+.bowl.on { filter: brightness(1.07); }
+.names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+.names.wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.names p { display: grid; gap: 0.15rem; align-content: start; padding: 0.8rem 0.95rem 0.9rem; background: var(--clay); border-radius: 3px; line-height: 1.45; }
+.names b { font: 400 1.5rem/1.4 var(--verse); color: var(--gold); }
+.names em { font-style: normal; font-weight: 650; }
+.heaps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem 0.5rem; max-width: 26rem; min-height: 9.5rem; align-content: end; }
+.heaps i { aspect-ratio: 1.25; background: radial-gradient(circle at 50% 100%, #fbe6a8 0 28%, #d9a21c 62%, #a8740a 100%); clip-path: polygon(50% 0, 66% 18%, 84% 52%, 100% 100%, 0 100%, 16% 52%, 34% 18%); }
+.heaps i.his { background: var(--hot); }
+.stairs { width: 100%; height: auto; }
+.step .slab { fill: var(--clay); stroke: var(--edge); stroke-width: 1.5; transition: fill 0.4s; }
+.step.done .slab { fill: color-mix(in oklab, var(--clay) 70%, var(--hot)); }
+.step.on .slab { fill: var(--hot); }
+.stairs .on-step { font: 650 13px var(--text); text-anchor: middle; } .step.on .on-step { fill: var(--lit-ink); }
+.stairs .above { font: 400 21px var(--verse); text-anchor: end; fill: var(--gold); }
+.stairs .halo-line { stroke: var(--gold); stroke-width: 2; }
+.flame-lamp { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); } .flame-lamp path { fill: #ffe39a; } .flame-lamp .glow { fill: var(--hot); opacity: 0.35; }
+
+/* ---- after the Vedas */
+.arch { width: 100%; height: auto; overflow: hidden; }
+.arch .base { fill: var(--clay); stroke: var(--edge); stroke-width: 1.5; }
+.arch .inside { fill: var(--edge); } .arch .inside.fire { fill: #e2761b; }
+.ashlar { transform-box: fill-box; transform-origin: 50% 50%; transition: transform 0.65s cubic-bezier(0.55, 0, 0.9, 0.6); }
+.ashlar path { fill: #f6d9c2; stroke: var(--edge); stroke-width: 1.6; transition: fill 0.35s; }
+.ashlar.on path { fill: var(--hot); }
+.arch .ashlar text { font: 650 12.5px var(--text); text-anchor: middle; } .arch .ashlar.on text { fill: var(--lit-ink); }
+.arch:lang(en) .ashlar text { font-size: 11.5px; }
+.arch .ashlar text { transition: opacity 0.2s; }
+.arch.fallen .ashlar { cursor: default; } .arch.fallen .ashlar text { opacity: 0; }
+.dial .light-time path { fill: #f4c95a; } .dial .dark-time path { fill: #0a2a3a; } .dial .sleep path { fill: #061a26; }
+.dial .part-of-day path { stroke: var(--bg); stroke-width: 1; transition: fill 0.3s; } .dial .part-of-day.on path { fill: #e8622a; }
+.dial .part-of-day text { font: 650 15px var(--text); text-anchor: middle; pointer-events: none; } .dial .light-time text { fill: #3a1d00; } .dial .dark-time text { fill: #cfe3ea; } .dial .part-of-day.on text { fill: #fff; }
+.dial .hand { stroke: var(--ink); stroke-width: 4; } .dial .core { fill: #ffdf8a; } .dial.by-night .core { fill: #d8e2ee; } .yatra .dial .middle { fill: #1d2a05; }
+.panas { display: grid; grid-template-columns: repeat(auto-fill, minmax(1.35rem, 1fr)); gap: 4px; min-height: 13rem; align-content: end; max-width: 27rem; }
+.panas i { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fffdf5, #b9bcc2 72%); box-shadow: inset 0 0 0 2px #7d8087; }
+.panas i[style] { background: conic-gradient(#e9ebef calc(var(--part) * 100%), transparent 0); }
+.lake { width: 100%; height: auto; border-radius: 3px; background: linear-gradient(#bfe2ea, #f3e6bd 78%); overflow: hidden; transition: background 0.6s; }
+.lake .hill.back { fill: #7fa886; } .lake .hill { fill: #3a5f3c; } .lake .water { fill: #2f86a8; transition: transform 1.4s cubic-bezier(0.5, 0, 0.3, 1); } .lake .ripples { fill: none; stroke: #cdeaf5; stroke-width: 1.4; transition: opacity 0.5s; }
+.lake .piece { fill: #c99a66; stroke: #6d4423; stroke-width: 1.4; } .lake .joints { fill: none; stroke: #6d4423; stroke-width: 1; transition: opacity 0.4s; } .lake .piece.a { transition: transform 0.9s ease-in, opacity 0.9s; }
+.lake .canal { fill: none; stroke: #2f86a8; stroke-width: 6; stroke-dasharray: 130; stroke-dashoffset: 130; transition: stroke-dashoffset 1.2s 0.6s; } .lake.canals .canal { stroke-dashoffset: 0; } .lake .crop { fill: none; stroke: #7a4a10; stroke-width: 1.3; transition: stroke 1s 1.2s; } .lake.canals .crop { stroke: #c7e06a; }
+.lake .gush { fill: #2f86a8; opacity: 0; transition: opacity 0.7s 0.3s; } .lake .rain { stroke: #dcecf4; stroke-width: 1.6; fill: none; opacity: 0; }
+.lake.broken { background: linear-gradient(#52616b, #8d8f82 78%); } .lake.broken .piece.a { transform: translate(34px, 70px) rotate(24deg); opacity: 0.85; } .lake.broken .joints, .lake.broken .ripples { opacity: 0; } .lake.broken .gush { opacity: 0.9; } .lake.broken .rain { opacity: 0.8; }
+@media (prefers-reduced-motion: no-preference) { .lake.broken .rain { animation: pour 0.6s linear infinite; } @keyframes pour { from { transform: translateY(-14px); } to { transform: translate(-5px, 0); } } }
+@media (prefers-reduced-motion: reduce) { .yatra svg * { transition: none !important; } }

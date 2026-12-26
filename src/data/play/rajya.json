@@ -1,0 +1,227 @@
+[
+  {
+    "id": "chalukya",
+    "from": 543,
+    "to": 757,
+    "at": [75.68, 15.92],
+    "name": {"hi": "चालुक्य", "en": "Chalukyas"},
+    "seat": {"hi": "बादामी", "en": "Badami"},
+    "note": ["पट्टदकल में उत्तर और दक्षिण की मंदिर शैलियाँ साथ-साथ खड़ी कीं।", "At Pattadakal they set the temple styles of north and south side by side."],
+    "url": "https://whc.unesco.org/en/list/239"
+  },
+  {
+    "id": "pallava",
+    "from": 575,
+    "to": 897,
+    "at": [79.7, 12.83],
+    "name": {"hi": "पल्लव", "en": "Pallavas"},
+    "seat": {"hi": "कांचीपुरम", "en": "Kanchipuram"},
+    "note": ["मामल्लपुरम में एक-एक चट्टान को तराशकर पूरे रथ बना दिए।", "At Mamallapuram they carved whole chariots, each out of a single rock."],
+    "url": "https://whc.unesco.org/en/list/249"
+  },
+  {
+    "id": "karkota",
+    "from": 625,
+    "to": 855,
+    "at": [75.22, 33.745],
+    "name": {"hi": "कर्कोट", "en": "Karkotas"},
+    "seat": {"hi": "कश्मीर", "en": "Kashmir"},
+    "note": ["ललितादित्य ने मार्तंड का विशाल सूर्य मंदिर बनवाया।", "Lalitaditya built the great Sun temple at Martand."],
+    "url": "https://en.wikipedia.org/wiki/Martand_Sun_Temple"
+  },
+  {
+    "id": "malla",
+    "from": 694,
+    "to": 1800,
+    "at": [87.32, 23.07],
+    "name": {"hi": "मल्ल", "en": "Mallas"},
+    "seat": {"hi": "बिष्णुपुर", "en": "Bishnupur"},
+    "note": ["पत्थर नहीं था, तो पकी मिट्टी से पूरे मंदिर गढ़ दिए।", "They had no stone, so they shaped whole temples out of baked clay."],
+    "url": "https://en.wikipedia.org/wiki/Bishnupur,_Bankura"
+  },
+  {
+    "id": "pratihara",
+    "from": 730,
+    "to": 1036,
+    "at": [79.92, 27.05],
+    "name": {"hi": "प्रतिहार", "en": "Pratiharas"},
+    "seat": {"hi": "कन्नौज", "en": "Kannauj"},
+    "note": ["सिंध से बढ़ती अरब सेनाओं को पीढ़ियों तक रोके रखा।", "For generations they held back the Arab armies advancing from Sindh."],
+    "url": "https://en.wikipedia.org/wiki/Gurjara-Pratihara_dynasty"
+  },
+  {
+    "id": "mewar",
+    "from": 734,
+    "to": 1800,
+    "at": [74.65, 24.89],
+    "name": {"hi": "मेवाड़", "en": "Mewar"},
+    "seat": {"hi": "चित्तौड़गढ़", "en": "Chittorgarh"},
+    "note": [
+      "चित्तौड़ और कुंभलगढ़ के दुर्गों से स्वतंत्रता की रक्षा की। महाराणा प्रताप यहीं के थे।",
+      "They guarded their freedom from the forts of Chittor and Kumbhalgarh. This was the land of Maharana Pratap."
+    ],
+    "url": "https://whc.unesco.org/en/list/247"
+  },
+  {
+    "id": "rashtrakuta",
+    "from": 753,
+    "to": 982,
+    "at": [77.16, 17.19],
+    "name": {"hi": "राष्ट्रकूट", "en": "Rashtrakutas"},
+    "seat": {"hi": "मान्यखेट", "en": "Manyakheta"},
+    "note": ["एलोरा का कैलास मंदिर ऊपर से नीचे, एक ही चट्टान काटकर बनाया।", "They cut the Kailasa temple at Ellora out of one rock, from the top down."],
+    "url": "https://whc.unesco.org/en/list/243"
+  },
+  {
+    "id": "chandela",
+    "from": 831,
+    "to": 1203,
+    "at": [79.92, 24.85],
+    "name": {"hi": "चंदेल", "en": "Chandelas"},
+    "seat": {"hi": "खजुराहो", "en": "Khajuraho"},
+    "note": ["खजुराहो के मंदिर बनाए। लगभग बीस आज भी खड़े हैं।", "They built the temples of Khajuraho. About twenty still stand."],
+    "url": "https://whc.unesco.org/en/list/240"
+  },
+  {
+    "id": "chola",
+    "from": 848,
+    "to": 1279,
+    "at": [79.14, 10.79],
+    "name": {"hi": "चोल", "en": "Cholas"},
+    "seat": {"hi": "तंजावुर", "en": "Thanjavur"},
+    "note": [
+      "तंजावुर का बृहदीश्वर बनाया और समुद्र पार श्रीविजय तक नौसेना भेजी। गाँव अपनी सभा घट में नाम डालकर चुनते थे।",
+      "They built the Brihadishvara at Thanjavur and sent a navy across the sea to Srivijaya. Villages chose their assembly by drawing names from a pot."
+    ],
+    "url": "https://whc.unesco.org/en/list/250"
+  },
+  {
+    "id": "solanki",
+    "from": 941,
+    "to": 1244,
+    "at": [72.1, 23.85],
+    "name": {"hi": "सोलंकी", "en": "Solankis"},
+    "seat": {"hi": "पाटन", "en": "Patan"},
+    "note": ["रानी उदयमती ने पाटन में सात तल गहरी वाव बनवाई।", "Queen Udayamati built a stepwell seven storeys deep at Patan."],
+    "url": "https://whc.unesco.org/en/list/922"
+  },
+  {
+    "id": "paramara",
+    "from": 948,
+    "to": 1305,
+    "at": [75.3, 22.6],
+    "name": {"hi": "परमार", "en": "Paramaras"},
+    "seat": {"hi": "धार", "en": "Dhar"},
+    "note": ["राजा भोज ने भोजपुर में विशाल शिव मंदिर और सरोवर का निर्माण कराया।", "King Bhoja raised a vast Shiva temple and a lake at Bhojpur."],
+    "url": "https://en.wikipedia.org/wiki/Bhojeshwar_Temple"
+  },
+  {
+    "id": "hoysala",
+    "from": 1026,
+    "to": 1343,
+    "at": [75.99, 13.21],
+    "name": {"hi": "होयसल", "en": "Hoysalas"},
+    "seat": {"hi": "हलेबीडु", "en": "Halebidu"},
+    "note": ["बेलूरु, हलेबीडु और सोमनाथपुर में तारे के आकार के मंदिर बनाए।", "They built star-shaped temples at Belur, Halebidu and Somanathapura."],
+    "url": "https://whc.unesco.org/en/list/1670"
+  },
+  {
+    "id": "ganga",
+    "from": 1038,
+    "to": 1434,
+    "at": [86.09, 19.89],
+    "name": {"hi": "पूर्वी गंग", "en": "Eastern Gangas"},
+    "seat": {"hi": "कोणार्क और पुरी", "en": "Konark and Puri"},
+    "note": ["कोणार्क का सूर्य मंदिर बनाया: चौबीस पहियों वाला पत्थर का रथ।", "They built the Sun temple of Konark, a chariot of stone on twenty-four wheels."],
+    "url": "https://whc.unesco.org/en/list/246"
+  },
+  {
+    "id": "kakatiya",
+    "from": 1163,
+    "to": 1323,
+    "at": [79.6, 17.97],
+    "name": {"hi": "काकतीय", "en": "Kakatiyas"},
+    "seat": {"hi": "वारंगल", "en": "Warangal"},
+    "note": [
+      "रानी रुद्रमा देवी का राज्य। रामप्पा मंदिर का शिखर पानी पर तैरने वाली ईंटों से बना।",
+      "The kingdom of Queen Rudrama Devi. The tower of the Ramappa temple is made of bricks that float on water."
+    ],
+    "url": "https://whc.unesco.org/en/list/1570"
+  },
+  {
+    "id": "sultanate",
+    "from": 1206,
+    "to": 1526,
+    "at": [77.2, 28.61],
+    "name": {"hi": "दिल्ली सल्तनत", "en": "Delhi Sultanate"},
+    "seat": {"hi": "दिल्ली", "en": "Delhi"},
+    "note": [
+      "पाँच तुर्क और अफ़ग़ान वंशों का शासन। 1398 में तैमूर ने दिल्ली उजाड़ दी।",
+      "The rule of five Turkic and Afghan dynasties. In 1398 Timur laid Delhi waste."
+    ],
+    "url": "https://en.wikipedia.org/wiki/Delhi_Sultanate"
+  },
+  {
+    "id": "ahom",
+    "from": 1228,
+    "to": 1826,
+    "at": [94.87, 26.94],
+    "name": {"hi": "आहोम", "en": "Ahoms"},
+    "seat": {"hi": "चराइदेव", "en": "Charaideo"},
+    "note": ["1671 में लाचित बरफुकन ने सराईघाट पर मुग़ल सेना को लौटा दिया।", "In 1671 Lachit Borphukan turned back the Mughal army at Saraighat."],
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Saraighat"
+  },
+  {
+    "id": "vijayanagara",
+    "from": 1336,
+    "to": 1646,
+    "at": [76.46, 15.335],
+    "name": {"hi": "विजयनगर", "en": "Vijayanagara"},
+    "seat": {"hi": "हम्पी", "en": "Hampi"},
+    "note": ["कृष्णदेवराय की राजधानी हम्पी में मंदिर, चौड़ी हाट और जलधाराएँ थीं।", "Krishnadevaraya’s capital at Hampi had temples, broad markets and canals."],
+    "url": "https://whc.unesco.org/en/list/241"
+  },
+  {
+    "id": "gond",
+    "from": 1480,
+    "to": 1781,
+    "at": [79.93, 23.17],
+    "name": {"hi": "गढ़ा-मंडला", "en": "Garha-Mandla"},
+    "seat": {"hi": "जबलपुर", "en": "Jabalpur"},
+    "note": ["गोंड रानी दुर्गावती 1564 में अकबर की सेना से लड़ते हुए वीरगति को प्राप्त हुईं।", "Durgavati, the Gond queen, fell fighting Akbar’s army in 1564."],
+    "url": "https://en.wikipedia.org/wiki/Rani_Durgavati"
+  },
+  {
+    "id": "mughal",
+    "from": 1526,
+    "to": 1857,
+    "at": [78.02, 27.18],
+    "name": {"hi": "मुग़ल", "en": "Mughals"},
+    "seat": {"hi": "आगरा और दिल्ली", "en": "Agra and Delhi"},
+    "note": [
+      "अकबर ने भूमि नपवाकर कर निश्चित किया। वह लेखा नीचे के अंकों में है।",
+      "Akbar had the land measured and set the tax by it. That account is in the figures below."
+    ],
+    "url": "https://whc.unesco.org/en/list/251"
+  },
+  {
+    "id": "maratha",
+    "from": 1674,
+    "to": 1818,
+    "at": [73.44, 18.23],
+    "name": {"hi": "मराठा", "en": "Marathas"},
+    "seat": {"hi": "रायगढ़", "en": "Raigad"},
+    "note": ["शिवाजी महाराज ने पहाड़ी दुर्गों और नौसेना के बल पर स्वराज्य स्थापित किया।", "Shivaji Maharaj founded his Swarajya on hill forts and a navy."],
+    "url": "https://whc.unesco.org/en/list/1739"
+  },
+  {
+    "id": "travancore",
+    "from": 1729,
+    "to": 1949,
+    "at": [77.33, 8.25],
+    "name": {"hi": "त्रावणकोर", "en": "Travancore"},
+    "seat": {"hi": "पद्मनाभपुरम", "en": "Padmanabhapuram"},
+    "note": ["मार्तंड वर्मा ने 1741 में कुलच्चल में डच सेना को हराया।", "Marthanda Varma defeated the Dutch at Colachel in 1741."],
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Colachel"
+  }
+]

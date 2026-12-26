@@ -1,21 +1,52 @@
 {
   "site": {"hi": "युग युग भारत", "en": "Yug Yug Bharat"},
-  "tagline": {"hi": "गणतंत्र की यात्रा और आज का भारत", "en": "The journey of a republic, and India today"},
-  "description": {"hi": "1950 से अब तक भारत कहाँ से कहाँ पहुँचा और आज क्या बन रहा है: जीवन, आय, खेती, बिजली, रेल, विज्ञान और खेल, एक ही स्थान पर।", "en": "How far India has come since 1950, and what it is building today: lives, incomes, farms, electricity, railways, science and sport in one place."},
-  "history": {"hi": "युग युग भारत", "en": "Yug Yug Bharat"},
+  "tagline": {"hi": "सिंधु-सरस्वती से आज तक, भारत की यात्रा", "en": "India’s journey, from the Sindhu-Saraswati to today"},
+  "description": {"hi": "भारत की यात्रा पाँच युगों में: सिंधु-सरस्वती और वेदों का प्राचीन भारत, मंदिरों और दुर्गों का मध्यकाल, ब्रिटिश काल, 1950 से गणतंत्र और आज का भारत।", "en": "India’s journey in five ages: the ancient India of the Sindhu-Saraswati and the Vedas, the medieval age of temples and forts, British times, the republic since 1950, and India today."},
+  "eras": {
+    "prachin": {
+      "name": {"hi": "प्राचीन भारत", "en": "Prachin Bharat"},
+      "short": {"hi": "प्राचीन", "en": "Ancient"},
+      "since": {"hi": "अनादि से", "en": "From the very beginning"},
+      "line": {"hi": "सिंधु-सरस्वती, वेद और पहले महान राज्य", "en": "Ancient India: the Sindhu-Saraswati, the Vedas and the first great kingdoms"}
+    },
+    "madhya": {
+      "name": {"hi": "मध्यकालीन भारत", "en": "Madhyakalin Bharat"},
+      "short": {"hi": "मध्यकाल", "en": "Medieval"},
+      "since": {"hi": "650 से", "en": "From 650"},
+      "line": {"hi": "मंदिरों, दुर्गों और वीर राज्यों का समय", "en": "Medieval India: temples, forts and brave kingdoms"}
+    },
+    "british": {
+      "name": {"hi": "ब्रिटिश भारत", "en": "British Bharat"},
+      "short": {"hi": "ब्रिटिश", "en": "British"},
+      "since": {"hi": "1757 से", "en": "From 1757"},
+      "line": {"hi": "कंपनी, राज और स्वतंत्रता का संग्राम", "en": "Company, Raj and the fight for freedom"}
+    },
+    "adhunik": {
+      "name": {"hi": "आधुनिक भारत", "en": "Adhunik Bharat"},
+      "short": {"hi": "आधुनिक", "en": "Modern"},
+      "since": {"hi": "1950 से", "en": "From 1950"},
+      "line": {"hi": "गणतंत्र की यात्रा, अंकों और कहानियों में", "en": "Modern India: the journey of the republic"}
+    },
+    "aaj": {
+      "name": {"hi": "आज का भारत", "en": "Aaj Ka Bharat"},
+      "short": {"hi": "आज", "en": "Today"},
+      "since": {"hi": "अभी", "en": "Right now"},
+      "line": {"hi": "देश में इस समय क्या बन रहा है", "en": "What the country is building today"}
+    }
+  },
+  "madhyaDescription": {"hi": "650 से 1757 का भारत: चोल, प्रतिहार, विजयनगर, आहोम और मराठा जैसे राज्य, उनके मंदिर और दुर्ग, और अकबर के समय का लेखा।", "en": "India from 650 to 1757: kingdoms such as the Cholas, Pratiharas, Vijayanagara, the Ahoms and the Marathas, their temples and forts, and the accounts of Akbar’s time."},
+  "britishDescription": {"hi": "1757 से 1947 का भारत अंकों में: कंपनी का कर और व्यापार, ब्रिटिश राज की जनगणना, रेल, डाक, वर्षा, अकाल और मताधिकार।", "en": "India from 1757 to 1947 in figures: the Company’s taxes and trade, and the census, railways, post, rains, famines and franchise of the British Raj."},
+  "history": {"hi": "आधुनिक भारत", "en": "Adhunik Bharat"},
   "historyPlain": {"hi": "1950 से अब तक", "en": "India since 1950"},
   "historyLine": {"hi": "गणतंत्र बनने से आज तक की यात्रा", "en": "The journey since we became a republic"},
   "historyDescription": {"hi": "गणतंत्र बनने से आज तक की यात्रा: जनसंख्या, स्वास्थ्य, शिक्षा, आय, महँगाई, खेती, जल, बिजली, रेल, सड़क, चुनाव, विज्ञान और खेल।", "en": "The journey since we became a republic: population, health, schools, income, prices, farms, water, electricity, railways, roads, elections, science and sport."},
   "before": {"hi": "पूर्वकथा", "en": "The Story Before"},
   "beforePlain": {"hi": "1950 से पहले के साढ़े तीन सौ वर्ष", "en": "The 350 years before 1950"},
-  "beforeLine": {"hi": "सीढ़ी-सीढ़ी नीचे उतरिए, अकबर के समय तक", "en": "Go down step by step, as far as Akbar’s time"},
-  "beforeDescription": {"hi": "1950 से पहले के साढ़े तीन सौ वर्ष अंकों में: अकबर के प्रांत, कंपनी का कर और व्यापार, ब्रिटिश राज की जनगणना, रेल, डाक, वर्षा और अकाल।", "en": "The 350 years before 1950 in figures: Akbar’s provinces, the Company’s taxes and trade, and the census, railways, post, rains and famines of the British Raj."},
-  "stream": {"hi": "सनातन धारा", "en": "The Eternal Stream"},
-  "streamPlain": {"hi": "वेदों से आज तक, एक दिन की यात्रा", "en": "From the Vedas to today, in the course of one day"},
   "homeLink": {"hi": "पहला पन्ना", "en": "First page"},
   "open": {"hi": "देखिए", "en": "Open"},
+  "stream": {"hi": "सनातन धारा", "en": "The Eternal Stream"},
+  "streamPlain": {"hi": "वेदों से आज तक, एक दिन की यात्रा", "en": "From the Vedas to today, in the course of one day"},
   "since": {"hi": "मेरे समय से", "en": "In My Time"},
-  "sinceNav": {"hi": "मेरा समय", "en": "My Time"},
   "sincePlain": {"hi": "अपनी जन्मतिथि लिखिए और देखिए, तब से देश कितना आगे बढ़ा", "en": "Enter your date of birth and see how far the country has come since"},
   "sinceDescription": {"hi": "जन्म, विवाह अथवा पहले कार्य-दिवस की तिथि लिखिए और देखिए, उस दिन से आज तक देश कितना आगे बढ़ा।", "en": "Enter the date you were born, married or started work, and see how India has changed from that day to this."},
   "date": {"hi": "तिथि", "en": "Date"},
@@ -32,8 +63,6 @@
   "menu": {"hi": "मुख्य मेन्यू", "en": "Main menu"},
   "today": {"hi": "आज का भारत", "en": "Aaj Ka Bharat"},
   "todayTitle": {"hi": "आज का भारत", "en": "Aaj Ka Bharat"},
-  "todayPlain": {"hi": "देश में अभी क्या बन रहा है", "en": "India today: what the country is building"},
-  "todayLine": {"hi": "सड़क से अंतरिक्ष तक, कौन सा काम कहाँ पहुँचा", "en": "From roads to space, how far each work has come"},
   "todayDescription": {"hi": "देश में अभी क्या बन रहा है और कौन सा काम कहाँ तक पहुँचा: सड़क, रेल, उद्योग, राजकाज और विज्ञान, स्रोत सहित।", "en": "What the country is building now and how far each work has come: roads, rail, industry, governance and science, with sources."},
   "sources": {"hi": "प्रमाण", "en": "Proof"},
   "topics": {"hi": "विषय चुनें", "en": "Choose a topic"},
@@ -92,6 +121,13 @@
   "languages": {"hi": "भाषा चुनें", "en": "Choose a language"},
   "review": {"hi": "यह अनुवाद नया है और अभी किसी जानकार पाठक ने नहीं जाँचा।", "en": "This translation is new and no fluent reader has checked it yet."},
   "detailsIn": {"hi": "परियोजनाओं का विवरण अभी हिन्दी में है।", "en": "Project details are in Hindi for now."},
+  "rajya": {
+    "head": {"hi": "किस वर्ष, कौन-कौन से राज्य", "en": "Which kingdoms, in which year"},
+    "lead": {"hi": "भारत का इतिहास एक राजधानी का इतिहास नहीं है। वर्ष बदलिए और देखिए, उस समय देश में कितने राज्य फल-फूल रहे थे।", "en": "India’s history is not the history of one capital. Change the year and see how many kingdoms were flourishing at the time."},
+    "year": {"hi": "वर्ष", "en": "Year"},
+    "map": {"hi": "मानचित्र पर बिंदु राज्य का केंद्र है, सीमा नहीं", "en": "A point on the map is the seat of a kingdom, not its borders"},
+    "see": {"hi": "और जानिए", "en": "Read more"}
+  },
   "beforePage": {
     "how": {"hi": "जितनी लंबी सीढ़ी, उतने पुराने अंक", "en": "The longer the step, the older the figures"},
     "since": {"hi": "{y} से", "en": "from {y}"},
@@ -102,8 +138,6 @@
     "guess": {"hi": "विद्वानों का अनुमान", "en": "Scholars’ estimates"},
     "after": {"hi": "1950 के पश्चात", "en": "After 1950"},
     "earlier": {"hi": "इससे पहले", "en": "Before that"},
-    "end": {"hi": "यहाँ सीढ़ियाँ समाप्त होती हैं", "en": "The steps end here"},
-    "endLine": {"hi": "इससे पुराने ग्रंथ और शिलालेख बहुत हैं, पर उनमें पूरे देश के अंक नहीं मिलते।", "en": "There are many older books and inscriptions, but none with figures for the whole country."},
     "archives": {"hi": "मूल अभिलेख देखिए", "en": "See the original records"},
     "areas": {
       "today": {"hi": "आज के भारत की सीमा में", "en": "Within today’s borders"},

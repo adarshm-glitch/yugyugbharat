@@ -1,0 +1,32 @@
+---
+// "मध्यकालीन भारत", 650 to 1757: the kingdoms first, then the figures of Akbar's time.
+import Layer from '../../components/Layer.astro';
+import Rajya from '../../components/Rajya.astro';
+import Page from '../../layouts/Page.astro';
+import { allExhibits } from '../../lib/before';
+import { eraLink } from '../../lib/eras';
+import { everyLanguage, words } from '../../lib/i18n';
+export const getStaticPaths = everyLanguage;
+const { lang } = Astro.props;
+const t = words(lang);
+const list = (await allExhibits()).filter((x) => x.era === 'mughal');
+---
+<Page lang={lang} path="/madhya/" title={t.eras.madhya.name} description={t.madhyaDescription} picture="madhya">
+  <div class="ground">
+    <div class="sheet">
+      <h1 class="era">{t.eras.madhya.name}</h1>
+      <p class="lead">{t.eras.madhya.line}</p>
+      <Rajya lang={lang} />
+    </div>
+  </div>
+  <Layer lang={lang} id="mughal" list={list} />
+  <section class="after"><p class="sheet"><a href={eraLink(lang, 'prachin').href}>{t.eras.prachin.name}</a> <a href={eraLink(lang, 'british').href}>{t.eras.british.name}</a></p></section>
+</Page>
+<style>
+  /* Turmeric ground, as on the door. */
+  .ground { --bg: light-dark(#e2a11f, #2a1a06); --ink: light-dark(#34130a, #ffe9bf); --mut: light-dark(#5b2c0c, #d8b878); --line: light-dark(#b57c0f, #6d4f1c); background: var(--bg); color: var(--ink); padding: 1rem 0 5rem; }
+  .ground h1 + .lead { margin-bottom: 2.75rem; font-weight: 600; }
+  .after { background: #1d1206; color: #ffe9bf; margin-bottom: -4rem; padding: 0.5rem 0 2rem; }
+  .after p { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .after a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 650; }
+</style>

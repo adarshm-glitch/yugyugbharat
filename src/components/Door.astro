@@ -1,0 +1,57 @@
+---
+// A door to an era or a section: its name, one line, and a stamp standing on the ground.
+interface Props { href: string; look: string; name: string; since?: string; line: string; stamp?: string; size?: number; note?: string; hreflang?: string }
+const { href, look, name, since, line, stamp, size = 4.4, note, hreflang } = Astro.props;
+// "प्राचीन भारत" stands in two lines; the last word is the second.
+const cut = name.lastIndexOf(' ');
+const parts = cut > 0 ? [name.slice(0, cut), name.slice(cut + 1)] : [name];
+---
+<a class:list={['door', look]} href={href} hreflang={hreflang} style={`--wide:${size}`}>
+  <span class="say">
+    {since && <em>{since}</em>}
+    <b>{parts.map((p, i) => <>{i > 0 && ' '}<span>{p}</span></>)}</b>
+    <small>{line}{note && <> (<bdi>{note}</bdi>)</>}</small>
+  </span>
+  {stamp && <svg viewBox="0 0 240 180" aria-hidden="true"><Fragment set:html={stamp} /><path d="M-2000 170H2400V180H-2000Z" /></svg>}
+</a>
+<style>
+  .door { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 41%; min-height: 10.5rem; overflow: hidden; color: var(--i); background: var(--b); text-decoration: none; }
+  .say { position: relative; z-index: 1; display: grid; align-content: center; gap: 0.15rem; padding: 0.9rem 0 1.5rem max(1rem, env(safe-area-inset-left)); }
+  em { font-style: normal; font-weight: 650; font-size: 0.9375rem; line-height: 1.35; }
+  b { font-family: Name, var(--display); font-weight: 400; font-size: clamp(1.4rem, (59vw - 1.2rem) / var(--wide), 3.1rem); line-height: 1.18; }
+  b:lang(en) { line-height: 1.06; }
+  b:is(:lang(kn), :lang(te), :lang(or)) { line-height: 1.32; }
+  b:is(:lang(ta), :lang(ml)) { line-height: 1.28; }
+  b:is(:lang(hi), :lang(mr), :lang(sa)) { line-height: 1; padding-top: 0.12em; }
+  b span { display: block; }
+  small { font-size: 0.9375rem; line-height: 1.4; text-wrap: balance; max-width: 22rem; }
+  svg { align-self: end; width: 100%; height: auto; overflow: visible; fill: currentColor; }
+  svg :global(.cut) { stroke: var(--b); stroke-width: 3; fill: none; }
+  svg :global(.cut.thin) { stroke-width: 2; }
+  svg :global(.gap) { fill: var(--b); }
+  svg :global(.line) { fill: none; stroke: currentColor; stroke-width: 8; }
+  svg :global(.line.mid) { stroke-width: 5; }
+  svg :global(.line.thin) { stroke-width: 2.4; }
+  .door:hover b, .door:focus-visible b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.16em; }
+  .door:focus-visible { outline: 4px solid var(--i); outline-offset: -8px; }
+  .prachin { --b: #a2341a; --i: #ffe9cf; }
+  .madhya { --b: #e2a11f; --i: #34130a; }
+  .british { --b: #22358a; --i: #e8ecff; }
+  .adhunik { --b: #1d6b4c; --i: #f0ffe9; }
+  .aaj { --b: #ee6a1c; --i: #2b0d02; }
+  .sindhu { --b: #9a3018; --i: #ffe9cf; }
+  .dharma { --b: #2a0f1a; --i: #ffc861; }
+  .rajdharma { --b: #f0b32f; --i: #35110a; }
+  .uttar { --b: #17503a; --i: #f1ffe6; }
+  @media (prefers-reduced-motion: no-preference) {
+    /* The wheel turns, the train crosses and the fire leans as the page is moved. */
+    @supports (animation-timeline: view()) {
+      svg :global(.turn) { transform-origin: 92px 98px; animation: turn linear both; animation-timeline: view(); }
+      svg :global(.move) { animation: move linear both; animation-timeline: view(); }
+      svg :global(.flame) { transform-origin: 120px 112px; animation: flame linear both; animation-timeline: view(); }
+      @keyframes turn { to { transform: rotate(-260deg); } }
+      @keyframes move { from { transform: translateX(-34px); } to { transform: translateX(34px); } }
+      @keyframes flame { 25% { transform: skewX(4deg) scaleY(1.03); } 50% { transform: skewX(-3deg) scaleY(0.98); } 75% { transform: skewX(3deg) scaleY(1.04); } }
+    }
+  }
+</style>

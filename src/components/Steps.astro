@@ -2,22 +2,24 @@
 // The steps down into the past: one for each kind of figure, as long as its record. Together they draw a stepwell.
 import Icon from './Icon.astro';
 import Ruler from './Ruler.astro';
-import { allExhibits, DEEP, ERAS, steps } from '../lib/before';
+import { ERAS, steps, type Exhibit } from '../lib/before';
 import { allTopics, dye } from '../lib/chapters';
 import { at } from '../lib/chart';
 import { fill, speaker, words, type Lang } from '../lib/i18n';
 import eras from '../data/play/eras.json';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; list: Exhibit[] }
+const { lang, list: exhibits } = Astro.props;
+const SPAN = { from: 1750, to: 1950 };
 const tr = speaker(lang);
 const w = words(lang).beforePage;
 const topics = await allTopics();
-const list = steps(await allExhibits());
-const x = (year: number) => at(Math.max(DEEP.from, Math.min(DEEP.to, year)), DEEP);
+const list = steps(exhibits);
+const layers = ERAS.filter((e) => e.id !== 'mughal');
+const x = (year: number) => at(Math.max(SPAN.from, Math.min(SPAN.to, year)), SPAN);
 ---
 <div class="well">
-  <div class="layers" aria-hidden="true">{ERAS.map((e) => <i class={e.id} style={`left:${x(e.from)}%;right:${100 - x(e.id === 'raj' ? 1950 : e.to)}%`}></i>)}</div>
-  <p class="names">{ERAS.toReversed().map((e) => <a href={`#${e.id}`} style={`left:${x(e.from)}%;width:${x(e.id === 'raj' ? 1950 : e.to) - x(e.from)}%`}>{tr(eras.eras.find((q) => q.id === e.id)!.name)}</a>)}</p>
+  <div class="layers" aria-hidden="true">{layers.map((e) => <i class={e.id} style={`left:${x(e.from)}%;right:${100 - x(e.id === 'raj' ? 1950 : e.to)}%`}></i>)}</div>
+  <p class="names">{layers.toReversed().map((e) => <a href={`#${e.id}`} style={`left:${x(e.from)}%;width:${x(e.id === 'raj' ? 1950 : e.to) - x(e.from)}%`}>{tr(eras.eras.find((q) => q.id === e.id)!.name)}</a>)}</p>
   <ol>
     {list.map((s) => (
       <li>
@@ -33,7 +35,7 @@ const x = (year: number) => at(Math.max(DEEP.from, Math.min(DEEP.to, year)), DEE
       </li>
     ))}
   </ol>
-  <Ruler span={DEEP} />
+  <Ruler span={SPAN} />
 </div>
 <style>
   .well { position: relative; margin-top: 1.25rem; }

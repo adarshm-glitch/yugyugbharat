@@ -1,18 +1,18 @@
 ---
+// The five eras, always in reach; the one being read is filled with its colour. On a phone they have a line of their own.
 import Icon from './Icon.astro';
+import { eraLink, eraOf, ERAS } from '../lib/eras';
 import { language, LANGUAGES, to, words, type Lang } from '../lib/i18n';
 interface Props { lang: Lang; path: string; home?: boolean; langs?: Lang[] }
 const { lang, path, home = false, langs } = Astro.props;
-const t = words(lang);
-const links = [['/yug/', t.history], ['/today/', t.today], ['/since/', t.sinceNav]] as const;
-const here = (href: string) => path === href || (href === '/yug/' && (path === '/before/' || path === '/dhara/' || path.startsWith('/topics/')));
+const t = words(lang), here = eraOf(path);
 ---
 <a class="skip" href="#main">{t.skip}</a>
 <header class="yy-top">
   {!home && <a class="yy-home" href={to(lang)} aria-label={t.homeLink}><Icon name="home" /></a>}
   {!home && (
     <nav aria-label={t.menu}>
-      {links.map(([href, label]) => <a href={to(lang, href)} aria-current={path === href ? 'page' : here(href) ? 'true' : undefined}>{label}</a>)}
+      {ERAS.map((id) => { const { href, its } = eraLink(lang, id); return <a href={href} hreflang={its} style={`--e:var(--e-${id})${id === 'madhya' || id === 'aaj' ? ';--on:#2b0d02' : ''}`} aria-current={href === to(lang, path) ? 'page' : here === id ? 'true' : undefined}>{t.eras[id].short}</a>; })}
     </nav>
   )}
   <details class="yy-lang">
@@ -25,16 +25,16 @@ const here = (href: string) => path === href || (href === '/yug/' && (path === '
 <style>
   .skip { position: absolute; left: 1rem; top: -4rem; z-index: 9; padding: 0.6rem 1rem; background: var(--ink); color: var(--bg); border-radius: 6px; }
   .skip:focus { top: 0.5rem; }
-  /* Where the three names do not fit beside the language button, the button takes a line of its own above them. */
-  .yy-top { font-family: var(--text); color: var(--ink); display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 0 1rem; min-height: 3.5rem; font-size: 0.9375rem; font-weight: 600; line-height: 1.2; }
+  .yy-top { font-family: var(--text); color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-height: 3.5rem; font-size: 0.9375rem; font-weight: 600; line-height: 1.2; }
   .yy-top, .yy-top * { box-sizing: border-box; }
   .yy-top a { color: inherit; text-decoration: none; white-space: nowrap; }
   .yy-home { display: grid; place-items: center; width: 2.25rem; min-height: 2.75rem; margin-inline-start: -0.45rem; font-size: 1.15rem; }
   .yy-home :global(svg) { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  nav { display: flex; flex: none; gap: 1rem; }
-  nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  nav { order: 3; flex: 1 0 100%; display: flex; justify-content: space-between; gap: 3px; font-size: clamp(0.6875rem, 0.42rem + 1.35vw, 0.9375rem); }
+  nav a { flex: 1 1 auto; display: grid; place-items: center; min-height: 2.75rem; padding: 0.15rem 0.2rem 0; border-bottom: 4px solid var(--e); }
+  @media (max-width: 23rem) { nav { margin-inline: -0.5rem; gap: 2px; } nav a { padding-inline: 0.1rem; } }
   nav a:hover { text-decoration: underline; }
-  nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.4em; }
+  nav a[aria-current] { background: var(--e); color: light-dark(var(--on, #fff), #0d1024); }
   .yy-lang { position: relative; margin-inline-start: auto; padding-block: 0.5rem; }
   summary { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.25rem; padding: 0 0.6rem; border: 1.5px solid var(--line); border-radius: 6px; cursor: pointer; list-style: none; white-space: nowrap; }
   summary::-webkit-details-marker { display: none; }
@@ -44,9 +44,7 @@ const here = (href: string) => path === href || (href === '/yug/' && (path === '
   li a { display: flex; align-items: center; min-height: 2.75rem; padding: 0.2rem 0.8rem; border-radius: 5px; font-size: 1.0625rem; font-weight: 550; line-height: 1.3; }
   li a:hover { background: var(--band); }
   li a[aria-current] { background: var(--ink); color: var(--bg); }
-  @media (max-width: 26rem) { .yy-top, nav { gap: 0 0.7rem; } .yy-top { font-size: 0.875rem; } summary { padding: 0 0.5rem; } .yy-home { width: 1.75rem; } }
-  @media (max-width: 22rem) { .yy-top, nav { gap: 0 0.5rem; } .yy-top { font-size: 0.75rem; } summary { padding: 0 0.4rem; } nav { flex: 1 0 100%; order: -1; justify-content: space-between; gap: 0 0.25rem; } }
-  @media (min-width: 48rem) { .yy-top { font-size: 1rem; } nav { gap: 1.5rem; } }
+  @media (min-width: 48rem) { .yy-top { flex-wrap: nowrap; } nav { order: 0; flex: 0 1 auto; font-size: 1rem; gap: 0.35rem; } nav a { padding-inline: 1rem; } }
 </style>
 <script>
   // A tap elsewhere or Escape closes the language menu. Changing language keeps the place on the page and the date entered.

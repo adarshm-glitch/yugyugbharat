@@ -3,9 +3,12 @@ import Icon from '../../components/Icon.astro';
 import Ruler from '../../components/Ruler.astro';
 import Page from '../../layouts/Page.astro';
 import { CHAPTERS as DHARA } from '../../data/dhara/chapters';
+import { CHAPTERS as RAJ } from '../../data/prachin/rajdharma';
+import { CHAPTERS as SINDHU } from '../../data/prachin/sindhu';
+import { CHAPTERS as UTTAR } from '../../data/prachin/uttar';
 import { dharaFor } from '../../lib/dhara/page';
 import Sources from '../../components/Sources.astro';
-import { allExhibits, DEEP, titleOf, years } from '../../lib/before';
+import { allExhibits, DEEP, pageOf, titleOf, years } from '../../lib/before';
 import { at, type Point } from '../../lib/chart';
 import { allTopics, dye } from '../../lib/chapters';
 import { everyLanguage, fill, sayDate, words, to, speaker } from '../../lib/i18n';
@@ -17,8 +20,13 @@ const t = words(lang);
 const topics = await allTopics();
 const checked = sayDate(lang, today.board[0]!.checked_on);
 const old = await allExhibits();
-/** "सनातन धारा" is written in Hindi and English, so its list of sources is too. */
+/** "प्राचीन भारत" and "सनातन धारा" are written in Hindi and English, so their lists of sources are too. */
 const its = dharaFor(lang), sayIt = speaker(its);
+const on = <T,>(page: string, list: T[]) => list.map((c) => [page, c] as const);
+const read = [
+  { name: t.eras.prachin.name, plain: t.eras.prachin.line, chapters: [...on('/prachin/sindhu/', SINDHU), ...on('/prachin/rajdharma/', RAJ), ...on('/prachin/uttar/', UTTAR)] },
+  { name: t.stream, plain: t.streamPlain, chapters: on('/dhara/', DHARA) },
+];
 /** The years an old figure stands for; a range of estimates has one for each event. */
 const marks = (x: (typeof old)[number]) => (x.series ? (x.series.points as Point[]).map((p) => p[0]) : x.ranges ? x.ranges.rows.map((r) => +r.year.slice(0, 4)) : [years(x)[0]]).filter((y) => y <= 1950);
 const strip = (pts: Point[]) => pts.map((p) => `M${at(p[0])} 0V10`).join('');
@@ -56,7 +64,7 @@ const strip = (pts: Point[]) => pts.map((p) => `M${at(p[0])} 0V10`).join('');
       <ul>
         {old.map((x) => (
           <li style={dye(topics.find((q) => q.id === x.topic)!)}>
-            <p><a class="s" href={`${to(lang, '/before/')}#${x.id}`}>{tr(titleOf(x))}</a></p>
+            <p><a class="s" href={`${to(lang, pageOf(x))}#${x.id}`}>{tr(titleOf(x))}</a></p>
             <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d={marks(x).map((y) => `M${at(y, DEEP)} 0V10`).join('')} /></svg>
             <div class="from"><Sources lang={lang} list={(x.more ?? x.series ?? x.bars ?? x.ranges)!.sources} /></div>
           </li>
@@ -65,17 +73,19 @@ const strip = (pts: Point[]) => pts.map((p) => `M${at(p[0])} 0V10`).join('');
       <Ruler span={DEEP} />
     </section>
 
-    <section style="--dye:var(--ink)">
-      <header><h2><span>{t.stream} <small>{t.streamPlain}</small></span></h2></header>
-      <ul lang={its}>
-        {DHARA.map((c) => (
-          <li>
-            <p><a class="s" href={`${to(its, '/dhara/')}#${c.id}`} hreflang={its}>{sayIt(c.name)}</a></p>
-            <p class="from">{c.sources.map((q, i) => <>{i > 0 && ', '}<a href={q.url}>{sayIt(q.name)}</a></>)}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
+    {read.map((r) => (
+      <section style="--dye:var(--ink)">
+        <header><h2><span>{r.name} <small>{r.plain}</small></span></h2></header>
+        <ul lang={its}>
+          {r.chapters.map(([page, c]) => (
+            <li>
+              <p><a class="s" href={`${to(its, page)}#${c.id}`} hreflang={its}>{sayIt(c.name)}</a></p>
+              <p class="from">{c.sources.map((q, i) => <>{i > 0 && ', '}<a href={q.url}>{sayIt(q.name)}</a></>)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
 
     <section class="plain">
       <header><h2>{t.todayTitle}</h2><a href="/data/today.json" download>JSON</a></header>

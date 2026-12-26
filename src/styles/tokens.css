@@ -14,6 +14,12 @@
   --wires: light-dark(#008a99, #35afc0);
   --motion: light-dark(#3248ac, #7187ee);
   --pride: light-dark(#9a43b3, #ca78c6);
+  /* The five eras: red pottery, turmeric, indigo, leaf and saffron. */
+  --e-prachin: light-dark(#a2341a, #d65a38);
+  --e-madhya: light-dark(#dd9a12, #f0b437);
+  --e-british: light-dark(#22358a, #7389f0);
+  --e-adhunik: light-dark(#1d6b4c, #3fa67b);
+  --e-aaj: light-dark(#ee6a1c, #ff8a3d);
   --text: 'Inter Latin', Letters, system-ui, sans-serif;
   --display: 'Display', 'Display Latin', 'Inter Latin', Letters, system-ui, sans-serif;
 }

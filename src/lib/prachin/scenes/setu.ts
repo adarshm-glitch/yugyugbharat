@@ -1,0 +1,12 @@
+import { LAKE } from '../../../data/prachin/uttar';
+import { art, card, el, say, slide, two } from '../../dhara/kit';
+import { pager } from '../tools';
+export default (host: HTMLElement) => {
+  const pic = art('svg', { viewBox: '0 0 360 240', class: 'lake', role: 'img', 'aria-label': two('सुदर्शन सरोवर और उसका बाँध', 'Lake Sudarshana and its dam') }), told = card(), n = LAKE.length; let at = 0;
+  const water = art('rect', { x: 0, y: 92, width: 236, height: 116, class: 'water' }), clip = art('clipPath', { id: 'bowl' }, art('path', { d: 'M0 82C40 96 60 176 120 196C160 206 200 206 236 206V60H0Z' }));
+  const rain = art('path', { class: 'rain', d: Array.from({ length: 46 }, (_, i) => `M${(i * 53) % 360} ${(i * 37) % 170}l-5 14`).join('') });
+  pic.append(clip, art('path', { class: 'hill back', d: 'M0 96L46 26L84 70L124 12L176 84L236 60L290 122L330 108L360 128V214H0Z' }), art('g', { 'clip-path': 'url(#bowl)' }, water, art('path', { class: 'ripples', d: 'M20 104q8 -4 16 0t16 0t16 0M110 112q8 -4 16 0t16 0t16 0M160 102q8 -4 16 0t16 0t16 0' })), art('path', { class: 'hill', d: 'M0 82C40 96 60 176 120 196C160 206 200 206 236 206H360V240H0Z' }), art('path', { class: 'gush', d: 'M232 150C262 160 280 190 360 200V214H232Z' }),
+    art('g', { class: 'dam' }, art('path', { class: 'piece a', d: 'M222 74H250L262 140H222Z' }), art('path', { class: 'piece b', d: 'M222 140H262L276 208H222Z' }), art('path', { class: 'joints', d: 'M222 96H254M222 118H258M222 162H267M222 185H271M238 74V96M232 96V118M246 118V140M236 140V162M252 162V185M240 185V208' })), art('path', { class: 'canal', d: 'M262 196C290 196 296 212 360 212' }), art('path', { class: 'crop', d: Array.from({ length: 11 }, (_, i) => `M${276 + i * 8} 206v-9m0 4l-3 -3m3 3l3 -3`).join('') }), rain);
+  const go = (i: number) => { at = Math.max(0, Math.min(n - 1, i)); bar.value = String(at); const e = LAKE[at]!; water.style.transform = `translateY(${(1 - e.level) * 112}px)`; pic.classList.toggle('broken', !!('broken' in e && e.broken)); pic.classList.toggle('canals', !!('canals' in e && e.canals)); told.replaceChildren(el('p', { class: 'where num' }, say(e.when)), el('h3', {}, say(e.name)), el('p', {}, say(e.what))); };
+  const bar = slide(two('समय', 'Time'), n - 1, 0, go), [back, on] = pager((d) => go(at + d)); host.append(el('div', { class: 'pair' }, pic, el('div', {}, el('div', { class: 'steps' }, back, bar, on), told))); go(0);
+};

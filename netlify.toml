@@ -21,3 +21,24 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# The pages were sorted into five eras in December 2026; old addresses lead to the new ones.
+[[redirects]]
+  from = "/yug/*"
+  to = "/adhunik/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/before/*"
+  to = "/british/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/:lang/yug/*"
+  to = "/:lang/adhunik/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/:lang/before/*"
+  to = "/:lang/british/:splat"
+  status = 301

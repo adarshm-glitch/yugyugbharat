@@ -41,7 +41,7 @@ const said = () => {
     for (const f of fs.readdirSync(path.join(site, dir)).filter((f) => f.endsWith('.json'))) {
       const data = read(`${dir}/${f}`);
       pairs(data, ({ hi, en }) => put(hi, en, false, true));
-      if (Array.isArray(data)) data.forEach(([, hi, en]) => put(hi, en, false, true));
+      if (Array.isArray(data) && Array.isArray(data[0])) data.forEach(([, hi, en]) => put(hi, en, false, true));
     }
   const own = (t) => { put(t, english.page?.[t] ?? inEnglish(t)); return ''; };
   inPage(fs.readFileSync(path.join(site, 'src/dashboard/body.html'), 'utf8'), own);

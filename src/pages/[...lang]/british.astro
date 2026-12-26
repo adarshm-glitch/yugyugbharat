@@ -1,0 +1,62 @@
+---
+// "ब्रिटिश भारत", 1757 to 1947: two layers, the Raj above and the Company below, each with the figures that its records hold.
+import Layer from '../../components/Layer.astro';
+import Steps from '../../components/Steps.astro';
+import Page from '../../layouts/Page.astro';
+import { allExhibits, exhibitsOf } from '../../lib/before';
+import { eraLink } from '../../lib/eras';
+import { everyLanguage, speaker, words } from '../../lib/i18n';
+import data from '../../data/play/eras.json';
+export const getStaticPaths = everyLanguage;
+const { lang } = Astro.props;
+const tr = speaker(lang);
+const t = words(lang);
+const w = t.beforePage;
+const all = await allExhibits();
+const layers = (['raj', 'company'] as const).map((id) => ({ id, list: exhibitsOf(all, id) }));
+---
+<Page lang={lang} path="/british/" title={t.eras.british.name} description={t.britishDescription} picture="british">
+  <div class="sheet head">
+    <h1 class="era">{t.eras.british.name}</h1>
+    <p class="lead">{t.eras.british.line}</p>
+    <Steps lang={lang} list={layers.flatMap((x) => x.list)} />
+    <p class="quiet">{w.how}</p>
+    <ul class="key quiet">
+      <li><i class="full"></i>{w.counted}</li>
+      <li><i class="dots"></i>{w.estimated}</li>
+      <li><i class="dia"></i>{w.border}</li>
+    </ul>
+  </div>
+  {layers.map((x) => <Layer lang={lang} id={x.id} list={x.list} />)}
+  <section class="end">
+    <div class="sheet">
+      <h2>{w.archives}</h2>
+      <ul>{data.archives.map((a) => <li><a href={a.url}><b>{tr(a.name)}</b><small>{tr(a.plain)}</small></a></li>)}</ul>
+      <p class="on"><a href={eraLink(lang, 'madhya').href}>{t.eras.madhya.name}</a> <a href={eraLink(lang, 'adhunik').href}>{t.eras.adhunik.name}</a></p>
+    </div>
+  </section>
+</Page>
+<style>
+  /* Three layers of a stepwell: the further down, the darker. The lowest is dark in both themes. */
+  .head, .end, .head ~ :global(.layer) { --l1: light-dark(#e6ebf8, #181c39); --l2: light-dark(#d3dcf1, #20264a); --l3: light-dark(#b9c6e6, #2a315c); }
+  .head { padding: 0.5rem 0 3rem; }
+  .head h1 { color: light-dark(#22358a, #a9b6ff); }
+  .lead { margin: 0.2rem 0 0.3rem; font-weight: 600; }
+  .head > .quiet { margin-top: 0.4rem; }
+  .key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.4rem; }
+  .key li { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .key i { flex: none; }
+  .full, .dots { width: 1.6rem; border-top: 3px solid var(--ink); }
+  .dots { border-top-style: dotted; }
+  .dia { width: 9px; height: 9px; margin: 0 4px; transform: rotate(45deg); border: 2px solid var(--ink); }
+
+  .end { background: var(--l2); color: var(--ink); padding: 1rem 0 3rem; margin-bottom: -4rem; --line: light-dark(#a7b5da, #465086); --mut: light-dark(#40476a, #b3bad8); }
+  .end h2 { margin-bottom: 0.75rem; font-family: var(--display); font-size: 1.75rem; line-height: var(--lh); }
+  .on { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 1.5rem !important; }
+  .on a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 650; }
+  .end p { max-width: 52ch; margin-top: 0.3rem; }
+  .end ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.5rem; }
+  .end li a { display: grid; height: 100%; align-content: center; padding: 0.75rem 0.9rem; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; line-height: 1.4; }
+  .end li a:hover b { text-decoration: underline; }
+  .end small { font-size: 0.875rem; color: var(--mut); }
+</style>

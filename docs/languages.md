@@ -27,11 +27,13 @@ One language is one file: `src/languages/<code>.json`. The build finds the file 
 
    Nothing is added if a number, a sign or a letter of another script is wrong; the message says where.
 
-3. **Finish it.** `npm run languages` shows how complete every language is. At 100% run `npm run fonts` once more (it measures the site's name in the new letters), `npm run build`, and `npm run pictures -- gu` for the pictures that WhatsApp shows.
+3. **Finish it.** `npm run languages` shows how complete every language is. At 100% run `npm run fonts` once more (it draws the site's name in the new letters), `npm run build`, and `npm run pictures -- gu` for the pictures that WhatsApp shows.
 
 4. **Have it read.** `"review": true` puts a line at the foot of every page that a fluent reader has not checked it yet. Take it out when one has.
 
-A script that is not in `src/fonts/scripts.json` needs one line there: its two fonts from Fontsource (one for reading, one for titles) and its Unicode range.
+A script that is not in `src/fonts/scripts.json` needs one line there: its two fonts from Fontsource (one for reading, one for titles) and its Unicode range. One more in `FACE` in `tools/name.mjs` gives it a heavy face for the site's name; without it the names show in the title font.
+
+"प्राचीन भारत" and "सनातन धारा" are in Hindi and English only. Other languages link to the nearer of the two by themselves.
 
 ## How a phrase is written
 

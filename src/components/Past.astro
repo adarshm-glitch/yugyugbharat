@@ -1,7 +1,7 @@
 ---
 // A line of our own time with its older years underneath: one touch draws the same story from its first figures.
 import Chart from './Chart.astro';
-import { long, titleOf, type Exhibit } from '../lib/before';
+import { long, pageOf, titleOf, type Exhibit } from '../lib/before';
 import type { Topic } from '../lib/chapters';
 import { fill, speaker, to, words, type Lang } from '../lib/i18n';
 interface Props { series: Topic['series'][number]; topic: string; lang: Lang; exhibit: Exhibit }
@@ -17,7 +17,7 @@ const first = old.series.points[0]![1].slice(0, 4);
   <div hidden>
     <Chart series={old.series} topic="before" lang={lang} id={`before-${x.id}`} span={old.span} drawing={old.drawing} past={{ title: tr(titleOf(x)), start: old.start, take: tr(x.take), area: x.area, kind: old.kind }} />
   </div>
-  <a class="deeper" href={`${to(lang, '/before/')}#${x.id}`} data-back={t.historyPlain}>
+  <a class="deeper" href={`${to(lang, pageOf(x))}#${x.id}`} data-back={t.historyPlain}>
     <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M31 3H23V9H15V15H7V21H1" /></svg>
     <span><b>{w.earlier}</b><small>{tr(titleOf(x))}, {fill(w.since, { y: first })}</small></span>
   </a>

@@ -1,13 +1,13 @@
 ---
-import { dharaFor } from '../lib/dhara/page';
+import { eraLink, ERAS } from '../lib/eras';
 import { language, words, to, type Lang } from '../lib/i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = words(lang);
-const links = [['/yug/', t.history], ['/before/', t.before], ['/dhara/', t.stream], ['/today/', t.today], ['/since/', t.since], ['/states/', t.states], ['/guess/', t.guess], ['/sources/', t.sources]] as const;
+const links = [...ERAS.map((id) => [eraLink(lang, id).href, t.eras[id].name]), ...([['/since/', t.since], ['/states/', t.states], ['/guess/', t.guess], ['/sources/', t.sources]] as const).map(([href, label]) => [to(lang, href), label])];
 ---
 <footer class="yy-foot">
-  <nav aria-label={t.site}>{links.map(([href, label]) => <a href={to(href === '/dhara/' ? dharaFor(lang) : lang, href)}>{label}</a>)}</nav>
+  <nav aria-label={t.site}>{links.map(([href, label]) => <a href={href}>{label}</a>)}</nav>
   <p>{t.footer}</p>
   {language(lang).review && <p>{t.review}</p>}
 </footer>

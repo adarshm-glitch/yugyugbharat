@@ -1,6 +1,6 @@
-// Letters for /dhara/: Tiro Devanagari Sanskrit for verses and names, and the few letters each saint's line needs.
+// Letters for /dhara/ and /prachin/: Tiro Devanagari Sanskrit for verses and names, and the few letters each saint's line needs.
 //   FONT_FOLDER=<as in tools/fonts.mjs> node tools/dhara-fonts.mjs <a clone of github.com/google/fonts>
-// Run it after changing a verse in src/data/dhara/.
+// Run it after changing a verse in src/data/dhara/ or src/data/prachin/.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -9,7 +9,7 @@ if (!google || !work) throw new Error('see the first lines of this file');
 const subset = (await import(createRequire(path.join(work, 'package.json')).resolve('subset-font'))).default;
 fs.mkdirSync(out, { recursive: true });
 const read = (p) => fs.readFileSync(path.join(site, p), 'utf8');
-const files = [...fs.globSync('src/data/dhara/*.ts', { cwd: site }), ...fs.globSync('src/lib/dhara/**/*.ts', { cwd: site }), ...fs.globSync('src/components/dhara/*', { cwd: site }), 'src/pages/[...lang]/dhara.astro', 'public/dhara/rigveda.json'];
+const files = [...fs.globSync('src/data/dhara/*.ts', { cwd: site }), ...fs.globSync('src/lib/dhara/**/*.ts', { cwd: site }), ...fs.globSync('src/components/dhara/*', { cwd: site }), ...fs.globSync('src/data/prachin/*.ts', { cwd: site }), ...fs.globSync('src/lib/prachin/**/*.ts', { cwd: site }), ...fs.globSync('src/components/prachin/*', { cwd: site }), 'src/pages/[...lang]/dhara.astro', 'public/dhara/rigveda.json'];
 const used = new Set(files.map(read).join(''));
 const between = (from, a, b) => [...from].filter((c) => c.codePointAt(0) >= a && c.codePointAt(0) <= b).join('');
 const write = async (name, font, text, variationAxes) => {

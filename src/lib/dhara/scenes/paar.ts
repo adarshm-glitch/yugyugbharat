@@ -5,7 +5,7 @@ import { sound } from '../sound';
 const at = ([lon, lat]: readonly [number, number]) => [(lon - 28) * 4, (50 - lat) * 4.3] as const;
 const COAST: [number, number] = [79.95, 10.76], STRAIT: [number, number][] = [[85, 6.4], [95, 6.2], [100.4, 3.1], [104.4, 1.1]];
 /** Sea roads, roughly as sailors on the monsoon took them. A place with none is not reached by one voyage. */
-const SEA: ([number, number][] | undefined)[] = [undefined, undefined, [COAST, ...STRAIT, [109, -2.6], [115.6, -4.6], [118, -1.6], [117.4, -0.6]], [COAST, ...STRAIT, [106.6, 6], [110, 13], [108.7, 15.7]], [COAST, ...STRAIT, [107.4, -4.6], [110.4, -6.7]], [COAST, ...STRAIT, [107.4, -4.6], [110.7, -6.6]], [COAST, ...STRAIT, [103.4, 7], [103.9, 10.3]], [COAST, ...STRAIT, [101.8, 9], [100.5, 13.3]], [COAST, ...STRAIT, [107.4, -4.6], [113, -6.4], [115.2, -7.9]], [COAST, ...STRAIT, [110.4, 12], [118.4, 21.4], [124.4, 28], [131, 30.8], [138.6, 34.2]]];
+const SEA: ([number, number][] | undefined)[] = [undefined, undefined, [COAST, ...STRAIT, [109, -2.6], [115.6, -4.6], [118, -1.6], [117.4, -0.6]], [COAST, ...STRAIT, [106.6, 6], [110, 13], [108.7, 15.7]], [COAST, ...STRAIT, [107.4, -4.6], [110.7, -6.6]], [COAST, ...STRAIT, [103.4, 7], [103.9, 10.3]], [COAST, ...STRAIT, [101.8, 9], [100.5, 13.3]], [COAST, ...STRAIT, [107.4, -4.6], [113, -6.4], [115.2, -7.9]], [COAST, ...STRAIT, [110.4, 12], [118.4, 21.4], [124.4, 28], [131, 30.8], [138.6, 34.2]]];
 export default (host: HTMLElement) => {
   const pic = art('svg', { viewBox: '180 40 200 200', class: 'sea', role: 'group', 'aria-label': two('एशिया का मानचित्र', 'A map of Asia') }), road = art('path', { class: 'road' }), wake = art('path', { class: 'wake' }), top = art('g'), told = card();
   const ship = art('g', { class: 'ship' }, art('path', { d: 'M-7 0H7L4.6 3.6H-4.6Z' }), art('path', { d: 'M-0.5 -1V-9L6 -1.6Z', class: 'sail' }), art('path', { d: 'M-1.4 -1V-7.4L-5.6 -1.6Z', class: 'sail' }));
@@ -25,7 +25,7 @@ export default (host: HTMLElement) => {
     place(quick || still ? 1 : 0); pan(from, wide, quick ? 0 : 1, () => { if (quick) { view = to; frame(); return; } halt = glide(0, 1, 3.4, place, () => { sound.bell(0.28); pan(wide, to, 1.3); }); });
   };
   const curve = (w: [number, number][]) => { const q = w.map(at); let d = `M${q[0]![0]} ${q[0]![1]}`; for (let i = 1; i < q.length - 1; i++) { const [x, y] = q[i]!, [a, c] = q[i + 1]!; d += `Q${x} ${y} ${(x + a) / 2} ${(y + c) / 2}`; } const z = q.at(-1)!; return `${d}L${z[0]} ${z[1]}`; };
-  const row = choose(two('कहाँ चलें', 'Where to'), FAR.map((f) => say(f.name)), (i) => { go(i); sound.note([7, 0, 4, 5, 2, 2, 9, 11, 4, 12][i]!); }, 6, 'chips');
+  const row = choose(two('कहाँ चलें', 'Where to'), FAR.map((f) => say(f.name)), (i) => { go(i); sound.note([7, 0, 4, 5, 2, 9, 11, 4, 12][i]!); }, 5, 'chips');
   const next = push(two('अगला तट', 'Next shore'), () => row.set((now + 1) % FAR.length), 'lead');
-  host.append(el('div', { class: 'pair' }, pic, el('div', {}, told, el('div', { class: 'row mid' }, next), row.row))); go(6, true);
+  host.append(el('div', { class: 'pair' }, pic, el('div', {}, told, el('div', { class: 'row mid' }, next), row.row))); go(5, true);
 };

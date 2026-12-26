@@ -1,0 +1,20 @@
+import { CRAFTS, GRAINS, METALS } from '../../../data/prachin/rajdharma';
+import { art, card, choose, el, say, two } from '../../dhara/kit';
+import { press } from '../tools';
+export default (host: HTMLElement) => {
+  const place = el('div', { class: 'artha-stage' }), told = card();
+  /** A plate with one small bowl for each thing named in the Chamakam. */
+  const plate = (list: typeof GRAINS, name: string) => {
+    const n = list.length, pic = art('svg', { viewBox: '0 0 340 340', class: 'thali', role: 'group', 'aria-label': name }), r = n > 8 ? 122 : 104, big = n > 8 ? 27 : 36;
+    const bowls = list.map((g, i) => { const a = -Math.PI / 2 + (i / n) * Math.PI * 2, x = 170 + r * Math.cos(a), y = 170 + r * Math.sin(a); return art('g', { class: 'bowl', transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, ...press(g.sa, () => go(i)) }, art('circle', { r: big, class: 'rim' }), art('circle', { r: big - 5, fill: g.colour }), art('path', { class: 'grainy', d: Array.from({ length: 26 }, (_, k) => { const q = k * 2.4, d = Math.sqrt(k / 26) * (big - 8); return `M${(d * Math.cos(q)).toFixed(1)} ${(d * Math.sin(q)).toFixed(1)}h1.500`; }).join('') })); });
+    const mid = art('text', { x: 170, y: 180, class: 'middle' }), go = (i: number) => { const g = list[i]!; bowls.forEach((b, k) => b.classList.toggle('on', k === i)); mid.textContent = g.sa; told.replaceChildren(el('p', { class: 'where num' }, `${i + 1} / ${n}`), el('h3', { lang: 'sa' }, g.sa), el('p', { class: 'big' }, say(g.now)), el('p', { class: 'soft' }, two('चमकम् में यजमान एक-एक का नाम लेकर कहता है: “यह मेरे लिए हो।”', 'In the Chamakam each is named in turn, with the words “may this be mine”.'))); };
+    pic.append(art('circle', { cx: 170, cy: 170, r: 164, class: 'plate' }), art('circle', { cx: 170, cy: 170, r: 156, class: 'plate in' }), ...bowls, mid); place.replaceChildren(pic); go(0);
+  };
+  const crafts = () => { const grid = el('div', { class: 'names' }, ...CRAFTS.map((c) => el('p', {}, el('b', { lang: 'sa' }, c.sa), el('span', {}, say(c.now))))); place.replaceChildren(grid); told.replaceChildren(el('p', { class: 'mantra', lang: 'sa' }, 'नमस्तक्षभ्यो रथकारेभ्यश्च वो नमो नमः'), el('p', {}, two('श्रीरुद्रम् इन सबको नमस्कार करता है। जिसके हाथ से संसार बनता है, उसमें रुद्र बसते हैं।', 'The Shri Rudram bows to each of them. Rudra lives in every hand that makes the world.')), el('p', { class: 'soft' }, two('तैत्तिरीय संहिता 4.5.4', 'Taittiriya Samhita 4.5.4'))); };
+  const share = () => {
+    const field = el('div', { class: 'heaps', 'aria-hidden': 'true' }), pick = (i: number) => { const n = [10, 8, 6][i]!; field.replaceChildren(...Array.from({ length: n }, (_, k) => el('i', { class: k === n - 1 ? 'his' : '' }))); told.replaceChildren(el('h3', {}, two(['दसवाँ भाग', 'आठवाँ भाग', 'छठा भाग'][i]!, ['One part in ten', 'One part in eight', 'One part in six'][i]!)), el('p', {}, two('किसान की उपज में से राजा का भाग, भूमि के अनुसार। शेष सब किसान का।', 'The king’s part of the harvest, according to the land. All the rest is the farmer’s.')), el('p', {}, two('बदले में वह रक्षा करता है। धर्मसूत्र यही कारण लिखता है: “उनकी रक्षा उसका धर्म है”।', 'In return he protects. That is the reason the Dharmasutra gives: “for his dharma is to guard them”.')), el('p', { class: 'soft' }, two('गौतम धर्मसूत्र 10.24-28। पशु और सोने का पचासवाँ, व्यापार का बीसवाँ भाग।', 'Gautama Dharmasutra 10.24-28. A fiftieth of cattle and gold, a twentieth of trade.'))); };
+    const row = choose(two('भाग', 'Share'), ['1/10', '1/8', '1/6'], pick, 2); place.replaceChildren(field, row.row); pick(2);
+  };
+  const tabs = choose(two('क्या देखें', 'What to see'), [two('बारह अन्न', 'Twelve grains'), two('छह धातुएँ', 'Six metals'), two('शिल्पी', 'Craftsmen'), two('राजा का भाग', 'The king’s share')], (i) => [() => plate(GRAINS, two('बारह अन्नों की थाली', 'A plate of twelve grains')), () => plate(METALS, two('छह धातुएँ', 'Six metals')), crafts, share][i]!(), 0, 'chips');
+  host.append(tabs.row, el('div', { class: 'pair' }, place, told)); plate(GRAINS, two('बारह अन्नों की थाली', 'A plate of twelve grains'));
+};

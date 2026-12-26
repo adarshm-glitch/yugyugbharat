@@ -86,9 +86,9 @@ export const CHAPTERS: Chapter[] = [
   {
     id: 'paar', hour: 'late', air: 'sea', name: b('भारत के पार भारत', 'Bharat Beyond Bharat'), line: b('समुद्र के उस पार वही कथाएँ, वही देवता', 'Across the sea, the same stories and the same gods'),
     verse: { text: 'यद॑श्विना ऊ॒हथु॑र्भु॒ज्युमस्तं॑ श॒तारि॑त्रां॒ नाव॑मातस्थि॒वांस॑म्', from: RV('1.116.5'), means: b('हे अश्विनी, तुम भुज्यु को सौ डाँड़ों वाली नाव में बिठाकर घर ले आए।', 'Ashvins, you brought Bhujyu home, seated in a ship of a hundred oars.') },
-    held: b('रामायण और महाभारत नाविकों, व्यापारियों और भिक्षुओं के साथ गए और वहीं के हो गए।', 'The Ramayana and Mahabharata travelled with sailors, traders and monks, and made new homes.'),
+    held: b('रामायण और महाभारत नाविकों, व्यापारियों और ब्राह्मणों के साथ गए और वहीं के हो गए।', 'The Ramayana and Mahabharata travelled with sailors, traders and Brahmins, and made new homes.'),
     proof: b('लगभग 3,400 वर्ष पहले तुर्की की एक संधि में मित्र, वरुण, इंद्र और नासत्य साक्षी बने: वेद के देवता तब तक इतनी दूर पहुँच चुके थे।', 'About 3,400 years ago Mitra, Varuna, Indra and the Nasatyas were called to witness a treaty in Turkey: by then the gods of the Veda had already travelled that far.'),
-    sources: [unesco(668, 'अंगकोर', 'Angkor'), unesco(642, 'प्रम्बानन', 'Prambanan'), unesco(592, 'बोरोबुदुर', 'Borobudur'), unesco(949, 'मी सन', 'My Son'), unesco(576, 'अयुत्थया', 'Ayutthaya'), unesco(121, 'काठमांडू घाटी', 'Kathmandu Valley'), wiki('Indo-Aryan_superstrate_in_Mitanni', 'मितन्नी', 'Mitanni'), wiki('Sanskrit_inscriptions_in_the_Malay_world', 'कुताई के यूप', 'Kutai yupas'), wiki('Benzaiten', 'बेंज़ाइतेन', 'Benzaiten')],
+    sources: [unesco(668, 'अंगकोर', 'Angkor'), unesco(642, 'प्रम्बानन', 'Prambanan'), unesco(949, 'मी सन', 'My Son'), unesco(576, 'अयुत्थया', 'Ayutthaya'), unesco(121, 'काठमांडू घाटी', 'Kathmandu Valley'), wiki('Indo-Aryan_superstrate_in_Mitanni', 'मितन्नी', 'Mitanni'), wiki('Sanskrit_inscriptions_in_the_Malay_world', 'कुताई के यूप', 'Kutai yupas'), wiki('Benzaiten', 'बेंज़ाइतेन', 'Benzaiten')],
   },
   {
     id: 'lipi', hour: 'late', air: 'night', name: b('पांडुलिपि', 'The Waiting Leaves'), line: b('करोड़ों पोथियाँ, पढ़े जाने की प्रतीक्षा में', 'Crores of manuscripts, waiting to be read'),

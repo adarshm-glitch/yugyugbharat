@@ -1,0 +1,69 @@
+---
+// One stretch of the time before 1950: its big days and its figures.
+import Bars from './Bars.astro';
+import Chart from './Chart.astro';
+import Icon from './Icon.astro';
+import Ranges from './Ranges.astro';
+import { ERAS, short, titleOf, type Exhibit } from '../lib/before';
+import { allTopics, dye } from '../lib/chapters';
+import { speaker, to, words, type Lang } from '../lib/i18n';
+import data from '../data/play/eras.json';
+interface Props { lang: Lang; id: (typeof ERAS)[number]['id']; list: Exhibit[]; first?: boolean }
+const { lang, id, list, first = false } = Astro.props;
+const tr = speaker(lang);
+const w = words(lang).beforePage;
+const era = ERAS.find((x) => x.id === id)!;
+const e = data.eras.find((x) => x.id === id)!;
+const topics = await allTopics();
+---
+<section class:list={['layer', id]} id={id}>
+  {!first && <div class="stairs" aria-hidden="true"></div>}
+  <div class="sheet">
+    <header>
+      <p class="span num">{era.to}<svg viewBox="0 0 12 34" aria-hidden="true"><path d="M6 1V32M1 26l5 6 5-6" /></svg>{era.from}</p>
+      <div><h2>{tr(e.name)}</h2><p>{tr(e.line)}</p></div>
+    </header>
+    <ol class="days">{e.events.map((d) => <li><b class="num">{d.y}</b><span>{tr(d)}</span></li>)}</ol>
+    <div class="shown">
+      {list.map((x) => {
+        const topic = topics.find((q) => q.id === x.topic)!;
+        const s = x.series && short(x);
+        return (
+          <article style={dye(topic)}>
+            {s ? <Chart series={s.series} topic="before" lang={lang} id={x.id} span={s.span} drawing={s.drawing} past={{ title: tr(titleOf(x)), take: tr(x.take), area: x.area, kind: s.kind }} />
+              : x.bars ? <Bars exhibit={x} lang={lang} /> : <Ranges exhibit={x} lang={lang} />}
+            <a class="now" href={to(lang, `/topics/${x.topic}/`)}><Icon name={topic.icon} /><span><small>{w.after}</small><b>{tr(topic.name)}</b></span><Icon name="next" /></a>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+<style>
+  .layer { position: relative; background: var(--bg); color: var(--ink); padding-bottom: 4.5rem; scroll-margin-top: 0; }
+  .raj { --bg: var(--l1); --band: light-dark(#d9e1f4, #20254a); --line: light-dark(#bcc7e3, #3a4270); --mut: light-dark(#4c5374, #a9b0cf); }
+  .company { --bg: var(--l2); --band: light-dark(#c4d0ec, #2a3160); --line: light-dark(#a7b5da, #465086); --mut: light-dark(#40476a, #b3bad8); --panel: light-dark(#eef2fb, #1a1e3c); }
+  .mughal { color-scheme: dark; --bg: #1d1206; --band: #2f1f0c; --ink: #ffe9bf; --line: #5f4418; --mut: #d8b878; --panel: #150c03; }
+
+  /* The edge between two layers is cut like the walls of a stepwell. */
+  .stairs { position: absolute; left: 0; right: 0; top: -1.75rem; height: 1.8rem; background: var(--bg);
+    --s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='28' viewBox='0 0 72 28'%3E%3Cpath d='M0 28V24H6V18H12V12H18V6H24V0H48V6H54V12H60V18H66V24H72V28Z'/%3E%3C/svg%3E");
+    mask: var(--s) repeat-x 50% 0 / 72px 100%; }
+  .layer header { display: flex; align-items: flex-start; gap: 1.1rem; padding: 3rem 0 0; }
+  .span { flex: none; display: grid; justify-items: center; font-weight: 700; font-size: 1.125rem; line-height: 1.2; padding-top: 0.45rem; }
+  .span svg { width: 12px; height: 34px; margin: 0.2rem 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  h2 { font-family: var(--display); font-size: calc(clamp(2.25rem, 1.6rem + 3vw, 3.5rem) * var(--size, 1)); line-height: var(--lh); overflow-wrap: break-word; }
+  header div { min-width: 0; }
+  header div p { max-width: 44ch; font-size: 1.0625rem; line-height: 1.5; }
+  .days { list-style: none; margin: 1.5rem 0 3rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 2.5rem; }
+  .days li { display: flex; gap: 0.9rem; align-items: baseline; padding: 0.45rem 0; border-top: 1px solid var(--line); line-height: 1.4; }
+  .days b { flex: none; font-weight: 720; }
+  .shown { display: grid; gap: 3.5rem; grid-template-columns: minmax(0, 1fr); }
+  article { min-width: 0; scroll-margin-top: 1rem; }
+  article :global(figure) { scroll-margin-top: 1.5rem; }
+  .now { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 0.7rem; min-height: 2.75rem; padding: 0.35rem 0.5rem 0.35rem 0.75rem; border-radius: 6px; background: color-mix(in oklab, var(--dye) 22%, var(--bg)); text-decoration: none; line-height: 1.25; }
+  .now span { display: grid; }
+  .now small { font-size: 0.8125rem; }
+  .now :global(.icon) { font-size: 1.05rem; }
+  .now:hover b { text-decoration: underline; }
+</style>

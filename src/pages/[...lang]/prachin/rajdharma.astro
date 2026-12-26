@@ -1,0 +1,13 @@
+---
+import Walk from '../../../components/prachin/Walk.astro';
+import { CHAPTERS } from '../../../data/prachin/rajdharma';
+import { b } from '../../../data/prachin/chapter';
+import { DHARA } from '../../../lib/dhara/page';
+import { to, type Lang } from '../../../lib/i18n';
+export const getStaticPaths = () => DHARA.map((lang) => ({ params: { lang: lang === 'hi' ? undefined : lang }, props: { lang } }));
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Walk lang={lang} path="/prachin/rajdharma/" picture="rajdharma" chapters={CHAPTERS} name={b('राजधर्म', 'Rajadharma')} line={b('वैदिक भारत का शासन, समाज और अर्थव्यवस्था, उसी के ग्रंथों से', 'How Vedic India was governed, lived and earned, from its own texts')}
+  description={b('वैदिक भारत का राजधर्म: राष्ट्र की प्रार्थना, सभा और समिति, राजा के रत्न, नारद के प्रश्न, चार वर्ण, अन्न और शिल्प, और न्याय की सीढ़ियाँ।', 'The Rajadharma of Vedic India: a prayer for the nation, Sabha and Samiti, the jewels of the king, Narada’s questions, the four varnas, grain and craft, and the steps of justice.')}
+  onward={[{ name: b('वैदिक सभ्यता: धर्म', 'Vedic Civilisation: Dharma'), href: to(lang, '/dhara/') }, { name: b('उत्तर-वैदिक काल', 'After the Vedas'), href: to(lang, '/prachin/uttar/') }]} />

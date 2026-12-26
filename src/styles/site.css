@@ -16,3 +16,7 @@ svg { display: block; }
 /* Indian scripts hang signs above and below the line; the room keeps them off the words around. */
 html:not(:lang(en)) .title { line-height: 1.34; padding-bottom: 0.16em; }
 .lead { font-size: 1.1875rem; line-height: 1.45; max-width: 40ch; text-wrap: balance; }
+.era { font: 400 clamp(2.4rem, 1.3rem + 5.4vw, 5rem)/1.25 Name, var(--display); text-wrap: balance; }
+.era:lang(en) { line-height: 1.08; }
+.era:is(:lang(te), :lang(kn), :lang(or)) { line-height: 1.62; }
+.era:is(:lang(ta), :lang(ml), :lang(bn), :lang(as)) { line-height: 1.42; }

@@ -1,0 +1,13 @@
+---
+import Walk from '../../../components/prachin/Walk.astro';
+import { CHAPTERS } from '../../../data/prachin/uttar';
+import { b } from '../../../data/prachin/chapter';
+import { DHARA } from '../../../lib/dhara/page';
+import { to, type Lang } from '../../../lib/i18n';
+export const getStaticPaths = () => DHARA.map((lang) => ({ params: { lang: lang === 'hi' ? undefined : lang }, props: { lang } }));
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Walk lang={lang} path="/prachin/uttar/" picture="uttar" chapters={CHAPTERS} name={b('उत्तर-वैदिक काल', 'After the Vedas')} line={b('महाजनपदों से हर्ष तक: राज्य, अर्थव्यवस्था और लोक-निर्माण', 'From the Mahajanapadas to Harsha: states, economy and public works')}
+  description={b('महाजनपदों से हर्ष तक का भारत: सोलह महाजनपद, राज्य के सात अंग, राजा का एक दिन, कौटिल्य की अर्थव्यवस्था, सुदर्शन सरोवर और राजवंश।', 'India from the Mahajanapadas to Harsha: sixteen states, the seven limbs of the state, a day of the king, the economy of Kautilya, Lake Sudarshana and the royal houses.')}
+  onward={[{ name: b('मध्यकालीन भारत', 'Madhyakalin Bharat'), href: to(lang, '/madhya/') }, { name: b('प्राचीन भारत के सब भाग', 'All of Prachin Bharat'), href: to(lang, '/prachin/') }]} />

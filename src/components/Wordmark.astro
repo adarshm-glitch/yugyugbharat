@@ -1,0 +1,47 @@
+---
+// The site's name, drawn. Its letters are cut from five layers, one in the colour of each era, in the order of the doors below,
+// and hang from one unbroken line that runs from edge to edge of the page. tools/name.mjs draws the letters; until it has, a new language shows them in English.
+import names from '../fonts/names.json';
+import { words, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; still?: boolean }
+interface Word { d: string; left: number; right: number; top: number; bottom: number }
+const { lang, still = false } = Astro.props;
+const all = names as unknown as Record<string, { bar: [number, number] | null; words: Word[] }>, { bar, words: drawn } = (all[lang] ?? all.en)!;
+const ERAS = ['prachin', 'madhya', 'british', 'adhunik', 'aaj'];
+const GAP = 210;
+/** Sets words side by side and finds the edges of the row. */
+const row = (id: string, list: Word[]) => {
+  let x = 0;
+  const set = list.map((w, i) => { const at = x - w.left; x += w.right - w.left + (i < list.length - 1 ? GAP : 0); return { d: w.d, at }; });
+  // The five layers lie between the hanging line, or the tops of the letters, and the ground line.
+  const high = bar ? bar[0] : Math.min(...list.map((w) => w.top)), top = Math.min(high, ...list.map((w) => w.top)), bottom = Math.max(0, ...list.map((w) => w.bottom));
+  return { id, set, high, top, wide: x, box: `0 ${top} ${x} ${bottom - top}` };
+};
+const rows = [row('a', drawn.slice(0, 2)), row('b', drawn.slice(2)), row('c', drawn)];
+---
+<span class:list={['wordmark', { still }]}>
+  <span class="sr">{words(lang).site}</span>
+  {rows.map((r) => (
+    <svg class={r.id} viewBox={r.box} aria-hidden="true">
+      <linearGradient id={`layers-${r.id}`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={r.high} y2="0">
+        {ERAS.map((e, i) => <><stop offset={i / 5} style={`stop-color:var(--${e})`} /><stop offset={(i + 1) / 5} style={`stop-color:var(--${e})`} /></>)}
+      </linearGradient>
+      {bar && <rect x="-9000" y={bar[0]} width="18000" height={bar[1] - bar[0]} style="fill:var(--prachin)" />}
+      <g class="hung" fill={`url(#layers-${r.id})`}>{r.set.map((w) => <path d={w.d} transform={`translate(${w.at})`} />)}</g>
+    </svg>
+  ))}
+</span>
+<style>
+  .wordmark { display: grid; gap: clamp(0.35rem, 2.4vw, 1rem); --prachin: light-dark(#a2341a, #d65a38); --madhya: light-dark(#dd9a12, #f0b437); --british: light-dark(#22358a, #7389f0); --adhunik: light-dark(#1d6b4c, #3fa67b); --aaj: light-dark(#ee6a1c, #ff8a3d); }
+  svg { width: 100%; height: auto; overflow: visible; }
+  .c { display: none; }
+  @media (min-width: 60rem) { .a, .b { display: none; } .c { display: block; } }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Once, on opening: the line is drawn across, and the letters come down from it like cloth. */
+    .wordmark:not(.still) rect { animation: draw 0.9s cubic-bezier(0.5, 0, 0.2, 1) both; transform-origin: 0 0; }
+    .wordmark:not(.still) .hung { animation: hang 1s cubic-bezier(0.3, 0, 0.1, 1) 0.45s both; }
+    .wordmark:not(.still) .b :is(rect, .hung) { animation-delay: 0.6s; }
+    @keyframes draw { from { transform: translateX(-9000px); } }
+    @keyframes hang { from { clip-path: inset(0 -5% 100%); } to { clip-path: inset(-5% -5% -5%); } }
+  }
+</style>
