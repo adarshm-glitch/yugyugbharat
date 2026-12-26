@@ -71,7 +71,9 @@ Open the topic's file and add a line to `points`: `[1951, "1950-51", 5.08]`. The
 
 The page keeps the traditional Vedic view, and says so at its opening.
 
-- The Vedas are without beginning and without author. Dates for the Vedas and Upanishads from outside the tradition are not used, and nothing is taken from the reform movements of the nineteenth century: the sixteen rites are those of the Vyasa Smriti, and the Brahmanas and Upanishads are Veda.
+- The Vedas are without beginning and without author. Dates for the Vedas and Upanishads from outside the tradition are not used, and nothing is taken from the reform movements of the nineteenth century: the sixteen rites run from Garbhadhana to Antyeshti as custom keeps them, and the Brahmanas and Upanishads are Veda.
+- "भक्ति और परंपरा" holds acharyas, sannyasis and devotees of the Sanatana sampradayas only (Vedic, Sannyasa, Vaishnava, Shaiva, Shakta, Saura, Ganapatya, Kaumara). One line in `VOICES` in `places.ts` is one person; `way` is the sampradaya, and what stands after its colon is a detail. The map joins people of the same sampradaya by itself.
+- The wheel of time follows the stone wheels of Konark (`src/lib/dhara/chakra.ts`), and the night of the page is a warm dark, never blue, so that the wheel is not taken for another emblem.
 - Every chapter in `src/data/dhara/chapters.ts` has `held`, what the tradition says, and `proof`, what a text, the sky or a count shows. A claim names its text and verse. A date in `places.ts` is the one that person's own tradition gives, and says whose it is where traditions differ.
 - `LEAVES` in `chapters.ts` holds the count of manuscripts; when a newer official figure comes, change it together with the dates in `proof` of the last chapter.
 - The sounds are made in the browser by `src/lib/dhara/sound.ts`; there are no recordings.

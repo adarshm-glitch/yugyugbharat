@@ -63,7 +63,8 @@ export const TREE: Record<'veda' | 'layer' | 'anga' | 'upa' | 'darshan', Leaf[]>
   darshan: [leaf('nyaya', 'न्याय', 'Nyaya', 'तर्क और प्रमाण: गौतम।', 'Logic and proof: Gautama.'), leaf('vaisheshika', 'वैशेषिक', 'Vaisheshika', 'पदार्थ और परमाणु: कणाद।', 'Matter and atoms: Kanada.'), leaf('sankhya', 'सांख्य', 'Sankhya', 'पुरुष और प्रकृति: कपिल।', 'Spirit and nature: Kapila.'), leaf('yoga', 'योग', 'Yoga', 'चित्त की वृत्तियों का निरोध: पतंजलि।', 'Stilling the movements of the mind: Patanjali.'), leaf('mimamsa', 'मीमांसा', 'Mimamsa', 'वैदिक वाक्य का अर्थ और धर्म: जैमिनि।', 'What Vedic sentences mean, and duty: Jaimini.'), leaf('vedanta', 'वेदांत', 'Vedanta', 'ब्रह्म की जिज्ञासा: बादरायण।', 'The inquiry into Brahman: Badarayana.')],
 };
 // ---------- 6 संस्कार ----------
-// The sixteen of Vyasa Smriti 1.13-15, in its order; the times are those of the Paraskara Grihyasutra.
+// The sixteen as they are kept today, from Garbhadhana to Antyeshti. (The verse of Vyasa Smriti 1.13-15 closes with the
+// wedding fire and the three fires instead.) The times are those of the Paraskara Grihyasutra where it gives them.
 const rite = (hi: string, en: string, whenHi: string, whenEn: string, whatHi: string, whatEn: string, age: number) => ({ name: b(hi, en), when: b(whenHi, whenEn), what: b(whatHi, whatEn), age });
 export const RITES = [
   rite('गर्भाधान', 'Garbhadhana', 'जन्म से पहले', 'before birth', 'माता-पिता संतान का संकल्प लेते हैं।', 'The parents resolve to have a child.', 0),
@@ -75,15 +76,16 @@ export const RITES = [
   rite('अन्नप्राशन', 'Annaprashana', 'छठा मास', 'sixth month', 'पहली बार अन्न का स्वाद।', 'The first solid food.', 0),
   rite('चूड़ाकर्म', 'Chudakarma', 'पहला अथवा तीसरा वर्ष', 'first or third year', 'पहला मुंडन।', 'The first haircut.', 1),
   rite('कर्णवेध', 'Karnavedha', 'तीसरा अथवा पाँचवाँ वर्ष', 'third or fifth year', 'कान छेदे जाते हैं।', 'The ears are pierced.', 3),
+  rite('विद्यारंभ', 'Vidyarambha', 'पाँचवाँ वर्ष', 'fifth year', 'सरस्वती की वंदना और पहला अक्षर।', 'A prayer to Saraswati, and the first letter.', 5),
   rite('उपनयन', 'Upanayana', 'लगभग आठवाँ वर्ष', 'around the eighth year', 'गुरु के पास जाना: यज्ञोपवीत और गायत्री।', 'Going to the teacher: the sacred thread and the Gayatri.', 8),
-  rite('वेदारंभ', 'Vedarambha', 'उपनयन के साथ अथवा पश्चात', 'with or after Upanayana', 'अध्ययन का आरंभ।', 'Study begins.', 9),
+  rite('वेदारंभ', 'Vedarambha', 'उपनयन के साथ अथवा पश्चात', 'with or after Upanayana', 'गुरु के पास वेद का अध्ययन आरंभ होता है।', 'The study of the Veda begins with the teacher.', 9),
   rite('केशांत', 'Keshanta', 'सोलहवाँ वर्ष', 'sixteenth year', 'दाढ़ी का पहला क्षौर, और गुरु को गौ का दान।', 'The first shave, and the gift of a cow to the teacher.', 16),
   rite('समावर्तन', 'Samavartana', 'लगभग 24 वर्ष', 'about 24', 'विद्या पूरी, स्नान और घर की ओर।', 'Studies done, a bath, and the road home.', 24),
   rite('विवाह', 'Vivaha', 'लगभग 25 वर्ष', 'about 25', 'अग्नि के सामने सात पग साथ।', 'Seven steps together before the fire.', 25),
-  rite('विवाहाग्नि', 'Vivahagni', 'विवाह के पश्चात', 'after the wedding', 'विवाह की अग्नि घर लाई जाती है और जीवन भर जलती है।', 'The wedding fire is brought home and kept alight for life.', 25),
-  rite('त्रेताग्नि', 'Tretagni', 'गृहस्थ जीवन में', 'in the householder’s years', 'तीन वैदिक अग्नियों की स्थापना: गार्हपत्य, आहवनीय और दक्षिणाग्नि।', 'The three Vedic fires are set up: Garhapatya, Ahavaniya and Dakshinagni.', 30),
+  rite('अंत्येष्टि', 'Antyeshti', 'जीवन के अंत पर', 'at the end of life', 'देह अग्नि को सौंपी जाती है: अंतिम आहुति स्वयं देह है।', 'The body is given to the fire: the last offering is the body itself.', 100),
 ];
-export const ASHRAMS = [{ name: b('ब्रह्मचर्य', 'Student'), from: 9, to: 12 }, { name: b('गृहस्थ', 'Householder'), from: 13, to: 15 }];
+/** The four ashramas, on a path where each of the first fifteen rites is one step and the last is three steps further. */
+export const ASHRAMS = [{ name: b('ब्रह्मचर्य', 'Student'), from: 9.62, to: 13.4 }, { name: b('गृहस्थ', 'Householder'), from: 13.6, to: 15 }, { name: b('वानप्रस्थ', 'Forest'), from: 15.12, to: 16 }, { name: b('संन्यास', 'Renouncer'), from: 16.12, to: 17 }];
 // ---------- 7 ऋतु ----------
 const feast = (hi: string, en: string, dayHi: string, dayEn: string, also: [string, string, string, string][] = []) => ({ name: b(hi, en), day: b(dayHi, dayEn), also: also.map(([a, c, d, e]) => ({ name: b(a, c), where: b(d, e) })) });
 export const VEDIC = [b('मधु', 'Madhu'), b('माधव', 'Madhava'), b('शुक्र', 'Shukra'), b('शुचि', 'Shuchi'), b('नभस्', 'Nabhas'), b('नभस्य', 'Nabhasya'), b('इष', 'Isha'), b('ऊर्ज', 'Urja'), b('सहस्', 'Sahas'), b('सहस्य', 'Sahasya'), b('तपस्', 'Tapas'), b('तपस्य', 'Tapasya')];

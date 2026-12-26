@@ -1,4 +1,5 @@
 import { DAY, UNITS } from '../../../data/dhara/lists';
+import { chakra, HUB, nave } from '../chakra';
 import { awake, choose, count, el, glide, plate, push, say, slide, still, two } from '../kit';
 import { julian, panchang, sunrise } from '../panchang';
 import { sound } from '../sound';
@@ -25,34 +26,32 @@ export default (host: HTMLElement) => {
   const stage = el('div', { class: 'round' }), said = el('div', { class: 'card mid', 'aria-live': 'polite' });
   let at = 0, z = 0, stop = () => {}, spin = 0;
   const p = plate(stage, two('चक्र के भीतर चक्र', 'Wheels within wheels'), (w) => w, () => {});
-  const GROW = 3.4;
+  const GROW = 1 / HUB;
   const paint = (t: number) => {
-    const { g, w } = p, R = w * 0.47;
+    const { g, w } = p, R = w * 0.485;
     if (!w) return;
-    g.clearRect(0, 0, w, w); g.save(); g.translate(w / 2, w / 2);
-    for (let j = Math.max(0, Math.floor(z) - 3); j <= Math.min(UNITS.length - 1, Math.ceil(z) + 1); j++) {
+    g.clearRect(0, 0, w, w); g.save(); g.translate(w / 2, w / 2); g.imageSmoothingQuality = 'high';
+    for (let j = Math.min(UNITS.length - 1, Math.ceil(z) + 1); j >= Math.max(0, Math.floor(z) - 3); j--) {
       const r = R * GROW ** (j - z), n = UNITS[j]!.n, near = Math.max(0, 1 - Math.abs(j - z));
-      if (r < 3 || r > R * GROW) continue;
-      const fade = r > R * 1.02 ? Math.max(0, 1 - (r - R) / (R * 1.2)) : Math.min(1, r / 14);
-      g.save(); g.rotate((j % 2 ? -1 : 1) * t * (0.05 + near * 0.05) + spin);
-      const hub = j ? r / GROW : r * 0.12, many = Math.min(n, n > 400 ? 180 : n);
-      g.strokeStyle = `rgba(255, ${190 + near * 30}, ${97 + near * 60}, ${fade * (0.35 + near * 0.6)})`;
-      g.lineWidth = Math.max(0.6, Math.min(5, (r / R) * (n > 40 ? 1.2 : 3.4)));
+      if (r < 4 || r > R * GROW * 0.98) continue;
+      g.save(); g.globalAlpha = r > R * 1.02 ? Math.max(0, 1 - (r - R) / (R * 1.2)) : Math.min(1, r / 12);
+      const turn = (j % 2 ? -1 : 1) * t * (0.04 + near * 0.04) + spin;
       if (n === 1) {
-        // A nimesha is a blink: the innermost wheel is an eye.
-        g.rotate(-((j % 2 ? -1 : 1) * t * (0.05 + near * 0.05) + spin)); const shut = still ? 1 : Math.min(1, Math.abs(Math.sin(t * 0.9)) * 6), e = r * 0.62, lid = e * 0.62 * shut;
-        g.beginPath(); g.moveTo(-e, 0); g.quadraticCurveTo(0, -lid * 1.7, e, 0); g.quadraticCurveTo(0, lid * 1.7, -e, 0); g.stroke(); g.save(); g.clip(); g.fillStyle = `rgba(255, 200, 97, ${fade * 0.9})`; g.beginPath(); g.arc(0, 0, e * 0.34, 0, 7); g.fill(); g.fillStyle = '#0b0f33'; g.beginPath(); g.arc(0, 0, e * 0.15, 0, 7); g.fill(); g.restore();
-      } else { g.beginPath(); for (let i = 0; i < many; i++) { const a = (i / many) * Math.PI * 2, from = n > 40 ? r * 0.86 : hub * 1.04; g.moveTo(Math.cos(a) * from, Math.sin(a) * from); g.lineTo(Math.cos(a) * r * 0.97, Math.sin(a) * r * 0.97); } g.stroke(); }
-      g.lineWidth = Math.max(0.8, (r / R) * 6); g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.stroke();
-      g.lineWidth = Math.max(0.4, (r / R) * 1.4); g.beginPath(); g.arc(0, 0, r * 0.945, 0, Math.PI * 2); g.stroke();
+        // A nimesha is a blink: the innermost wheel is a lotus with an eye.
+        g.save(); g.rotate(turn); nave(g, r * 0.99); g.restore();
+        const shut = still ? 1 : Math.min(1, Math.abs(Math.sin(t * 0.9)) * 6), e = r * 0.56, lid = e * 0.62 * shut;
+        g.beginPath(); g.moveTo(-e, 0); g.quadraticCurveTo(0, -lid * 1.7, e, 0); g.quadraticCurveTo(0, lid * 1.7, -e, 0); g.fillStyle = '#fff3d6'; g.fill(); g.strokeStyle = '#3a1407'; g.lineWidth = Math.max(0.8, r * 0.03); g.stroke(); g.save(); g.clip(); g.fillStyle = '#a63a12'; g.beginPath(); g.arc(0, 0, e * 0.36, 0, 7); g.fill(); g.fillStyle = '#1d0805'; g.beginPath(); g.arc(0, 0, e * 0.17, 0, 7); g.fill(); g.restore();
+      } else { g.rotate(turn); g.drawImage(chakra(n), -r, -r, r * 2, r * 2); }
       g.restore();
     }
+    // The sun stands still while the wheels turn: light from the upper left, shade at the lower right.
+    g.globalCompositeOperation = 'source-atop'; const sun = g.createLinearGradient(-R * 0.7, -R * 0.7, R * 0.7, R * 0.7); sun.addColorStop(0, 'rgba(255, 238, 200, .24)'); sun.addColorStop(0.45, 'rgba(255, 238, 200, 0)'); sun.addColorStop(1, 'rgba(34, 8, 4, .38)'); g.fillStyle = sun; g.fillRect(-w / 2, -w / 2, w, w);
     g.restore();
   };
   const go = (k: number) => {
     at = Math.max(0, Math.min(UNITS.length - 1, k)); bar.value = String(at);
     const u = UNITS[at]!, before = UNITS[at - 1];
-    said.replaceChildren(el('h3', {}, say(u.name)), el('p', { class: 'big num' }, length(u.s)), el('p', {}, before ? `${count(u.n)} ${say(before.name)}${at === 12 ? two(' और उनकी संधियाँ', ' and the twilights between') : ''}` : say(u.like)), before ? el('p', { class: 'soft' }, say(u.like)) : '');
+    said.replaceChildren(el('h3', {}, say(u.name)), el('p', { class: 'big num' }, length(u.s)), el('p', {}, before ? el('i', { class: 'stud' }) : '', before ? `${count(u.n)} ${say(before.name)}${at === 12 ? two(' और उनकी संधियाँ', ' and the twilights between') : ''}` : say(u.like)), before ? el('p', { class: 'soft' }, at === 4 ? two('कोणार्क के चक्र जैसे आठ चौड़े अर, दिन-रात के आठ प्रहर', 'Eight broad spokes, as at Konark, for the eight praharas of a day and night') : say(u.like)) : '');
     stop(); stop = glide(z, at, 0.9, (v) => { z = v; if (still) paint(0); }); sound.note(at);
   };
   const bar = slide(two('काल की इकाई', 'Unit of time'), UNITS.length - 1, 0, go);
@@ -75,7 +74,7 @@ export default (host: HTMLElement) => {
       if (on) { g.strokeStyle = 'rgba(255, 200, 97, .55)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(Math.cos(a) * R * 0.66, Math.sin(a) * R * 0.66); g.lineTo(Math.cos(a) * R * 0.82, Math.sin(a) * R * 0.82); g.stroke(); }
     }
     const r = R * 0.58, f = shown * Math.PI / 180;
-    g.fillStyle = '#262b58'; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
+    g.fillStyle = '#3d2230'; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
     // The lit side is on the right while the moon grows, as it is seen from Bharat.
     const grow = shown < 180, c = Math.cos(f);
     g.fillStyle = '#fbf3dc'; g.beginPath(); g.arc(0, 0, r, -Math.PI / 2, Math.PI / 2, !grow); g.ellipse(0, 0, Math.abs(c) * r, r, 0, Math.PI / 2, -Math.PI / 2, grow ? c > 0 : c < 0); g.fill();

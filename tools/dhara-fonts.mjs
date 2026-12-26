@@ -46,7 +46,7 @@ for (const word of new Set(files.map(read).join(' ').match(/[\u0900-\u097f\u1cd0
   console.log('tiro'.padEnd(12), `${Math.round(data.length / 1024)} KB`, glyphs.size, 'glyphs');
 }
 const places = new Set(read('src/data/dhara/places.ts'));
-for (const [name, a, b, noto] of [['tamil', 0xb80, 0xbff, 'tamil'], ['kannada', 0xc80, 0xcff, 'kannada'], ['telugu', 0xc00, 0xc7f, 'telugu'], ['malayalam', 0xd00, 0xd7f, 'malayalam'], ['odia', 0xb00, 0xb7f, 'oriya'], ['bangla', 0x980, 0x9ff, 'bengali'], ['gujarati', 0xa80, 0xaff], ['gurmukhi', 0xa00, 0xa7f]]) {
+for (const [name, a, b, noto] of [['tamil', 0xb80, 0xbff, 'tamil'], ['kannada', 0xc80, 0xcff, 'kannada'], ['telugu', 0xc00, 0xc7f, 'telugu'], ['malayalam', 0xd00, 0xd7f, 'malayalam'], ['odia', 0xb00, 0xb7f, 'oriya'], ['bangla', 0x980, 0x9ff, 'bengali'], ['gujarati', 0xa80, 0xaff]]) {
   const own = noto && path.join(work, `node_modules/@fontsource-variable/noto-sans-${noto}/files/noto-sans-${noto}-${noto}-wght-normal.woff2`), folder = path.join(google, `ofl/notosans${name}`);
   await write(name, own || path.join(folder, fs.readdirSync(folder).find((f) => f.endsWith('.ttf'))), `${between(places, a, b)} \u200c\u200d`, own ? { wght: 500 } : { wght: 500, wdth: 100 });
 }

@@ -1,9 +1,9 @@
 /* "सनातन धारा": one day of sky, and an altar of bricks. The colours are the hours; fire is the only accent. */
-body.night { color-scheme: dark; --bg: #080b24; --ink: #f4efff; --mut: #b7b1da; --line: #353b70; --panel: #12163c; --band: #161b45; background: #080b24; }
+body.night { color-scheme: dark; --bg: #14070e; --ink: #fff3ea; --mut: #dabdb8; --line: #5b2c36; --panel: #29111b; --band: #311522; background: #14070e; }
 .dhara { --verse: Tiro, Letters, serif; --page: min(100% - 2rem, 66rem); position: relative; overflow-x: clip; font-size: 1.0625rem; line-height: 1.5; }
 .dhara :is(.night, .late, .dusk) { color-scheme: dark; }
 .dhara :is(.morning, .day, .gold, .dawn) { color-scheme: light; }
-.night { --bg: #0b0f33; --ink: #f4efff; --mut: #bdb7e0; --line: #3b4180; --clay: #1d2356; --edge: #4d549b; --hot: #ff9a45; --gold: #ffc861; --lit-ink: #2a0d02; }
+.night { --bg: #1d0a13; --ink: #fff3ea; --mut: #dcc0ba; --line: #63303a; --clay: #3d1822; --edge: #8a4a45; --hot: #ff9a45; --gold: #ffc861; --lit-ink: #2a0d02; }
 .morning { --bg: #ffe6dd; --ink: #2b1136; --mut: #6d4a66; --line: #e5b6ab; --clay: #ffd2c4; --edge: #d58f80; --hot: #c8321f; --gold: #a85a00; --lit-ink: #fff6ea; }
 .day { --bg: #dcf0fb; --ink: #0f2540; --mut: #44607c; --line: #a4cbe2; --clay: #bfe0f3; --edge: #6fa6c8; --hot: #c5390f; --gold: #8a5a00; --lit-ink: #fff6ea; }
 .gold { --bg: #ffe7a6; --ink: #33190a; --mut: #6f4c22; --line: #dcb760; --clay: #fbd57c; --edge: #c0913a; --hot: #b42d0c; --gold: #7c4d00; --lit-ink: #fff6ea; }
@@ -46,7 +46,7 @@ body.night { color-scheme: dark; --bg: #080b24; --ink: #f4efff; --mut: #b7b1da; 
 .dhara input[type='date'] { font: 600 1rem/1.25 var(--text); min-height: 2.75rem; padding: 0.4rem 0.75rem; border: 0; border-radius: 3px; background: var(--clay); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--edge); }
 
 /* ---- the opening */
-.opening { position: relative; display: grid; justify-items: center; align-content: start; text-align: center; padding: 0.5rem 1rem 3.5rem; background: linear-gradient(#080b24, #0b0f33) !important; }
+.opening { position: relative; display: grid; justify-items: center; align-content: start; text-align: center; padding: 0.5rem 1rem 3.5rem; background: linear-gradient(#14070e, #1d0a13) !important; }
 .opening > * { position: relative; }
 .opening .stars { position: absolute; inset: 0; background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 78% 9%, #ffe9c4, transparent), radial-gradient(1.4px 1.4px at 62% 31%, #fff, transparent), radial-gradient(1px 1px at 31% 44%, #cfd6ff, transparent), radial-gradient(1.2px 1.2px at 88% 52%, #fff, transparent), radial-gradient(1px 1px at 47% 72%, #fff, transparent), radial-gradient(1.3px 1.3px at 19% 83%, #ffe9c4, transparent); background-size: 260px 240px, 310px 280px, 230px 330px, 290px 210px, 350px 300px, 270px 260px, 330px 310px; opacity: 0.85; }
 .opening .lead { font-size: 1.25rem; max-width: none; }
@@ -114,7 +114,7 @@ cite { font-style: normal; color: var(--mut); font-size: 0.9375rem; }
 .sandhya .disc { fill: #ffdf8a; } .sandhya .halo { fill: #ffb65a; opacity: 0.22; } .sandhya .halo.two { opacity: 0.35; }
 .sandhya .rays { stroke: #d8501c; stroke-width: 3; stroke-linecap: round; fill: none; transform: rotate(calc(var(--p) * 140deg)); }
 .sandhya .bird { fill: #45142f; opacity: 0.8; }
-.dawn.sandhya { background: linear-gradient(#0b0f33, #45215c 22%, #a93c56 48%, #f0825a 72%, #ffcdb0); } .dawn .hill { fill: #ffe6dd; } .dawn .far { fill: #d9706a; }
+.dawn.sandhya { background: linear-gradient(#1d0a13, #4b1c4a 22%, #a93c56 48%, #f0825a 72%, #ffcdb0); } .dawn .hill { fill: #ffe6dd; } .dawn .far { fill: #d9706a; }
 .noon.sandhya { height: clamp(9rem, 26svh, 14rem); background: linear-gradient(#ffe6dd, #dcf0fb 80%); } .noon .orb { transform: translate(200px, calc(170px - var(--p) * 70px)); } .noon .disc { fill: #fff3c4; } .noon .halo { fill: #ffe08a; }
 .low.sandhya { height: clamp(10rem, 30svh, 16rem); background: linear-gradient(#dcf0fb, #f7ecc8 46%, #ffd982); } .low .orb { transform: translate(300px, calc(78px + var(--p) * 64px)); } .low .hill { fill: #ffe7a6; } .low .far { fill: #e3b85e; }
 .dusk.sandhya { background: linear-gradient(#ffe7a6, #ffae5c 26%, #e8584b 52%, #8c2c5e 74%); } .dusk .orb { transform: translate(200px, calc(58px + var(--p) * 150px)); } .dusk .disc { fill: #ffd06b; } .dusk .water { fill: #2f1347; } .dusk .hill { fill: #35123f; } .dusk .glint { stroke: #ffae5c; stroke-width: 2.6; stroke-linecap: round; opacity: calc(0.85 - var(--n) * 0.07); }
@@ -191,9 +191,9 @@ cite { font-style: normal; color: var(--mut); font-size: 0.9375rem; }
 .route { fill: none; stroke: var(--gold); stroke-width: 1.3; stroke-dasharray: 2 4; stroke-linecap: round; opacity: 0.8; } .spot { cursor: pointer; } .spot path { fill: var(--hot); stroke: var(--bg); stroke-width: 1; } .spot.on path { fill: #ffe39a; transform: scale(1.75); } .spot .touch { fill: transparent; }
 .lamp .glow { fill: #ffb347; opacity: 0.42; } .lamp path { fill: #8d4a1f; } .lamp .fire { fill: #ffe39a; }
 .dark .river { opacity: 0.32; } .web path { fill: none; stroke-width: 1.5; opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s, opacity 0.6s; } .web .lit { opacity: 0.55; stroke-dashoffset: 0; }
-.dhara .veda { --s: #ffd25c; } .dhara .shramana { --s: #7fd6e8; } .dhara .sangam { --s: #8fd68b; } .dhara .bhakti { --s: #ff8a5c; } .dhara .sikh { --s: #b9a5ff; } .web path { stroke: var(--s); } .voice { cursor: pointer; } .voice circle { fill: var(--edge); } .voice .touch { fill: transparent; } .voice .glow { fill: var(--s); opacity: 0; transition: opacity 0.6s; } .voice.lit circle:last-child { fill: var(--s); } .voice.lit .glow { opacity: 0.22; } .voice.on .glow { opacity: 0.6; } .voice.on circle:last-child { fill: #fff; r: 5.4px; }
-p.key { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.9375rem; } p.key i { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--s); margin-inline-end: 0.4em; }
-.card .line { display: block; font: 400 1.5rem/1.65 Tiro, Lines, Letters, serif; color: var(--gold); overflow-wrap: anywhere; } #bhakti .card { min-height: 15rem; }
+.dhara .veda { --s: #ffd84f; } .dhara .sannyasa { --s: #ff8a35; } .dhara .vaishnava { --s: #6cd0f5; } .dhara .shaiva { --s: #f1eef7; } .dhara .shakta { --s: #ff5b78; } .dhara .deva { --s: #8fdc7c; } .web path { stroke: var(--s); } .voice { cursor: pointer; } .voice circle { fill: var(--edge); } .voice .touch { fill: transparent; } .voice .glow { fill: var(--s); opacity: 0; transition: opacity 0.6s; } .voice.lit circle:last-child { fill: var(--s); } .voice.lit .glow { opacity: 0.22; } .voice.on .glow { opacity: 0.6; } .voice.on circle:last-child { fill: #fff; r: 5.4px; }
+#bhakti .chips i { background: var(--s); border-radius: 50%; margin-inline-end: 0.35em; } .card .way { font-weight: 600; } .card .way i { display: inline-block; width: 0.7em; height: 0.7em; margin-inline-end: 0.45em; border-radius: 50%; background: var(--s); } .voice.out { opacity: 0.22; pointer-events: none; } .ways { display: grid; gap: 0.5rem; }
+.card .line { display: block; font: 400 1.5rem/1.65 Tiro, Lines, Letters, serif; color: var(--gold); overflow-wrap: anywhere; } #bhakti .card { min-height: 14.5rem; } #bhakti .pair { align-items: start; }
 /* ---- 11 beyond */
 .sea { width: 100%; height: auto; background: radial-gradient(circle at 50% 40%, #0e2350, #071232 75%); border-radius: 3px; } .sea .land { fill: #26356b; stroke: #5b72b8; stroke-width: calc(0.7px * var(--k, 1)); } .road { fill: none; stroke: #8fa6e6; stroke-width: calc(1px * var(--k, 1)); stroke-dasharray: 1 3; opacity: 0.6; } .wake { fill: none; stroke: #ffcf6b; stroke-width: calc(1.6px * var(--k, 1)); stroke-linecap: round; } .port { cursor: pointer; } .port circle:last-child { fill: #ff9450; } .port.on circle:last-child { fill: #ffe39a; r: 2.6px; } .ship path { fill: #b26a22; } .ship .sail { fill: #fff3d6; } #paar .card { min-height: 9.5rem; }
 /* ---- 12 leaves */
@@ -207,15 +207,17 @@ p.key { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.9375rem; 
 .night .yy-foot { margin-top: 0; }
 
 /* ---- always at hand, and never over the words: the altar, the chapter and the sound */
-.dock { position: sticky; z-index: 8; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; height: 3.1rem; padding: 0 max(0.4rem, calc(50% - 33rem)) 6px; background: #1a0f2e; color: #ffe9c4; }
-.dock button { display: inline-flex; align-items: center; gap: 0.35rem; min-width: 2.9rem; height: 2.75rem; padding: 0 0.6rem; border: 0; background: none; color: inherit; font: 650 0.9375rem var(--text); cursor: pointer; } .dock button:hover { background: #3a2358; } .dock .sound { justify-content: center; }
+.dock { position: sticky; z-index: 8; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; height: 3.1rem; padding: 0 max(0.4rem, calc(50% - 33rem)) 6px; background: #2b0f18; color: #ffe9c4; }
+.dock button { display: inline-flex; align-items: center; gap: 0.35rem; min-width: 2.9rem; height: 2.75rem; padding: 0 0.6rem; border: 0; background: none; color: inherit; font: 650 0.9375rem var(--text); cursor: pointer; } .dock button:hover { background: #4a1f2a; } .dock .sound { justify-content: center; }
 .dock .now { flex: 1; min-width: 0; text-align: center; padding-top: 4px; font: 400 1.1875rem/1.3 var(--verse); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.course { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; } .course i { height: 5px; background: #4a3569; transition: background 0.6s; } .course .lit { background: #ff9a45; } .course .here { background: #ffe39a; }
+.course { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; } .course i { height: 5px; background: #6b3a40; transition: background 0.6s; } .course .lit { background: #ff9a45; } .course .here { background: #ffe39a; }
 .chapter, .finish { scroll-margin-top: 3.1rem; }
 .dock svg { width: 1.9rem; height: 1.6rem; fill: #ff9a45; } .dock .off { fill: none; stroke: #ffe9c4; stroke-width: 3.4; stroke-linecap: round; } .dock [aria-pressed='true'] .off { display: none; } .dock [aria-pressed='false'] .bellbody { opacity: 0.55; }
-.plan { border: 0; border-radius: 4px; padding: 1rem 1.1rem 1.25rem; width: min(100% - 1.5rem, 30rem); max-height: calc(100dvh - 2rem); overflow: auto; color-scheme: dark; --bg: #0b0f33; --ink: #f4efff; --mut: #bdb7e0; --clay: #1d2356; --edge: #4d549b; --hot: #ff9a45; --gold: #ffc861; --lit-ink: #2a0d02; background: var(--bg); color: var(--ink); box-shadow: 0 0 0 1.5px var(--edge); }
+.plan { border: 0; border-radius: 4px; padding: 1rem 1.1rem 1.25rem; width: min(100% - 1.5rem, 30rem); max-height: calc(100dvh - 2rem); overflow: auto; color-scheme: dark; --bg: #1d0a13; --ink: #fff3ea; --mut: #dcc0ba; --clay: #3d1822; --edge: #8a4a45; --hot: #ff9a45; --gold: #ffc861; --lit-ink: #2a0d02; background: var(--bg); color: var(--ink); box-shadow: 0 0 0 1.5px var(--edge); }
 .plan::backdrop { background: rgb(6 8 30 / 0.7); } .plan .close { float: inline-end; } .plan ol { margin: 0.75rem 0 0; padding: 0; list-style-position: inside; columns: 2; column-gap: 1rem; } .plan li { break-inside: avoid; } .plan li a { display: inline-flex; align-items: center; min-height: 2.6rem; font-weight: 600; text-decoration: none; color: inherit; line-height: 1.25; } .plan li a:hover { text-decoration: underline; }
 @media (max-width: 26rem) { .plan ol { columns: 1; } }
+
+.stud { display: inline-block; width: 0.68em; height: 0.68em; margin-inline-end: 0.4em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fffbe6, #ffcf4d 45%, #a85a00); }
 
 /* ---- the sky of the Shatapatha */
 .side.whole { display: block !important; } #kaal .whole { justify-items: stretch; } #kaal .whole .card { text-align: center; margin-inline: auto; } #kaal .whole > .line { display: block; max-width: none; text-align: center; } .dawnsky { width: 100%; max-width: 38rem; margin-inline: auto; border-radius: 3px; overflow: hidden; } .card.mid .where { justify-content: center; } .dawnsky canvas { display: block; width: 100%; } .stage p.line { font: 400 1.375rem/1.7 var(--verse); color: var(--gold); margin-bottom: 0.5rem; } .steps.mid { margin-block: 0.4rem; } #kaal .side > .card { min-height: 8rem; }
