@@ -2,6 +2,7 @@
 // A tanpura keeps सा and प; the twelve chapters are the twelve notes of the octave, in just intonation.
 export const RATIOS = [1, 16 / 15, 9 / 8, 6 / 5, 5 / 4, 4 / 3, 45 / 32, 3 / 2, 8 / 5, 5 / 3, 9 / 5, 15 / 8];
 const SA = 138.59;
+const LOUD = 2.2;
 const RATE = 22050;
 type Air = 'night' | 'birds' | 'fire' | 'wind' | 'rain' | 'river' | 'sea' | 'temple' | 'evening' | 'still';
 /** One syllable of a chant: its vowel, whether it is long, and its tone: -1 अनुदात्त, 0 उदात्त, 1 स्वरित. */
@@ -114,7 +115,7 @@ export const maker = (ctx: BaseAudioContext, out: AudioNode) => {
   /** The air of a place: loops and small chances, all quiet. Returns a way to end it. */
   const air = (kind: Air, seconds?: number) => {
     const g = ctx.createGain(), t = ctx.currentTime, off: (() => void)[] = [];
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(1, t + 1.6); g.connect(dry);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.8, t + 1.6); g.connect(dry);
     const hiss = (type: BiquadFilterType, f: number, q: number, gain: number, sway = 0, depth = 0) => {
       const s = ctx.createBufferSource(), b = ctx.createBiquadFilter(), v = ctx.createGain();
       s.buffer = noise(); s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = q; v.gain.value = gain;
@@ -144,37 +145,64 @@ export const maker = (ctx: BaseAudioContext, out: AudioNode) => {
     return () => { const n = ctx.currentTime; g.gain.cancelScheduledValues(n); g.gain.setTargetAtTime(0.0001, n, 0.4); off.forEach((f) => f()); setTimeout(() => g.disconnect(), 2500); };
   };
   /** One round of the tanpura: प सा सा सा, the last an octave lower. */
-  const round = (when = 0, gain = 0.2) => { [[SA * 1.5, 0], [SA * 2, 1.05], [SA * 2, 2.0], [SA, 2.95]].forEach(([f, at]) => play(tanpura(f!), gain * (f === SA ? 1.15 : 0.8), when + at!)); };
+  const round = (when = 0, gain = 0.13) => { [[SA * 1.5, 0], [SA * 2, 1.05], [SA * 2, 2.0], [SA, 2.95]].forEach(([f, at]) => play(tanpura(f!), gain * (f === SA ? 1.15 : 0.8), when + at!)); };
   return { note, bell, ting, drum, conch, chant, air, round };
 };
 
 type Maker = ReturnType<typeof maker>;
 let ctx: AudioContext | undefined, make: Maker | undefined, all: GainNode, timer = 0, end: (() => void) | undefined, kind: Air = 'night', next = 0;
+
+// An iPhone on silent mutes sound that a page makes itself, though not music or video. The page has to say that it is playing music:
+// through the audio session where there is one, and on older phones by keeping an empty recording running beside the sound.
+let empty: HTMLAudioElement | undefined;
+const session = () => (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+const apple = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const silence = () => {
+  const n = 4000, d = new DataView(new ArrayBuffer(44 + n)), put = (at: number, t: string) => [...t].forEach((c, i) => d.setUint8(at + i, c.charCodeAt(0)));
+  put(0, 'RIFF'); d.setUint32(4, 36 + n, true); put(8, 'WAVEfmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, 8000, true); d.setUint32(28, 8000, true); d.setUint16(32, 1, true); d.setUint16(34, 8, true); put(36, 'data'); d.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) d.setUint8(44 + i, 128);
+  return URL.createObjectURL(new Blob([d], { type: 'audio/wav' }));
+};
+/** Has to run inside the touch itself, before anything is waited for. */
+const claim = () => {
+  const s = session();
+  try { if (s) s.type = 'playback'; } catch { /* the phone keeps its own way */ }
+  if (s || !apple()) return;
+  if (!empty) { empty = new Audio(silence()); empty.loop = true; empty.setAttribute('playsinline', ''); }
+  void empty.play().catch(() => { /* heard only when the phone is not on silent */ });
+};
+const release = () => { empty?.pause(); const s = session(); try { if (s) s.type = 'auto'; } catch { /* as above */ } };
 const drone = () => {
   if (!ctx || !make) return;
   while (next < ctx.currentTime + 2.5) { make.round(Math.max(0, next - ctx.currentTime)); next += 4.1; }
 };
 const heard = new Set<(on: boolean) => void>();
+let stuck: () => void = () => {};
 const change = (on: boolean) => { sound.on = on; heard.forEach((f) => f(on)); };
 /** Quiet until someone asks for sound; every call is safe before that. */
 export const sound = {
   on: false,
   listen: (f: (on: boolean) => void) => { heard.add(f); },
+  /** What to do when the phone does not let the sound begin. */
+  ifStuck: (f: () => void) => { stuck = f; },
   start: async () => {
     if (typeof AudioContext === 'undefined') return;
+    claim();
     if (!ctx) {
       const c = new AudioContext({ latencyHint: 'playback' });
-      all = c.createGain(); const even = c.createDynamicsCompressor(); even.threshold.value = -14; even.ratio.value = 4;
+      // Loud enough for the small speaker of a phone, and held below the point where it would crackle.
+      all = c.createGain(); const even = c.createDynamicsCompressor(); even.threshold.value = -16; even.knee.value = 8; even.ratio.value = 12; even.attack.value = 0.002; even.release.value = 0.2;
       all.connect(even).connect(c.destination); make = maker(c, all); ctx = c;
     }
-    await ctx.resume();
-    all.gain.cancelScheduledValues(ctx.currentTime); all.gain.setTargetAtTime(0.85, ctx.currentTime, 0.3);
+    const wait = window.setTimeout(() => stuck(), 1500);
+    try { await ctx.resume(); } finally { clearTimeout(wait); }
+    all.gain.cancelScheduledValues(ctx.currentTime); all.gain.setTargetAtTime(LOUD, ctx.currentTime, 0.2);
     if (!sound.on) { next = ctx.currentTime + 0.1; drone(); clearInterval(timer); timer = window.setInterval(drone, 900); end?.(); end = make!.air(kind); }
     change(true);
   },
   stop: () => {
     change(false); clearInterval(timer); end?.(); end = undefined;
-    if (ctx) { all.gain.setTargetAtTime(0, ctx.currentTime, 0.15); const c = ctx; setTimeout(() => { if (!sound.on) void c.suspend(); }, 900); }
+    if (ctx) { all.gain.setTargetAtTime(0, ctx.currentTime, 0.15); const c = ctx; setTimeout(() => { if (!sound.on) { void c.suspend(); release(); } }, 900); }
   },
   /** Another place, another air. */
   place: (k: Air) => { if (k === kind) return; kind = k; if (sound.on && make) { end?.(); end = make.air(k); } },
@@ -186,5 +214,9 @@ export const sound = {
   /** Returns how long the words last, also when nothing is heard, so that pictures can keep time with it. */
   chant: (s: Syllable[], beat = 0.2, gain?: number) => { if (sound.on) make!.chant(s, beat, gain); return s.reduce((t, x) => t + beat * (x[1] ? 1.9 : 1), 0); },
 };
-if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (!ctx || !sound.on) return; if (document.hidden) void ctx.suspend(); else void ctx.resume(); });
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => { if (!ctx || !sound.on) return; if (document.hidden) void ctx.suspend(); else void ctx.resume(); });
+  // After a call or another app the phone may wait for a touch before it lets the sound go on.
+  document.addEventListener('click', () => { if (ctx && sound.on && ctx.state !== 'running') { claim(); void ctx.resume(); } }, true);
+}
 export type { Air };

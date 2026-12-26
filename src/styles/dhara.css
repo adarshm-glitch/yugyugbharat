@@ -209,6 +209,8 @@ cite { font-style: normal; color: var(--mut); font-size: 0.9375rem; }
 /* ---- always at hand, and never over the words: the altar, the chapter and the sound */
 .dock { position: sticky; z-index: 8; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; height: 3.1rem; padding: 0 max(0.4rem, calc(50% - 33rem)) 6px; background: #2b0f18; color: #ffe9c4; }
 .dock button { display: inline-flex; align-items: center; gap: 0.35rem; min-width: 2.9rem; height: 2.75rem; padding: 0 0.6rem; border: 0; background: none; color: inherit; font: 650 0.9375rem var(--text); cursor: pointer; } .dock button:hover { background: #4a1f2a; } .dock .sound { justify-content: center; }
+.dock .hint { position: fixed; z-index: 9; left: 0; right: 0; bottom: 0; margin: 0; padding: 0.85rem 1rem max(0.85rem, env(safe-area-inset-bottom)); background: #ffc861; color: #2b0f18; font: 600 1rem/1.45 var(--text); text-align: center; text-wrap: balance; opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s; }
+.dock .hint.shown { opacity: 1; visibility: visible; }
 .dock .now { flex: 1; min-width: 0; text-align: center; padding-top: 4px; font: 400 1.1875rem/1.3 var(--verse); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .course { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; } .course i { height: 5px; background: #6b3a40; transition: background 0.6s; } .course .lit { background: #ff9a45; } .course .here { background: #ffe39a; }
 .chapter, .finish { scroll-margin-top: 3.1rem; }

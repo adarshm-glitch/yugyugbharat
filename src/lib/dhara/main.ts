@@ -42,6 +42,13 @@ const watch = new IntersectionObserver((list) => {
 // ---- sound
 const button = dock.querySelector<HTMLButtonElement>('.sound')!;
 sound.listen((on) => { button.setAttribute('aria-pressed', String(on)); page.classList.toggle('sounding', on); });
+const hint = dock.querySelector<HTMLElement>('.hint')!; let told = false, gone = 0;
+const tell = (text: string) => { hint.textContent = text; hint.classList.add('shown'); clearTimeout(gone); gone = window.setTimeout(() => hint.classList.remove('shown'), 6500); };
+sound.listen((on) => {
+  if (!on) hint.classList.remove('shown');
+  else if (!told && matchMedia('(pointer: coarse)').matches) { told = true; tell(two('ध्वनि चल रही है। सुनाई न दे तो फ़ोन की ध्वनि बढ़ाइए।', 'Sound is on. If you hear nothing, turn up your phone’s volume.')); }
+});
+sound.ifStuck(() => tell(two('फ़ोन ने ध्वनि रोक दी है। घंटी को एक बार फिर छुइए।', 'Your phone held the sound back. Touch the bell once more.')));
 button.addEventListener('click', () => { if (sound.on) sound.stop(); else void sound.start(); });
 document.querySelector('.with')!.addEventListener('click', () => { void sound.start().then(() => sound.conch()); });
 document.querySelectorAll<HTMLElement>('.svara').forEach((b, i) => b.addEventListener('click', () => { const ring = () => { sound.note(i, 0.6); sound.note(i + 12, 0.18, 0.02); }; if (sound.on) ring(); else void sound.start().then(ring); b.classList.remove('rung'); void b.offsetWidth; b.classList.add('rung'); }));

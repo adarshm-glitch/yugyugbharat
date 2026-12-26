@@ -82,7 +82,7 @@ The page keeps the traditional Vedic view, and says so at its opening.
 - The wheel of time follows the stone wheels of Konark (`src/lib/dhara/chakra.ts`), and the night of the page is a warm dark, never blue, so that the wheel is not taken for another emblem.
 - Every chapter in `src/data/dhara/chapters.ts` has `held`, what the tradition says, and `proof`, what a text, the sky or a count shows. A claim names its text and verse. A date in `places.ts` is the one that person's own tradition gives, and says whose it is where traditions differ.
 - `LEAVES` in `chapters.ts` holds the count of manuscripts; when a newer official figure comes, change it together with the dates in `proof` of the last chapter.
-- The sounds are made in the browser by `src/lib/dhara/sound.ts`; there are no recordings.
+- The sounds are made in the browser by `src/lib/dhara/sound.ts`; there are no recordings. An iPhone on silent mutes such sound unless the page asks for music playback inside the touch itself, which `claim()` does; keep it the first thing in `sound.start`.
 - After changing any word of the page run `FONT_FOLDER=<the folder of npm run fonts> node tools/dhara-fonts.mjs <folder with a copy of google/fonts>`: the verse font holds only the letters that the page uses.
 - Text of the Rigveda from VedaWeb (University of Cologne), seers and metres from the Anukramani dataset of Mahesh and Bhattacharya, coasts and rivers from Natural Earth, letters Tiro Devanagari Sanskrit and Noto (SIL Open Font Licence).
 
