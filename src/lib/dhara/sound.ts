@@ -14,7 +14,7 @@ import laghu from '../../audio/laghu.mp3?url';
 const RATIOS = [1, 16 / 15, 9 / 8, 6 / 5, 5 / 4, 4 / 3, 45 / 32, 3 / 2, 8 / 5, 5 / 3, 9 / 5, 15 / 8];
 /** Plucked strings with the pitch each was recorded at. */
 const STRINGS: [url: string, pitch: number][] = [[d4, 291.5], [f4, 349.1], [a4, 437.2], [c5, 519.8], [e5, 654.6]];
-/** netlify.toml sends this address on to the recording at Freesound. */
+/** Put among the pages by tools/tanpura.mjs at the end of the build. */
 const TANPURA = '/dhvani/tanpura.mp3';
 /** The even part of that recording, in seconds, and how long its end and its beginning flow into each other. */
 const FROM = 2, TO = 46, FLOW = 4;

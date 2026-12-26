@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build && node tools/tanpura.mjs",
     "preview": "astro preview",
     "languages": "node tools/languages.mjs",
     "fonts": "node tools/fonts.mjs",

@@ -17,12 +17,18 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
+  for = "/dhvani/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
 # The tanpura of /dhara/: "Tanpura 10" by sankalp, Creative Commons 0, https://freesound.org/s/153262/
+# The build puts it among the pages (tools/tanpura.mjs), and a file that is there comes first; this is only the way round when it could not be fetched.
 [[redirects]]
   from = "/dhvani/tanpura.mp3"
   to = "https://cdn.freesound.org/previews/153/153262_1859932-hq.mp3"
