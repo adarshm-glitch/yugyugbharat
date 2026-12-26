@@ -1,0 +1,110 @@
+{
+ "id": "people-estimate",
+ "order": 2,
+ "era": "mughal",
+ "topic": "people",
+ "step": {
+  "hi": "जनसंख्या",
+  "en": "Population"
+ },
+ "axis": [
+  1595,
+  1875
+ ],
+ "area": "undivided",
+ "kind": "estimated",
+ "take": {
+  "hi": "1600 में लगभग 14 करोड़ लोग थे। इनमें आज के पाकिस्तान और बांग्लादेश के लोग भी हैं।",
+  "en": "There were about 14 crore people in 1600, counting what are now Pakistan and Bangladesh."
+ },
+ "series": {
+  "id": "people-estimate",
+  "name": {
+   "hi": "जनसंख्या का अनुमान",
+   "en": "Estimated population"
+  },
+  "unit": {
+   "hi": "करोड़",
+   "en": "crore"
+  },
+  "good": "",
+  "shape": "line",
+  "change": "none",
+  "decimals": 1,
+  "points": [
+   [
+    1600,
+    "1600",
+    14.2
+   ],
+   [
+    1650,
+    "1650",
+    14.2
+   ],
+   [
+    1700,
+    "1700",
+    16.4
+   ],
+   [
+    1751,
+    "1751",
+    19.0
+   ],
+   [
+    1801,
+    "1801",
+    20.7
+   ],
+   [
+    1811,
+    "1811",
+    21.5
+   ],
+   [
+    1821,
+    "1821",
+    20.5
+   ],
+   [
+    1831,
+    "1831",
+    21.6
+   ],
+   [
+    1841,
+    "1841",
+    21.2
+   ],
+   [
+    1851,
+    "1851",
+    23.2
+   ],
+   [
+    1861,
+    "1861",
+    24.4
+   ],
+   [
+    1871,
+    "1871",
+    25.6
+   ]
+  ],
+  "note": {
+   "hi": "पूरे देश की पहली जनगणना 1871-72 में हुई, उससे पहले केवल अनुमान हैं।",
+   "en": "The first census of the whole country was taken in 1871-72. Before it there are only estimates."
+  },
+  "sources": [
+   {
+    "name": {
+     "hi": "Broadberry और Gupta, 2010, तालिका 2",
+     "en": "Broadberry and Gupta, 2010, Table 2"
+    },
+    "url": "https://warwick.ac.uk/fac/soc/economics/research/centres/cage/manage/publications/07.2010_broadberry.pdf"
+   }
+  ]
+ }
+}

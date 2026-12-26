@@ -6,6 +6,10 @@
   "historyPlain": {"hi": "1950 से अब तक", "en": "India since 1950"},
   "historyLine": {"hi": "गणतंत्र बनने से आज तक की यात्रा", "en": "The journey since we became a republic"},
   "historyDescription": {"hi": "गणतंत्र बनने से आज तक की यात्रा: जनसंख्या, स्वास्थ्य, शिक्षा, आय, महँगाई, खेती, जल, बिजली, रेल, सड़क, चुनाव, विज्ञान और खेल।", "en": "The journey since we became a republic: population, health, schools, income, prices, farms, water, electricity, railways, roads, elections, science and sport."},
+  "before": {"hi": "पूर्वकथा", "en": "The Story Before"},
+  "beforePlain": {"hi": "1950 से पहले के साढ़े तीन सौ वर्ष", "en": "The 350 years before 1950"},
+  "beforeLine": {"hi": "सीढ़ी-सीढ़ी नीचे उतरिए, अकबर के समय तक", "en": "Go down step by step, as far as Akbar’s time"},
+  "beforeDescription": {"hi": "1950 से पहले के साढ़े तीन सौ वर्ष अंकों में: अकबर के प्रांत, कंपनी का कर और व्यापार, ब्रिटिश राज की जनगणना, रेल, डाक, वर्षा और अकाल।", "en": "The 350 years before 1950 in figures: Akbar’s provinces, the Company’s taxes and trade, and the census, railways, post, rains and famines of the British Raj."},
   "homeLink": {"hi": "पहला पन्ना", "en": "First page"},
   "open": {"hi": "देखिए", "en": "Open"},
   "since": {"hi": "मेरे समय से", "en": "In My Time"},
@@ -19,7 +23,7 @@
   "guessDescription": {"hi": "अपने देश को कितना जानते हैं आप? भारत के वास्तविक अंकों से बने सात प्रश्नों का खेल।", "en": "How well do you know your country? A game of seven questions made from real figures about India."},
   "states": {"hi": "राज्यों की दौड़", "en": "Race of the States"},
   "statesPlain": {"hi": "साक्षरता और जनसंख्या में कौन सा राज्य कब आगे रहा", "en": "Which state led in literacy and population, and when"},
-  "statesDescription": {"hi": "साक्षरता और जनसंख्या में कौन सा राज्य कब आगे रहा: 1951 से 2011 तक की सात जनगणनाएँ, एक दौड़ के रूप में।", "en": "Which state led in literacy and population, and when: seven censuses from 1951 to 2011, run as a race."},
+  "statesDescription": {"hi": "साक्षरता और जनसंख्या में कौन सा राज्य कब आगे रहा: 1901 से 2011 तक की जनगणनाएँ, एक दौड़ के रूप में।", "en": "Which state led in literacy and population, and when: the censuses from 1901 to 2011, run as a race."},
   "chapter": {"hi": "इसी अध्याय से", "en": "In this chapter"},
   "nextTopic": {"hi": "अगली कहानी", "en": "Next story"},
   "skip": {"hi": "सीधे मुख्य भाग पर जाएँ", "en": "Skip to the page"},
@@ -66,6 +70,10 @@
       {"hi": "नए आधार वर्ष अथवा नई परिभाषा पर ◇ लगा है।", "en": "A new base year or a new definition carries a ◇."}
     ],
     [
+      {"hi": "पुरानी सीमाएँ", "en": "Old borders"},
+      {"hi": "1947 से पहले के भारत में आज के पाकिस्तान और बांग्लादेश भी थे, 1937 तक म्यांमार भी। प्रत्येक पुराने अंक के साथ उसकी सीमा लिखी है, और भिन्न सीमाओं की रेखाएँ जोड़ी नहीं गईं।", "en": "India before 1947 included today’s Pakistan and Bangladesh, and until 1937 Myanmar. Every old figure says which land it covers, and lines with different borders are never joined."}
+    ],
+    [
       {"hi": "महँगाई", "en": "Inflation"},
       {"hi": "प्रति व्यक्ति आय 2011-12 के मूल्यों पर है, जिससे सभी वर्षों की तुलना ठीक हो।", "en": "Income per person is at 2011-12 prices, so years can be compared fairly."}
     ],
@@ -82,6 +90,35 @@
   "languages": {"hi": "भाषा चुनें", "en": "Choose a language"},
   "review": {"hi": "यह अनुवाद नया है और अभी किसी जानकार पाठक ने नहीं जाँचा।", "en": "This translation is new and no fluent reader has checked it yet."},
   "detailsIn": {"hi": "परियोजनाओं का विवरण अभी हिन्दी में है।", "en": "Project details are in Hindi for now."},
+  "beforePage": {
+    "how": {"hi": "जितनी लंबी सीढ़ी, उतने पुराने अंक", "en": "The longer the step, the older the figures"},
+    "since": {"hi": "{y} से", "en": "from {y}"},
+    "counted": {"hi": "भरी रेखा: गिने हुए अंक", "en": "Full line: counted figures"},
+    "estimated": {"hi": "बिंदु-रेखा: विद्वानों का अनुमान", "en": "Dotted line: scholars’ estimates"},
+    "both": {"hi": "भरी रेखा गिने हुए अंकों की, बिंदु-रेखा अनुमान की", "en": "Full line for counted figures, dotted line for estimates"},
+    "border": {"hi": "यहाँ से सीमा अथवा गिनने की विधि बदली", "en": "The borders or the way of counting change here"},
+    "guess": {"hi": "विद्वानों का अनुमान", "en": "Scholars’ estimates"},
+    "after": {"hi": "1950 के पश्चात", "en": "After 1950"},
+    "earlier": {"hi": "इससे पहले", "en": "Before that"},
+    "end": {"hi": "यहाँ सीढ़ियाँ समाप्त होती हैं", "en": "The steps end here"},
+    "endLine": {"hi": "इससे पुराने ग्रंथ और शिलालेख बहुत हैं, पर उनमें पूरे देश के अंक नहीं मिलते।", "en": "There are many older books and inscriptions, but none with figures for the whole country."},
+    "archives": {"hi": "मूल अभिलेख देखिए", "en": "See the original records"},
+    "areas": {
+      "today": {"hi": "आज के भारत की सीमा में", "en": "Within today’s borders"},
+      "undivided": {"hi": "अविभाजित भारत", "en": "Undivided India"},
+      "british": {"hi": "ब्रिटिश भारत, देशी राज्यों के बिना", "en": "British India, without the princely states"},
+      "census": {"hi": "मूल सारणी 1947 से पहले की सीमा नहीं बताती", "en": "The table does not say which borders it uses before 1947"},
+      "cities": {"hi": "आगरा, सूरत और दक्षिण भारत", "en": "Agra, Surat and southern India"},
+      "akbar": {"hi": "अकबर का साम्राज्य", "en": "Akbar’s empire"}
+    },
+    "more": {
+      "land": {"hi": "लाख बीघा नापी हुई भूमि", "en": "lakh bighas of measured land"},
+      "foot": {"hi": "पैदल सैनिक", "en": "foot soldiers"},
+      "horse": {"hi": "अश्वारोही", "en": "horsemen"},
+      "elephants": {"hi": "हाथी", "en": "elephants"},
+      "boats": {"hi": "नौकाएँ", "en": "boats"}
+    }
+  },
   "sincePage": {
     "kinds": [
       {"hi": "जन्म", "en": "Birth"},
@@ -151,6 +188,7 @@
     "guess": {"hi": "अनुमान, जनगणना नहीं हुई", "en": "an estimate, no census held"},
     "borders": {"hi": "पुराने वर्ष और नए राज्य", "en": "Old years, new states"},
     "notes": [
+      {"hi": "जनसंख्या की दौड़ 1901 से आरंभ होती है, साक्षरता की 1951 से। 1947 से पहले देश ब्रिटिश प्रांतों और देशी राज्यों में बँटा था, आज का कोई राज्य इस रूप में नहीं था। इसलिए उन वर्षों की सब पट्टियाँ धारीदार हैं।", "en": "The population race starts in 1901, literacy in 1951. Before 1947 the country was divided into British provinces and princely states, and none of today’s states existed in this form. That is why every bar is striped for those years."},
       {"hi": "1951 में झारखंड, छत्तीसगढ़ अथवा हरियाणा नहीं थे। जनगणना विभाग ने पुराने वर्षों की जनसंख्या 2011 की सीमाओं के अनुसार फिर से जोड़ी है। इसलिए 1951 का झारखंड वही भूभाग है जो 2011 में झारखंड था, और उस वर्ष के बिहार में वह नहीं गिना गया।", "en": "In 1951 there was no Jharkhand, Chhattisgarh or Haryana. The Census office has added up the population of earlier years again within the borders of 2011. So Jharkhand in 1951 is the same land that was Jharkhand in 2011, and it is not counted in Bihar for that year."},
       {"hi": "साक्षरता के अंक भी 2011 वाले राज्यों के नाम से छपे हैं, पर वह तालिका यह नहीं बताती कि पुराने वर्षों की सीमाएँ कैसे मिलाई गईं। 1971 तक 5 वर्ष और उससे बड़े लोग गिने गए, 1981 से 7 वर्ष और उससे बड़े।", "en": "Literacy is also printed under the states of 2011, but that table does not say how it matched the old borders. Up to 1971 it covers people aged 5 and over, from 1981 people aged 7 and over."},
       {"hi": "तेलंगाना 2014 में और लद्दाख 2019 में बना, इसलिए यहाँ वे आंध्र प्रदेश और जम्मू-कश्मीर के साथ हैं। जिस वर्ष का अंक नहीं मिला, उस वर्ष वह राज्य दौड़ में नहीं है। 2011 के पश्चात की जनगणना अभी पूरी नहीं हुई।", "en": "Telangana was formed in 2014 and Ladakh in 2019, so here they are part of Andhra Pradesh and of Jammu and Kashmir. A state with no figure for a year is left out of that year. The census after 2011 is not finished yet."}

@@ -1,4 +1,5 @@
 ---
+import Below from '../../components/Below.astro';
 import DateBox from '../../components/DateBox.astro';
 import Icon from '../../components/Icon.astro';
 import Mark from '../../components/Mark.astro';
@@ -13,11 +14,14 @@ const t = words(lang);
 ---
 <Page lang={lang} path="/" description={t.description} picture="home" home>
   <div class="doors">
+    <div class="first">
     <a class="door then" href={to(lang, '/yug/')}>
       <h1><Mark lang={lang} /></h1>
       <div class="sub"><p><b>{t.historyPlain}</b><span>{t.historyLine}</span></p><em>{t.open}<Icon name="next" /></em></div>
       <div class="cloth"><Weave /><Ruler bleed /></div>
     </a>
+    <Below lang={lang} />
+    </div>
     <section class="door now" aria-labelledby="now">
       <a class="head" href={to(lang, '/today/')}>
         <h2 id="now">{t.todayTitle}</h2>
@@ -58,10 +62,11 @@ const t = words(lang);
   .door p { display: grid; line-height: 1.4; }
   .door p span { opacity: 0.8; }
   h1, .now h2 { font-size: clamp(3.1rem, 1.1rem + 10vw, 5.5rem); line-height: 1.05; font-weight: 400; margin-inline-start: -0.03em; }
-  .then { display: grid; padding-bottom: 0.75rem; }
+  .first { min-width: 0; }
+  .then { display: grid; }
   .then:hover h1, .now .head:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
   .cloth { margin: 0.75rem calc(-1 * max(1rem, env(safe-area-inset-left))) 0; }
-  .cloth :global(.weave) { height: clamp(11rem, 26svh, 17rem); }
+  .cloth :global(.weave) { height: clamp(9.5rem, 22svh, 15rem); }
   @media (prefers-reduced-motion: no-preference) {
     /* Once, on opening: the years run from 1950 to now across all six threads. */
     .cloth :global(.weave) { animation: years 1.5s cubic-bezier(0.3, 0, 0.2, 1) both; }
@@ -95,11 +100,12 @@ const t = words(lang);
   .small:last-child :global(.icon) { color: var(--pride); }
   .small:hover b { text-decoration: underline; }
   @media (min-width: 60rem) {
-    .doors { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; width: min(100% - 2rem, 72rem); margin-inline: auto; align-items: start; }
+    .doors { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; width: min(100% - 2rem, 72rem); margin-inline: auto; }
     .then { padding: 1.25rem 0 0; }
     .cloth { margin: 1rem 0 0; }
-    .cloth :global(.weave) { height: 20.5rem; }
-    .now { border-radius: 10px; padding: 1.25rem 1.5rem 1.5rem; }
+    .cloth :global(.weave) { height: 17rem; }
+    .now { display: flex; flex-direction: column; border-radius: 10px; padding: 1.25rem 1.5rem 1.5rem; }
+    .now nav { flex: 1; }
     .more { grid-template-columns: 1.35fr 1fr 1fr; align-items: stretch; }
     .small { align-content: center; }
   }

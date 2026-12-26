@@ -1,0 +1,61 @@
+---
+// The steps down into the past: one for each kind of figure, as long as its record. Together they draw a stepwell.
+import Icon from './Icon.astro';
+import Ruler from './Ruler.astro';
+import { allExhibits, DEEP, ERAS, steps } from '../lib/before';
+import { allTopics, dye } from '../lib/chapters';
+import { at } from '../lib/chart';
+import { fill, speaker, words, type Lang } from '../lib/i18n';
+import eras from '../data/play/eras.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = speaker(lang);
+const w = words(lang).beforePage;
+const topics = await allTopics();
+const list = steps(await allExhibits());
+const x = (year: number) => at(Math.max(DEEP.from, Math.min(DEEP.to, year)), DEEP);
+---
+<div class="well">
+  <div class="layers" aria-hidden="true">{ERAS.map((e) => <i class={e.id} style={`left:${x(e.from)}%;right:${100 - x(e.id === 'raj' ? 1950 : e.to)}%`}></i>)}</div>
+  <p class="names">{ERAS.toReversed().map((e) => <a href={`#${e.id}`} style={`left:${x(e.from)}%;width:${x(e.id === 'raj' ? 1950 : e.to) - x(e.from)}%`}>{tr(eras.eras.find((q) => q.id === e.id)!.name)}</a>)}</p>
+  <ol>
+    {list.map((s) => (
+      <li>
+        <a href={`#${s.to}`} style={dye(topics.find((q) => q.id === s.topic)!)}>
+          <span><Icon name={topics.find((q) => q.id === s.topic)!.icon} /><b>{tr(s.step)}</b><small class="num">{fill(w.since, { y: s.called })}</small></span>
+          <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+            <path class="reach" d={`M${x(s.from)} 5H100`} />
+            {s.parts.map((p) => p.from === p.to
+              ? <path class="spot" d={`M${x(p.from)} 5h0`} />
+              : <path class:list={['run', p.kind]} d={`M${x(p.from)} 5H${x(p.to)}`} />)}
+          </svg>
+        </a>
+      </li>
+    ))}
+  </ol>
+  <Ruler span={DEEP} />
+</div>
+<style>
+  .well { position: relative; margin-top: 1.25rem; }
+  .layers { position: absolute; inset: 0 0 2rem; }
+  .layers i { position: absolute; top: 0; bottom: 0; }
+  .raj { background: var(--l1); }
+  .company { background: var(--l2); }
+  .mughal { background: var(--l3); }
+  .names { position: relative; height: 3.4rem; font-size: 0.8125rem; line-height: 1.25; font-weight: 600; }
+  .names a { position: absolute; top: 0; height: 100%; padding: 0.45rem 0.4rem 0; text-decoration: none; text-align: center; overflow-wrap: anywhere; hyphens: auto; }
+  .names a:hover { text-decoration: underline; }
+  ol { position: relative; list-style: none; }
+  li a { display: block; padding: 0.3rem 0 0.35rem; text-decoration: none; }
+  li span { display: flex; align-items: center; gap: 0.5rem; padding-inline: 0.5rem; line-height: 1.3; }
+  li b { font-weight: 650; }
+  li small { margin-inline-start: auto; white-space: nowrap; font-size: 0.8125rem; }
+  li :global(.icon) { color: var(--dye); font-size: 1.05rem; }
+  svg:not(:global(.icon)) { width: 100%; height: 12px; margin-top: 0.15rem; overflow: visible; }
+  path { fill: none; stroke: var(--dye); vector-effect: non-scaling-stroke; }
+  .reach { stroke-width: 1.5; opacity: 0.55; }
+  .run { stroke-width: 11; }
+  .run.estimated { stroke-dasharray: 3 3; }
+  .spot { stroke-width: 11; stroke-linecap: round; }
+  li a:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+</style>

@@ -1,0 +1,56 @@
+---
+// A line of our own time with its older years underneath: one touch draws the same story from its first figures.
+import Chart from './Chart.astro';
+import { long, titleOf, type Exhibit } from '../lib/before';
+import type { Topic } from '../lib/chapters';
+import { fill, speaker, to, words, type Lang } from '../lib/i18n';
+interface Props { series: Topic['series'][number]; topic: string; lang: Lang; exhibit: Exhibit }
+const { series, topic, lang, exhibit: x } = Astro.props;
+const tr = speaker(lang);
+const t = words(lang);
+const w = t.beforePage;
+const old = long(x);
+const first = old.series.points[0]![1].slice(0, 4);
+---
+<div class="twice" data-twice>
+  <div><Chart series={series} topic={topic} lang={lang} /></div>
+  <div hidden>
+    <Chart series={old.series} topic="before" lang={lang} id={`before-${x.id}`} span={old.span} drawing={old.drawing} past={{ title: tr(titleOf(x)), start: old.start, take: tr(x.take), area: x.area, kind: old.kind }} />
+  </div>
+  <a class="deeper" href={`${to(lang, '/before/')}#${x.id}`} data-back={t.historyPlain}>
+    <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M31 3H23V9H15V15H7V21H1" /></svg>
+    <span><b>{w.earlier}</b><small>{tr(titleOf(x))}, {fill(w.since, { y: first })}</small></span>
+  </a>
+</div>
+<style>
+  .twice { min-width: 0; }
+  .deeper { display: inline-flex; align-items: center; gap: 0.8rem; margin-top: 0.4rem; min-height: 3rem; padding: 0.4rem 1rem 0.4rem 0.8rem; border: 2px solid var(--dye); border-radius: 6px; text-decoration: none; line-height: 1.3; }
+  .deeper span { display: grid; }
+  .deeper b { font-weight: 680; }
+  .deeper small { font-size: 0.8125rem; color: var(--mut); }
+  .deeper svg { flex: none; width: 2rem; height: 1.5rem; fill: none; stroke: var(--dye); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .deeper:hover b { text-decoration: underline; }
+  .deeper.up svg { transform: scaleY(-1); }
+  .deeper.up small { display: none; }
+</style>
+<script>
+  // Without this script the button is a plain link to the same figure on "पूर्वकथा".
+  document.querySelectorAll<HTMLElement>('[data-twice]').forEach((box) => {
+    const button = box.querySelector<HTMLAnchorElement>('.deeper')!;
+    const name = button.querySelector('b')!;
+    const [now, past] = box.querySelectorAll<HTMLElement>(':scope > div') as unknown as [HTMLElement, HTMLElement];
+    const words = [name.textContent!, button.dataset.back!];
+    button.setAttribute('role', 'button');
+    button.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      const deep = !!past.hidden;
+      past.hidden = !deep;
+      now.hidden = deep;
+      name.textContent = words[+deep]!;
+      button.classList.toggle('up', deep);
+      if (box.getBoundingClientRect().top < 0) box.scrollIntoView();
+    });
+    button.addEventListener('keydown', (e) => e.key === ' ' && (e.preventDefault(), button.click()));
+  });
+</script>

@@ -1,4 +1,5 @@
 import events from '../data/play/events.json';
+import { allExhibits, long, titleOf } from './before';
 import { allTopics } from './chapters';
 import { speaker, type Lang } from './i18n';
 
@@ -31,7 +32,19 @@ const pick = async (list: [string, string][], lang: Lang) => {
     return { t: topicId, id, c: topic.chapter, name: tr(s.name), unit: tr(s.unit), d: s.decimals, max: s.max ?? 0, p: s.points as [number, string, number][] };
   });
 };
-export const sinceData = (lang: Lang) => pick(SINCE, lang);
+/** For dates before 1950: older figures that can stand in for a line of our own time. */
+const OLD: Record<string, string> = { 'people/population': 'people', 'health/life-expectancy': 'lifespan', 'learning/literacy': 'literacy' };
+export const sinceData = async (lang: Lang) => {
+  const exhibits = await allExhibits();
+  const tr = speaker(lang);
+  return (await pick(SINCE, lang)).map((l) => {
+    const x = exhibits.find((q) => q.id === OLD[`${l.t}/${l.id}`]);
+    if (!x) return l;
+    const s = long(x).series;
+    // Estimates for a wider India than today's stay out of a comparison with today.
+    return { ...l, old: { name: x.id === 'lifespan' ? `${tr(titleOf(x))}, ${tr({ hi: 'महिलाएँ', en: 'Women' })}` : tr(titleOf(x)), unit: tr(s.unit), d: s.decimals, p: (s.points as [number, string, number][]).filter((p) => p[0] >= 1880) } };
+  });
+};
 export const guessData = (lang: Lang) => pick(GUESS, lang);
 export const eventList = (lang: Lang) => events.map(([day, hi, en]) => [day!, speaker(lang)({ hi: hi!, en: en! })] as const);
 

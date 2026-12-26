@@ -5,7 +5,7 @@ interface Props { lang: Lang; path: string; home?: boolean }
 const { lang, path, home = false } = Astro.props;
 const t = words(lang);
 const links = [['/yug/', t.history], ['/today/', t.today], ['/since/', t.sinceNav]] as const;
-const here = (href: string) => path === href || (href === '/yug/' && path.startsWith('/topics/'));
+const here = (href: string) => path === href || (href === '/yug/' && (path === '/before/' || path.startsWith('/topics/')));
 ---
 <a class="skip" href="#main">{t.skip}</a>
 <header class="yy-top">
@@ -45,7 +45,7 @@ const here = (href: string) => path === href || (href === '/yug/' && path.starts
   li a:hover { background: var(--band); }
   li a[aria-current] { background: var(--ink); color: var(--bg); }
   @media (max-width: 26rem) { .yy-top, nav { gap: 0 0.7rem; } .yy-top { font-size: 0.875rem; } summary { padding: 0 0.5rem; } .yy-home { width: 1.75rem; } }
-  @media (max-width: 22rem) { .yy-top, nav { gap: 0 0.5rem; } .yy-top { font-size: 0.75rem; } summary { padding: 0 0.4rem; } }
+  @media (max-width: 22rem) { .yy-top, nav { gap: 0 0.5rem; } .yy-top { font-size: 0.75rem; } summary { padding: 0 0.4rem; } nav { flex: 1 0 100%; order: -1; justify-content: space-between; } }
   @media (min-width: 48rem) { .yy-top { font-size: 1rem; } nav { gap: 1.5rem; } }
 </style>
 <script>

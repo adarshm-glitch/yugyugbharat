@@ -1,21 +1,38 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Ruler from './Ruler.astro';
-import { at, DECADES, number, say, scale, shapes, type Point } from '../lib/chart';
+import Basis from './Basis.astro';
+import Sources from './Sources.astro';
+import { at as place, NOW, number, say, scale, shapes, tens, type Drawing, type Point, type Span } from '../lib/chart';
 import { fill, speaker, words, type Lang } from '../lib/i18n';
-interface Props { series: CollectionEntry<'topics'>['data']['series'][number]; topic: string; lang: Lang }
-const { series: s, topic, lang } = Astro.props;
+interface Props {
+  series: CollectionEntry<'topics'>['data']['series'][number];
+  /** The file under /data/ that holds the figures. */
+  topic: string;
+  lang: Lang;
+  id?: string;
+  span?: Span;
+  drawing?: Omit<Drawing, 'span'>;
+  /** Only for the time before 1950: the one-line story, the land the figures cover and whether they were counted. */
+  past?: { title: string; start?: number; take: string; area: string; kind: 'counted' | 'estimated' | 'both' };
+}
+const { series: s, topic, lang, id = s.id, span = NOW, drawing = {}, past } = Astro.props;
+const at = (year: number) => place(year, span);
+const wide = (span.to - span.from) / (NOW.to - NOW.from);
+const Name = past ? 'h3' : 'h2';
 const tr = speaker(lang);
 const t = words(lang);
 const pts = s.points as Point[];
 const also = (s.also?.points ?? []) as Point[];
 const { top, bottom, y } = scale([...pts, ...also], s.max);
-const main = shapes(pts, y);
-const second = shapes(also, y);
+const main = shapes(pts, y, { span, ...drawing });
+const second = shapes(also, y, { span, ...drawing });
 const unit = tr(s.unit);
-const first = pts[0]!;
+const first = pts.find((p) => p[0] >= (past?.start ?? -Infinity))!;
 const last = pts[pts.length - 1]!;
-const fmt = (v: number) => say(v, s.decimals, unit);
+/** The unit beside one figure: “crore ₹, in the money of the time” is said once in the heading; an index has none. */
+const brief = past ? (/^\d/.test(unit) ? '' : unit.split(/[,،]/)[0]!) : unit;
+const fmt = (v: number) => say(v, s.decimals, brief);
 const ratio = last[2] / first[2];
 const change =
   s.change === 'times'
@@ -24,13 +41,13 @@ const change =
 const lines = (bottom < 0 ? [top, top / 2, 0, bottom / 2] : [top, top / 2]).map((v) => {
   const py = y(v);
   // The figure on a grid line moves to the right edge when the first years would run through it.
-  const crowded = pts.some((p) => p[0] < 1960 && y(p[2]) > py - 5 && y(p[2]) < py + 12) && s.shape !== 'bar';
+  const crowded = pts.some((p) => at(p[0]) < 13 && y(p[2]) > py - 5 && y(p[2]) < py + 12) && s.shape !== 'bar';
   return { v, py, right: crowded };
 });
 const short = (v: number) => (unit.startsWith('%') ? `${number(v, 1)}%` : number(v, 1));
 /** Where a named year is written: clear of the line on either side of it. */
 const beside = (x: number, below?: boolean) => {
-  const near = pts.filter((p) => Math.abs(p[0] - x) <= (below ? 3 : 8)).map((p) => p[2]);
+  const near = pts.filter((p) => Math.abs(p[0] - x) <= (below ? 3 : 8) * wide).map((p) => p[2]);
   return below ? Math.min(...near) : Math.max(...near);
 };
 const stems = pts.map((p) => `M${at(p[0])} ${y(0)}V${y(p[2])}`).join('');
@@ -39,10 +56,15 @@ const rows = [...new Set([...pts, ...also].map((p) => p[0]))].sort((a, b) => a -
   const b = also.find((p) => p[0] === x);
   return { x, label: (a ?? b)![1], a, b };
 });
+const bands = tens(span);
+const by = bands[1]! - bands[0]!;
+// A bar stays readable however many years there are, and never touches its neighbour.
+const bar = Math.min(0.9, 72 / (span.to - span.from));
 ---
-<figure class="chart" id={s.id} data-top={top} data-bottom={bottom}>
+<figure class="chart" id={id} data-top={top} data-bottom={bottom} data-from={span.from} data-to={span.to}>
   <figcaption>
-    <h2>{tr(s.name)} {!/^[%₹]/.test(unit) && <small>{unit}</small>}{unit.startsWith('₹') && <small>{unit}</small>}</h2>
+    <Name class="name">{`${past?.title ?? tr(s.name)} `}{(past ? unit !== '%' : !/^%/.test(unit)) && <small>{unit.replace(/^% /, '%\u00a0')}</small>}</Name>
+    {past && <p class="take">{past.take}</p>}
     {s.shape !== 'bar' && (
       <p class="tn num">
         <span><small>{first[1]}</small><b>{number(first[2], s.decimals)}{unit.startsWith('%') && '%'}</b></span>
@@ -57,7 +79,7 @@ const rows = [...new Set([...pts, ...also].map((p) => p[0]))].sort((a, b) => a -
   </figcaption>
   <div class="plot" tabindex="0" role="img" aria-label={fill(t.chart, { name: tr(s.name), a: first[1], av: fmt(first[2]), z: last[1], zv: fmt(last[2]) })}>
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      {DECADES.filter((_, i) => i % 2 === 0).map((d) => <rect class="band" x={at(d)} y="0" width={at(Math.min(d + 10, 2027)) - at(d)} height="100" />)}
+      {bands.filter((_, i) => i % 2 === 0).map((d) => <rect class="band" x={at(d)} y="0" width={+(at(Math.min(d + by, span.to)) - at(d)).toFixed(3)} height="100" />)}
       {lines.map(({ v, py }) => <path class:list={['grid', { zero: v === 0 }]} d={`M0 ${py}H100`} />)}
       {s.shape === 'line' && (
         <>
@@ -66,12 +88,14 @@ const rows = [...new Set([...pts, ...also].map((p) => p[0]))].sort((a, b) => a -
           {s.also && <><path class="two" d={second.solid} /><path class="two gap" d={second.broken} /></>}
           <path class="one" d={main.solid} />
           <path class="one gap" d={main.broken} />
-          <path class="dot" d={main.known.map(([x, py]) => `M${x} ${py}h0`).join('')} />
+          {s.also && <path class="dot two" d={second.known.map(([x, py]) => `M${x} ${py}h0`).join('')} />}
+          <path class="dot" d={[...main.known, ...main.guessed].map(([x, py]) => `M${x} ${py}h0`).join('')} />
+          {main.guessed.length > 0 && <path class="dot ring" d={main.guessed.map(([x, py]) => `M${x} ${py}h0`).join('')} />}
         </>
       )}
       {s.shape === 'dots' && <><path class="stem" d={stems} /><path class="dot big" d={pts.map((p) => `M${at(p[0])} ${y(p[2])}h0`).join('')} /></>}
       {s.shape === 'bar' && pts.map((p) => {
-        const w = 0.9;
+        const w = bar;
         const h = Math.abs(y(p[2]) - y(0));
         return <rect class:list={['bar', { minus: p[2] < 0 }]} x={at(p[0]) - w / 2} width={w} y={Math.min(y(p[2]), y(0))} height={h} />;
       })}
@@ -79,16 +103,17 @@ const rows = [...new Set([...pts, ...also].map((p) => p[0]))].sort((a, b) => a -
     </svg>
     {lines.map(({ v, py, right }) => v !== 0 && <span class:list={['ax num', { right }]} style={`top:${py}%`}>{short(v)}</span>)}
     {s.marks?.map((m) => (
-      <span class:list={['ev', { below: m.below, end: m.x > 2005, side: !m.below && y(beside(m.x)) < 16 }]} style={`--lean:${-Math.round(Math.min(50, 6 + at(m.x)))}%;left:${at(m.x)}%;top:${y(beside(m.x, m.below))}%`}>{tr(m)}</span>
+      <span class:list={['ev', { below: m.below, end: at(m.x) > 71, side: !m.below && y(beside(m.x)) < 16 }]} style={`--lean:${-Math.round(Math.min(50, 6 + at(m.x)))}%;left:${at(m.x)}%;top:${y(beside(m.x, m.below))}%`}>{tr(m)}</span>
     ))}
     <div class="cur" hidden><i></i><i class="b"></i><output class="num"></output></div>
   </div>
-  <Ruler marks={s.breaks} />
+  <Ruler marks={s.breaks} span={span} />
   <div class="under">
+    {past && <Basis lang={lang} area={past.area} kind={past.kind} line={s.shape === 'line'} />}
     {s.breaks?.map((b) => <p><i class="dia"></i><span><b class="num">{b.x}</b> {tr(b)}</span></p>)}
     {s.gaps && <p class="pair"><span><i class="spot"></i>{t.known}</span><span><i class="dash"></i>{t.between}</span></p>}
     {s.note && <p>{tr(s.note)}</p>}
-    <p class="src">{t.source}: {s.sources.map((q, i) => <>{i > 0 && ', '}<a href={q.url}>{tr(q.name)}</a></>)}</p>
+    <Sources lang={lang} list={s.sources} />
   </div>
   <details>
     <summary>{t.all}</summary>
@@ -106,9 +131,10 @@ const rows = [...new Set([...pts, ...also].map((p) => p[0]))].sort((a, b) => a -
 
 <style>
   .chart { --h: clamp(11.5rem, 9rem + 14vw, 17rem); min-width: 0; }
-  h2 { font-size: 1.375rem; line-height: 1.3; font-weight: 700; }
-  h2:last-child { margin-bottom: 0.75rem; }
-  h2 small { font-size: 0.9375rem; font-weight: 450; color: var(--mut); }
+  .name { font-size: 1.375rem; line-height: 1.3; font-weight: 700; }
+  .name:last-child, .take:last-child { margin-bottom: 0.75rem; }
+  .take { max-width: 46ch; margin-top: 0.2rem; line-height: 1.45; text-wrap: pretty; }
+  .name small { font-size: 0.9375rem; font-weight: 450; color: var(--mut); }
   .tn { display: flex; align-items: flex-end; gap: 0.75rem; margin: 0.3rem 0 0.75rem; }
   .tn span { display: grid; }
   .tn small { font-size: 0.8125rem; line-height: 1.3; color: var(--mut); }
@@ -132,6 +158,8 @@ const rows = [...new Set([...pts, ...also].map((p) => p[0]))].sort((a, b) => a -
   .two { stroke: var(--ink); stroke-width: 1.75; }
   .plot .gap { stroke-dasharray: 1 6; }
   .dot { stroke: var(--dye); stroke-width: 9; }
+  .dot.two { stroke: var(--ink); stroke-width: 6; }
+  .ring { stroke: var(--bg); stroke-width: 4; }
   .big { stroke-width: 11; }
   .stem { stroke: var(--dye); stroke-width: 4; opacity: 0.4; }
   .bar { fill: var(--dye); }
@@ -172,10 +200,10 @@ const rows = [...new Set([...pts, ...also].map((p) => p[0]))].sort((a, b) => a -
 </style>
 
 <script>
-  // Touch one chart and every chart on the page shows the same year.
-  const FROM = 1950;
-  const TO = 2027;
-  const charts = [...document.querySelectorAll<HTMLElement>('.chart')].map((el) => ({
+  // Touch one chart and every chart on the page that runs over the same years shows the same year.
+  const charts = [...document.querySelectorAll<HTMLElement>('.chart[data-from]')].map((el) => ({
+    from: +el.dataset.from!,
+    to: +el.dataset.to!,
     plot: el.querySelector<HTMLElement>('.plot')!,
     cur: el.querySelector<HTMLElement>('.cur')!,
     out: el.querySelector<HTMLOutputElement>('output')!,
@@ -188,13 +216,15 @@ const rows = [...new Set([...pts, ...also].map((p) => p[0]))].sort((a, b) => a -
       said: [...r.cells].map((c) => c.textContent!.trim()),
     })),
   }));
+  type One = (typeof charts)[number];
 
   let year = 0;
-  const show = (x: number) => {
-    year = Math.max(FROM, Math.min(TO, x));
+  const show = (from: One, x: number) => {
+    year = Math.max(from.from, Math.min(from.to, x));
     for (const c of charts) {
+      if (c.from !== from.from || c.to !== from.to) { c.cur.hidden = true; continue; }
       const row = c.rows.reduce((a, b) => (Math.abs(b.x - year) < Math.abs(a.x - year) ? b : a));
-      const left = ((row.x - FROM) / (TO - FROM)) * 100;
+      const left = ((row.x - c.from) / (c.to - c.from)) * 100;
       c.cur.hidden = false;
       c.cur.style.left = `${left}%`;
       c.cur.style.setProperty('--shift', `${-Math.min(88, Math.max(12, left))}%`);
@@ -214,7 +244,7 @@ const rows = [...new Set([...pts, ...also].map((p) => p[0]))].sort((a, b) => a -
   for (const c of charts) {
     const read = (e: PointerEvent) => {
       const box = c.plot.getBoundingClientRect();
-      show(FROM + ((e.clientX - box.left) / box.width) * (TO - FROM));
+      show(c, c.from + ((e.clientX - box.left) / box.width) * (c.to - c.from));
     };
     c.plot.addEventListener('pointerdown', read);
     c.plot.addEventListener('pointermove', read);
@@ -224,7 +254,7 @@ const rows = [...new Set([...pts, ...also].map((p) => p[0]))].sort((a, b) => a -
       if (e.key === 'Escape') hide();
       if (!step) return;
       e.preventDefault();
-      show((year || (step > 0 ? FROM : TO - 1)) + step);
+      show(c, (year >= c.from && year <= c.to ? year : step > 0 ? c.from : c.to - 1) + step);
     });
   }
   document.addEventListener('pointerdown', (e) => {

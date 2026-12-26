@@ -26,6 +26,7 @@ const w = t.sincePage;
         <p class="weekday"></p>
         <p class="big num"></p>
         <p class="part"></p>
+        <a class="older" href={to(lang, '/before/')} hidden><b>{t.before}</b> <span>{t.beforePlain}</span></a>
       </section>
       <div class="cloth"><div class="pair"><Weave /><i></i></div><Ruler bleed /></div>
       <p class="hundred num"><span class="hy"></span><strong></strong></p>
@@ -61,6 +62,9 @@ const w = t.sincePage;
   .weekday { font-weight: 600; }
   .big { font-family: var(--display); font-weight: 700; font-size: clamp(2.5rem, 1.6rem + 5vw, 4.5rem); line-height: 1.1; color: var(--people); }
   .part { font-size: 1.1875rem; line-height: 1.45; margin-top: 0.25rem; }
+  .older { display: inline-block; margin-top: 0.75rem; padding: 0.6rem 0.9rem; border-radius: 6px; background: light-dark(#d3dcf1, #20264a); text-decoration: none; line-height: 1.4; }
+  .older[hidden] { display: none; }
+  .older:hover b { text-decoration: underline; }
   .cloth { margin: 1.25rem calc(50% - 50vw) 0; }
   .pair { position: relative; }
   .pair :global(.weave) { height: clamp(8rem, 5rem + 12vw, 14rem); }
@@ -98,12 +102,12 @@ const w = t.sincePage;
   @media (min-width: 48rem) { .events { columns: 2; column-gap: 3rem; } .events :global(li) { break-inside: avoid; } }
 </style>
 <script>
-  import { at, number, say } from '../../lib/chart';
+  import { at as place, number, say } from '../../lib/chart';
   import type words from '../../data/words.json';
-  interface Line { t: string; id: string; c: string; name: string; unit: string; d: number; p: [number, string, number][] }
+  interface Line { t: string; id: string; c: string; name: string; unit: string; d: number; p: [number, string, number][]; old?: Pick<Line, 'name' | 'unit' | 'd' | 'p'> }
   const root = document.querySelector<HTMLElement>('[data-story]')!;
   type Said<T> = T extends { hi: string } ? string : T extends (infer U)[] ? Said<U>[] : { [K in keyof T]: Said<T[K]> };
-  const { series, events, counts, w, months, weekdays } = JSON.parse(document.getElementById('play')!.textContent!) as {
+  const { series: all, events, counts, w, months, weekdays } = JSON.parse(document.getElementById('play')!.textContent!) as {
     series: Line[]; events: [string, string][]; w: Said<(typeof words)['sincePage']>; months: string[]; weekdays: string[];
     counts: { elections: number[]; states: string[]; satellites: [number, number][]; medals: [number, number][]; heritage: [number, number][]; hundred: [number, number][] };
   };
@@ -120,6 +124,8 @@ const w = t.sincePage;
   const years = (a: string, b: string) => +b.slice(0, 4) - +a.slice(0, 4) - (b.slice(5) < a.slice(5) ? 1 : 0);
 
   const spark = (l: Line, y: number) => {
+    const first = l.p[0]![0];
+    const at = (x: number) => place(x, { from: Math.min(1950, first), to: 2027 });
     const top = Math.max(...l.p.map((p) => p[2])) || 1;
     const pt = (p: Line['p'][number]) => `${at(p[0])} ${(100 - (p[2] / top) * 96).toFixed(1)}`;
     const area = (list: Line['p']) => (list.length < 2 ? '' : `<path class="on" d="M${at(list[0]![0])} 100L${list.map(pt).join('L')}L${at(list.at(-1)![0])} 100Z"/>`);
@@ -128,6 +134,8 @@ const w = t.sincePage;
   };
 
   let day = '';
+  /** The lines for one date: before 1950 some reach further back. */
+  const lines = (y: number) => all.map((l) => (y < 1950 && l.old ? { ...l, ...l.old } : l));
   const tell = (iso: string) => {
     if (!/^\d{4}-\d\d-\d\d$/.test(iso) || Number.isNaN(utc(iso)) || iso > today || iso < '1900-01-01') return;
     day = iso;
@@ -142,7 +150,7 @@ const w = t.sincePage;
     const part = Math.min(100, ((utc(today) - utc(iso)) / (utc(today) - republic)) * 100);
     const p = number(part, part < 10 ? 1 : 0);
     $('.part').textContent = iso <= '1950-01-26' ? w.older : fill(w.part[k]!, { p });
-    $('.pair').style.setProperty('--at', `${Math.max(0, at(y + (d.getUTCMonth() + 0.5) / 12))}%`);
+    $('.pair').style.setProperty('--at', `${Math.max(0, place(y + (d.getUTCMonth() + 0.5) / 12))}%`);
 
     const h = counts.hundred.reduce((a, b) => (Math.abs(b[0] - y) < Math.abs(a[0] - y) ? b : a));
     const h1 = counts.hundred.at(-1)!;
@@ -150,7 +158,8 @@ const w = t.sincePage;
     $('.hundred strong').textContent = `₹${number((100 * h1[1]) / h[1], 0)}`;
     $('.hundred').title = `${h1[0]}`;
 
-    $('.cards').innerHTML = series.map((l) => {
+    $('.older').hidden = y >= 1950;
+    $('.cards').innerHTML = lines(y).map((l) => {
       const a = near(l.p, y);
       const b = l.p.at(-1)!;
       if (a[0] >= b[0]) return '';
@@ -207,7 +216,7 @@ const w = t.sincePage;
     write(document.querySelector('h1')!.textContent!, 70, 130, 84, 700, colour('people'), 'left', display);
     write(`${day.slice(0, 4)} – ${today.slice(0, 4)}: ${$('.big').textContent}`, 70, 196, 40, 600, ink);
     const y = +day.slice(0, 4);
-    const rows = series.filter((l) => near(l.p, y)[0] < l.p.at(-1)![0]).slice(0, 8);
+    const rows = lines(y).filter((l) => near(l.p, y)[0] < l.p.at(-1)![0]).slice(0, 8);
     rows.forEach((l, i) => {
       const top = 250 + i * 122;
       const a = near(l.p, y);

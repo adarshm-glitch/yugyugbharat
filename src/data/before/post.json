@@ -1,0 +1,433 @@
+{
+ "id": "post",
+ "order": 10,
+ "era": "raj",
+ "topic": "phones",
+ "line": "letters",
+ "step": {
+  "hi": "डाक",
+  "en": "Post"
+ },
+ "axis": [
+  1850,
+  1922
+ ],
+ "area": "british",
+ "take": {
+  "hi": "1854 में डाक सस्ती हुई और एक ही वर्ष में चिट्ठियाँ डेढ़ गुनी हो गईं।",
+  "en": "Postage became cheap in 1854 and within a year there were half as many letters again."
+ },
+ "series": {
+  "id": "post",
+  "name": {
+   "hi": "चिट्ठियाँ, पत्रिकाएँ और पार्सल",
+   "en": "Letters, papers and parcels"
+  },
+  "unit": {
+   "hi": "करोड़, प्रतिवर्ष",
+   "en": "crore a year"
+  },
+  "good": "up",
+  "shape": "line",
+  "change": "times",
+  "decimals": 1,
+  "points": [
+   [
+    1854,
+    "1854",
+    1.91
+   ],
+   [
+    1855,
+    "1855",
+    2.88
+   ],
+   [
+    1860,
+    "1860",
+    4.78
+   ],
+   [
+    1861,
+    "1861",
+    4.71
+   ],
+   [
+    1862,
+    "1862",
+    4.66
+   ],
+   [
+    1863,
+    "1863",
+    4.88
+   ],
+   [
+    1864,
+    "1864",
+    5.16
+   ],
+   [
+    1865,
+    "1865",
+    5.6
+   ],
+   [
+    1868,
+    "1867-68",
+    6.92
+   ],
+   [
+    1869,
+    "1868-69",
+    7.6
+   ],
+   [
+    1870,
+    "1869-70",
+    8.45
+   ],
+   [
+    1871,
+    "1870-71",
+    8.57
+   ],
+   [
+    1872,
+    "1871-72",
+    8.96
+   ],
+   [
+    1873,
+    "1872-73",
+    9.32
+   ],
+   [
+    1874,
+    "1873-74",
+    10.92
+   ],
+   [
+    1875,
+    "1874-75",
+    11.61
+   ],
+   [
+    1876,
+    "1875-76",
+    11.95
+   ],
+   [
+    1877,
+    "1876-77",
+    12.25
+   ],
+   [
+    1878,
+    "1877-78",
+    12.88
+   ],
+   [
+    1879,
+    "1878-79",
+    13.19
+   ],
+   [
+    1880,
+    "1879-80",
+    14.3
+   ],
+   [
+    1881,
+    "1880-81",
+    15.87
+   ],
+   [
+    1882,
+    "1881-82",
+    17.13
+   ],
+   [
+    1883,
+    "1882-83",
+    18.66
+   ],
+   [
+    1884,
+    "1883-84",
+    20.33
+   ],
+   [
+    1885,
+    "1884-85",
+    22.03
+   ],
+   [
+    1886,
+    "1885-86",
+    24.31
+   ],
+   [
+    1887,
+    "1886-87",
+    25.96
+   ],
+   [
+    1888,
+    "1887-88",
+    27.44
+   ],
+   [
+    1889,
+    "1888-89",
+    29.32
+   ],
+   [
+    1890,
+    "1889-90",
+    31.2
+   ],
+   [
+    1891,
+    "1890-91",
+    32.53
+   ],
+   [
+    1892,
+    "1891-92",
+    34.71
+   ],
+   [
+    1893,
+    "1892-93",
+    36.02
+   ],
+   [
+    1894,
+    "1893-94",
+    37.9
+   ],
+   [
+    1895,
+    "1894-95",
+    39.41
+   ],
+   [
+    1896,
+    "1895-96",
+    41.39
+   ],
+   [
+    1897,
+    "1896-97",
+    43.88
+   ],
+   [
+    1898,
+    "1897-98",
+    46.5
+   ],
+   [
+    1899,
+    "1898-99",
+    47.68
+   ],
+   [
+    1900,
+    "1899-1900",
+    50.9
+   ],
+   [
+    1901,
+    "1900-01",
+    53.23
+   ],
+   [
+    1902,
+    "1901-02",
+    55.99
+   ],
+   [
+    1903,
+    "1902-03",
+    58.93
+   ],
+   [
+    1904,
+    "1903-04",
+    63.19
+   ],
+   [
+    1905,
+    "1904-05",
+    67.89
+   ],
+   [
+    1906,
+    "1905-06",
+    73.4
+   ],
+   [
+    1907,
+    "1906-07",
+    77.96
+   ],
+   [
+    1908,
+    "1907-08",
+    82.66
+   ],
+   [
+    1909,
+    "1908-09",
+    87.53
+   ],
+   [
+    1910,
+    "1909-10",
+    91.95
+   ],
+   [
+    1911,
+    "1910-11",
+    94.51
+   ],
+   [
+    1912,
+    "1911-12",
+    96.54
+   ],
+   [
+    1913,
+    "1912-13",
+    101.48
+   ],
+   [
+    1914,
+    "1913-14",
+    104.99
+   ],
+   [
+    1915,
+    "1914-15",
+    104.31
+   ],
+   [
+    1916,
+    "1915-16",
+    105.14
+   ],
+   [
+    1917,
+    "1916-17",
+    108.79
+   ],
+   [
+    1918,
+    "1917-18",
+    111.4
+   ],
+   [
+    1919,
+    "1918-19",
+    119.45
+   ],
+   [
+    1920,
+    "1919-20",
+    132.91
+   ]
+  ],
+  "breaks": [
+   {
+    "x": 1868,
+    "hi": "अब पत्रिकाएँ और पार्सल भी गिने गए",
+    "en": "Newspapers and parcels are counted from here"
+   },
+   {
+    "x": 1895,
+    "hi": "अब भेजी गई वस्तुएँ, पहले पहुँची हुई",
+    "en": "Items sent from here; before, items received"
+   }
+  ],
+  "sources": [
+   {
+    "of": {
+     "hi": "ब्रिटिश भारत का सांख्यिकीय सार",
+     "en": "Statistical Abstract relating to British India"
+    },
+    "name": {
+     "hi": "1840-65",
+     "en": "1840-65"
+    },
+    "url": "https://dsal.uchicago.edu/cgi-bin/books/pages/query.py?object=63&bookid=HA1711_1867&display_type=page_display"
+   },
+   {
+    "of": {
+     "hi": "ब्रिटिश भारत का सांख्यिकीय सार",
+     "en": "Statistical Abstract relating to British India"
+    },
+    "name": {
+     "hi": "1867-77",
+     "en": "1867-77"
+    },
+    "url": "https://dsal.uchicago.edu/cgi-bin/books/pages/query.py?object=110&bookid=Statistics_1867&display_type=page_display"
+   },
+   {
+    "of": {
+     "hi": "ब्रिटिश भारत का सांख्यिकीय सार",
+     "en": "Statistical Abstract relating to British India"
+    },
+    "name": {
+     "hi": "1876-86",
+     "en": "1876-86"
+    },
+    "url": "https://dsal.uchicago.edu/cgi-bin/books/pages/query.py?object=188&bookid=Statistics_1876&display_type=page_display"
+   },
+   {
+    "of": {
+     "hi": "ब्रिटिश भारत का सांख्यिकीय सार",
+     "en": "Statistical Abstract relating to British India"
+    },
+    "name": {
+     "hi": "1885-95",
+     "en": "1885-95"
+    },
+    "url": "https://dsal.uchicago.edu/cgi-bin/books/pages/query.py?object=174&bookid=Statistics_1885&display_type=page_display"
+   },
+   {
+    "of": {
+     "hi": "ब्रिटिश भारत का सांख्यिकीय सार",
+     "en": "Statistical Abstract relating to British India"
+    },
+    "name": {
+     "hi": "1894-1904",
+     "en": "1894-1904"
+    },
+    "url": "https://dsal.uchicago.edu/cgi-bin/books/pages/query.py?object=101&bookid=statistical_1894&display_type=page_display"
+   },
+   {
+    "of": {
+     "hi": "ब्रिटिश भारत का सांख्यिकीय सार",
+     "en": "Statistical Abstract relating to British India"
+    },
+    "name": {
+     "hi": "1903-13",
+     "en": "1903-13"
+    },
+    "url": "https://dsal.uchicago.edu/cgi-bin/books/pages/query.py?object=99&bookid=statistical_1903&display_type=page_display"
+   },
+   {
+    "of": {
+     "hi": "ब्रिटिश भारत का सांख्यिकीय सार",
+     "en": "Statistical Abstract relating to British India"
+    },
+    "name": {
+     "hi": "1910-20",
+     "en": "1910-20"
+    },
+    "url": "https://dsal.uchicago.edu/cgi-bin/books/pages/query.py?object=99&bookid=Statistics_1910&display_type=page_display"
+   }
+  ]
+ }
+}

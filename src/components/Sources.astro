@@ -1,0 +1,15 @@
+---
+// Where the figures come from. Volumes of one yearbook are named once, then listed by their years.
+import { speaker, words, type Lang } from '../lib/i18n';
+interface Named { hi: string; en: string }
+interface Props { lang: Lang; list: { name: Named; url: string; of?: Named }[] }
+const { lang, list } = Astro.props;
+const tr = speaker(lang);
+const groups: { of?: Named; list: Props['list'] }[] = [];
+for (const s of list) {
+  const last = groups.at(-1);
+  if (s.of && last?.of?.hi === s.of.hi) last.list.push(s);
+  else groups.push({ of: s.of, list: [s] });
+}
+---
+<p>{words(lang).source}: {groups.map((g, i) => <>{i > 0 && '; '}{g.of && `${tr(g.of)} `}{g.list.map((s, k) => <>{k > 0 && ', '}<a href={s.url}>{tr(s.name)}</a></>)}</>)}</p>

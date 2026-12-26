@@ -2,7 +2,9 @@
 import Chart from '../../../components/Chart.astro';
 import Icon from '../../../components/Icon.astro';
 import Topics from '../../../components/Topics.astro';
+import Past from '../../../components/Past.astro';
 import Page from '../../../layouts/Page.astro';
+import { allExhibits } from '../../../lib/before';
 import { allTopics, dye } from '../../../lib/chapters';
 import { everyLanguage, words, to, speaker } from '../../../lib/i18n';
 export async function getStaticPaths() {
@@ -14,6 +16,8 @@ export async function getStaticPaths() {
 const { lang, topic, next } = Astro.props;
 const tr = speaker(lang);
 const t = words(lang);
+const older = (await allExhibits()).filter((x) => x.topic === topic.id && x.series && x.line);
+for (const x of older) if (!topic.series.some((s) => s.id === x.line)) throw new Error(`before/${x.id}: ${topic.id} has no line “${x.line}”`);
 ---
 <Page lang={lang} path={`/topics/${topic.id}/`} title={tr(topic.name)} description={`${tr(topic.plain)}: ${tr(topic.line)}`} picture={topic.id}>
   <div class="sheet" style={dye(topic)}>
@@ -25,7 +29,10 @@ const t = words(lang);
       <p class="quiet hint">{t.touch}</p>
     </div>
     <div class="charts">
-      {topic.series.map((s) => <Chart series={s} topic={topic.id} lang={lang} />)}
+      {topic.series.map((s) => {
+        const x = older.find((q) => q.line === s.id);
+        return x ? <Past series={s} topic={topic.id} lang={lang} exhibit={x} /> : <Chart series={s} topic={topic.id} lang={lang} />;
+      })}
     </div>
     <a class="on" href={to(lang, `/topics/${next.id}/`)} style={dye(next)}><Icon name={next.icon} /><span><small>{t.nextTopic}</small><b>{tr(next.name)}</b></span><Icon name="next" /></a>
   </div>

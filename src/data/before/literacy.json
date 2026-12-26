@@ -1,0 +1,176 @@
+{
+ "id": "literacy",
+ "order": 3,
+ "era": "raj",
+ "topic": "learning",
+ "line": "literacy",
+ "step": {
+  "hi": "साक्षरता",
+  "en": "Literacy"
+ },
+ "axis": [
+  1900,
+  1952
+ ],
+ "long": [
+  1900,
+  2003
+ ],
+ "area": "census",
+ "take": {
+  "hi": "1901 में 1,000 महिलाओं में से 6 ही पढ़ और लिख सकती थीं।",
+  "en": "In 1901 only 6 women in every 1,000 could read and write."
+ },
+ "title": {
+  "hi": "साक्षर लोग",
+  "en": "People who can read and write"
+ },
+ "series": {
+  "id": "literacy-before",
+  "name": {
+   "hi": "सभी लोग",
+   "en": "Everyone"
+  },
+  "unit": {
+   "hi": "% लोग, सभी आयु के",
+   "en": "% of people of all ages"
+  },
+  "good": "up",
+  "shape": "line",
+  "change": "none",
+  "decimals": 1,
+  "points": [
+   [
+    1901,
+    "1901",
+    5.35
+   ],
+   [
+    1911,
+    "1911",
+    5.92
+   ],
+   [
+    1921,
+    "1921",
+    7.16
+   ],
+   [
+    1931,
+    "1931",
+    9.5
+   ],
+   [
+    1941,
+    "1941",
+    16.1
+   ],
+   [
+    1951,
+    "1951",
+    16.67
+   ],
+   [
+    1961,
+    "1961",
+    24.02
+   ],
+   [
+    1971,
+    "1971",
+    29.45
+   ],
+   [
+    1981,
+    "1981",
+    36.23
+   ],
+   [
+    1991,
+    "1991",
+    42.84
+   ],
+   [
+    2001,
+    "2001",
+    54.51
+   ]
+  ],
+  "also": {
+   "name": {
+    "hi": "महिलाएँ",
+    "en": "Women"
+   },
+   "points": [
+    [
+     1901,
+     "1901",
+     0.6
+    ],
+    [
+     1911,
+     "1911",
+     1.05
+    ],
+    [
+     1921,
+     "1921",
+     1.81
+    ],
+    [
+     1931,
+     "1931",
+     2.93
+    ],
+    [
+     1941,
+     "1941",
+     7.3
+    ],
+    [
+     1951,
+     "1951",
+     7.93
+    ],
+    [
+     1961,
+     "1961",
+     12.95
+    ],
+    [
+     1971,
+     "1971",
+     18.69
+    ],
+    [
+     1981,
+     "1981",
+     24.82
+    ],
+    [
+     1991,
+     "1991",
+     32.17
+    ],
+    [
+     2001,
+     "2001",
+     45.15
+    ]
+   ]
+  },
+  "note": {
+   "hi": "यहाँ शिशु भी गिने गए हैं, इसलिए अंक आज की साक्षरता दर से छोटे दिखते हैं।",
+   "en": "Small children are counted here too, so the figures look lower than today’s literacy rate."
+  },
+  "sources": [
+   {
+    "name": {
+     "hi": "MoSPI, तालिका 1.20 (जनगणना)",
+     "en": "MoSPI, Table 1.20 (Census)"
+    },
+    "url": "https://mospi.gov.in/sites/default/files/reports_and_publication/cso_research_and_publication_unit/COSIOIESIOTSDVOL-2/Pages%20from%20educations-1.20.pdf"
+   }
+  ]
+ }
+}

@@ -2,6 +2,8 @@
 import Icon from '../../components/Icon.astro';
 import Ruler from '../../components/Ruler.astro';
 import Page from '../../layouts/Page.astro';
+import Sources from '../../components/Sources.astro';
+import { allExhibits, DEEP, titleOf, years } from '../../lib/before';
 import { at, type Point } from '../../lib/chart';
 import { allTopics, dye } from '../../lib/chapters';
 import { everyLanguage, fill, sayDate, words, to, speaker } from '../../lib/i18n';
@@ -12,6 +14,9 @@ const tr = speaker(lang);
 const t = words(lang);
 const topics = await allTopics();
 const checked = sayDate(lang, today.board[0]!.checked_on);
+const old = await allExhibits();
+/** The years an old figure stands for; a range of estimates has one for each event. */
+const marks = (x: (typeof old)[number]) => (x.series ? (x.series.points as Point[]).map((p) => p[0]) : x.ranges ? x.ranges.rows.map((r) => +r.year.slice(0, 4)) : [years(x)[0]]).filter((y) => y <= 1950);
 const strip = (pts: Point[]) => pts.map((p) => `M${at(p[0])} 0V10`).join('');
 ---
 <Page lang={lang} path="/sources/" title={t.sources} description={t.sourcesDescription} picture="sources">
@@ -38,6 +43,23 @@ const strip = (pts: Point[]) => pts.map((p) => `M${at(p[0])} 0V10`).join('');
         <Ruler />
       </section>
     ))}
+
+    <section style="--dye:var(--ink)">
+      <header>
+        <h2><span>{t.before} <small>{t.beforePlain}</small></span></h2>
+        <a href="/data/before.csv" download>{t.csv}</a>
+      </header>
+      <ul>
+        {old.map((x) => (
+          <li style={dye(topics.find((q) => q.id === x.topic)!)}>
+            <p><a class="s" href={`${to(lang, '/before/')}#${x.id}`}>{tr(titleOf(x))}</a></p>
+            <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d={marks(x).map((y) => `M${at(y, DEEP)} 0V10`).join('')} /></svg>
+            <div class="from"><Sources lang={lang} list={(x.more ?? x.series ?? x.bars ?? x.ranges)!.sources} /></div>
+          </li>
+        ))}
+      </ul>
+      <Ruler span={DEEP} />
+    </section>
 
     <section class="plain">
       <header><h2>{t.todayTitle}</h2><a href="/data/today.json" download>JSON</a></header>

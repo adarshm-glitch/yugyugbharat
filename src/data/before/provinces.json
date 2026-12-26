@@ -1,0 +1,290 @@
+{
+ "id": "provinces",
+ "order": 4,
+ "era": "mughal",
+ "topic": "economy",
+ "step": {
+  "hi": "कर",
+  "en": "Taxes"
+ },
+ "axis": [
+  1595,
+  1595
+ ],
+ "area": "akbar",
+ "take": {
+  "hi": "आईन-ए-अकबरी में प्रत्येक प्रांत का कर, भूमि और सेना लिखी है। किसी प्रांत को छुइए।",
+  "en": "The Ain-i-Akbari lists the tax, land and army of every province. Touch a province."
+ },
+ "bars": {
+  "name": {
+   "hi": "अकबर के प्रांतों का कर, लगभग 1595",
+   "en": "Taxes of Akbar’s provinces, about 1595"
+  },
+  "groups": [
+   {
+    "title": {
+     "hi": "लाख ₹, उस समय के",
+     "en": "Lakh ₹, in the money of the time"
+    },
+    "unit": "",
+    "rows": [
+     {
+      "value": 161,
+      "more": [],
+      "hi": "बरार",
+      "en": "Berar"
+     },
+     {
+      "value": 150,
+      "more": [
+       [
+        "land",
+        205
+       ],
+       [
+        "foot",
+        242310
+       ],
+       [
+        "horse",
+        31490
+       ]
+      ],
+      "hi": "दिल्ली",
+      "en": "Delhi"
+     },
+     {
+      "value": 150,
+      "more": [
+       [
+        "foot",
+        801150
+       ],
+       [
+        "horse",
+        23330
+       ],
+       [
+        "elephants",
+        1170
+       ],
+       [
+        "boats",
+        4400
+       ]
+      ],
+      "hi": "बंगाल",
+      "en": "Bengal"
+     },
+     {
+      "value": 140,
+      "more": [
+       [
+        "land",
+        162
+       ],
+       [
+        "foot",
+        426086
+       ],
+       [
+        "horse",
+        54480
+       ]
+      ],
+      "hi": "लाहौर",
+      "en": "Lahore"
+     },
+     {
+      "value": 137,
+      "more": [
+       [
+        "land",
+        279
+       ],
+       [
+        "foot",
+        577570
+       ],
+       [
+        "horse",
+        50681
+       ],
+       [
+        "elephants",
+        221
+       ]
+      ],
+      "hi": "आगरा",
+      "en": "Agra"
+     },
+     {
+      "value": 114,
+      "more": [],
+      "hi": "खानदेश",
+      "en": "Khandesh"
+     },
+     {
+      "value": 109,
+      "more": [
+       [
+        "land",
+        170
+       ],
+       [
+        "foot",
+        61100
+       ],
+       [
+        "horse",
+        12440
+       ]
+      ],
+      "hi": "गुजरात",
+      "en": "Gujarat"
+     },
+     {
+      "value": 72,
+      "more": [
+       [
+        "land",
+        215
+       ],
+       [
+        "foot",
+        347000
+       ],
+       [
+        "horse",
+        86500
+       ]
+      ],
+      "hi": "अजमेर",
+      "en": "Ajmer"
+     },
+     {
+      "value": 60,
+      "more": [
+       [
+        "land",
+        43
+       ],
+       [
+        "foot",
+        470361
+       ],
+       [
+        "horse",
+        29668
+       ],
+       [
+        "elephants",
+        90
+       ]
+      ],
+      "hi": "मालवा",
+      "en": "Malwa"
+     },
+     {
+      "value": 55,
+      "more": [
+       [
+        "land",
+        24
+       ],
+       [
+        "foot",
+        449350
+       ],
+       [
+        "horse",
+        11415
+       ]
+      ],
+      "hi": "बिहार",
+      "en": "Bihar"
+     },
+     {
+      "value": 53,
+      "more": [
+       [
+        "land",
+        40
+       ],
+       [
+        "foot",
+        237870
+       ],
+       [
+        "horse",
+        11375
+       ],
+       [
+        "elephants",
+        323
+       ]
+      ],
+      "hi": "इलाहाबाद",
+      "en": "Allahabad"
+     },
+     {
+      "value": 50,
+      "more": [
+       [
+        "land",
+        102
+       ],
+       [
+        "foot",
+        168250
+       ],
+       [
+        "horse",
+        7640
+       ],
+       [
+        "elephants",
+        59
+       ]
+      ],
+      "hi": "अवध",
+      "en": "Awadh"
+     },
+     {
+      "value": 38,
+      "more": [
+       [
+        "land",
+        33
+       ],
+       [
+        "foot",
+        165650
+       ],
+       [
+        "horse",
+        18785
+       ]
+      ],
+      "hi": "मुल्तान",
+      "en": "Multan"
+     }
+    ]
+   }
+  ],
+  "note": {
+   "hi": "मूल अंक ताँबे के सिक्कों में हैं: 40 सिक्कों का एक रुपया। सेना में प्रांत के भू-स्वामियों के सैनिक गिने गए हैं। लाहौर और मुल्तान का अधिकतर भाग आज पाकिस्तान में है।",
+   "en": "The original is in copper dams, 40 to the rupee. The army is the men the province’s landholders could raise. Most of Lahore and Multan is in Pakistan today."
+  },
+  "sources": [
+   {
+    "name": {
+     "hi": "आईन-ए-अकबरी, खंड 2, Jarrett का अनुवाद",
+     "en": "Ain-i-Akbari, volume 2, translated by Jarrett"
+    },
+    "url": "https://archive.org/stream/ainiakbarivolum00mubgoog/ainiakbarivolum00mubgoog_djvu.txt"
+   }
+  ]
+ }
+}

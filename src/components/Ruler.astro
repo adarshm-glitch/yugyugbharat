@@ -1,16 +1,20 @@
 ---
 // The year ruler under every chart: a short tick for each year, a long one for each decade.
-import { at, DECADES, FROM, TO } from '../lib/chart';
-interface Props { marks?: readonly { x: number }[]; up?: boolean; bleed?: boolean }
-const { marks = [], up = false, bleed = false } = Astro.props;
-const years = Array.from({ length: TO - FROM }, (_, i) => FROM + i);
-const ticks = years.filter((y) => y % 10).map((y) => `M${at(y)} 0V${y % 5 ? 4 : 6}`).join('');
-const tens = DECADES.map((y) => `M${at(y)} 0V10`).join('');
+import { at as place, NOW, tens, type Span } from '../lib/chart';
+interface Props { marks?: readonly { x: number }[]; up?: boolean; bleed?: boolean; span?: Span }
+const { marks = [], up = false, bleed = false, span = NOW } = Astro.props;
+const at = (year: number) => place(year, span);
+const named = tens(span);
+// Over a century or more a tick for every year would run together.
+const fine = span.to - span.from > 110 ? (span.to - span.from > 180 ? 10 : 5) : 1;
+const years = Array.from({ length: Math.ceil(span.to - span.from) }, (_, i) => span.from + i).filter((y) => y % fine === 0);
+const ticks = years.filter((y) => !named.includes(y)).map((y) => `M${at(y)} 0V${y % (fine * 5) ? 4 : 6}`).join('');
+const long = named.map((y) => `M${at(y)} 0V10`).join('');
 ---
 <div class:list={['ruler', { up, bleed }]} aria-hidden="true">
-  <svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d={ticks} /><path class="ten" d={tens} /></svg>
+  <svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d={ticks} /><path class="ten" d={long} /></svg>
   {marks.map((m) => <i style={`left:${at(m.x)}%`}></i>)}
-  <div class="num">{DECADES.map((y) => <span style={`left:${at(y)}%`}>{y}</span>)}</div>
+  <div class="num">{named.map((y) => <span style={`left:${at(y)}%`}>{y}</span>)}</div>
 </div>
 <style>
   .ruler { position: relative; }

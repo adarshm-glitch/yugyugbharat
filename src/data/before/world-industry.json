@@ -1,0 +1,81 @@
+{
+ "id": "world-industry",
+ "order": 5,
+ "era": "company",
+ "topic": "industry",
+ "line": "steel",
+ "step": {
+  "hi": "उद्योग",
+  "en": "Industry"
+ },
+ "axis": [
+  1745,
+  1945
+ ],
+ "area": "undivided",
+ "kind": "estimated",
+ "take": {
+  "hi": "1750 में विश्व के उद्योग का लगभग चौथाई भाग भारत में था, 1880 तक 3% रह गया।",
+  "en": "In 1750 about a quarter of the world’s industry was in India. By 1880 it was 3%."
+ },
+ "series": {
+  "id": "world-industry",
+  "name": {
+   "hi": "विश्व के उद्योग में भारत का भाग",
+   "en": "India’s share of world industry"
+  },
+  "unit": {
+   "hi": "%",
+   "en": "%"
+  },
+  "good": "up",
+  "shape": "line",
+  "change": "none",
+  "decimals": 1,
+  "points": [
+   [
+    1750,
+    "1750",
+    24.5
+   ],
+   [
+    1800,
+    "1800",
+    19.7
+   ],
+   [
+    1830,
+    "1830",
+    17.6
+   ],
+   [
+    1880,
+    "1880",
+    2.8
+   ],
+   [
+    1913,
+    "1913",
+    1.4
+   ],
+   [
+    1938,
+    "1938",
+    2.4
+   ]
+  ],
+  "note": {
+   "hi": "यह इतिहासकारों का अनुमान है। गिरावट के कारणों पर विद्वान एकमत नहीं हैं: ब्रिटेन के यंत्र और नीतियाँ, मुग़ल शासन का बिखरना और सूखा, तीनों बताए जाते हैं।",
+   "en": "This is an estimate by historians. Scholars do not agree on why it fell: Britain’s machines and policies, the break-up of Mughal rule and drought are all named."
+  },
+  "sources": [
+   {
+    "name": {
+     "hi": "Clingingsmith और Williamson, 2005, तालिका 3",
+     "en": "Clingingsmith and Williamson, 2005, Table 3"
+    },
+    "url": "https://www.nber.org/papers/w11730"
+   }
+  ]
+ }
+}

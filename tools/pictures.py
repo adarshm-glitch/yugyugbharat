@@ -70,7 +70,7 @@ def main():
         page = browser.new_page(viewport={'width': 1200, 'height': 630}, color_scheme='light', reduced_motion='reduce')
         for lang in langs:
             root = '/' if lang == 'hi' else f'/{lang}/'
-            jobs = [('home', '', '', f'{root}')] + [(t, t, None, f'{root}topics/{t}/') for t in PAGES] + [(p, '', None, f'{root}{p}/') for p in ('today', 'since', 'states', 'guess', 'sources')] + [('yug', '', '', f'{root}yug/')]
+            jobs = [('home', '', '', f'{root}')] + [(t, t, None, f'{root}topics/{t}/') for t in PAGES] + [(p, '', None, f'{root}{p}/') for p in ('before', 'today', 'since', 'states', 'guess', 'sources')] + [('yug', '', '', f'{root}yug/')]
             for name, topic, title, path in jobs:
                 page.goto(base + path)
                 if title is None:

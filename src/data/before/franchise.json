@@ -1,0 +1,80 @@
+{
+ "id": "franchise",
+ "order": 1,
+ "era": "raj",
+ "topic": "democracy",
+ "line": "voters",
+ "step": {
+  "hi": "मताधिकार",
+  "en": "The vote"
+ },
+ "axis": [
+  1915,
+  1955
+ ],
+ "area": "british",
+ "take": {
+  "hi": "1920 में सौ में से तीन लोग भी मत नहीं दे सकते थे।",
+  "en": "In 1920 not even three people in a hundred could vote."
+ },
+ "series": {
+  "id": "franchise",
+  "name": {
+   "hi": "मत देने का अधिकार",
+   "en": "The right to vote"
+  },
+  "unit": {
+   "hi": "% लोग",
+   "en": "% of people"
+  },
+  "good": "up",
+  "shape": "dots",
+  "change": "none",
+  "decimals": 1,
+  "max": 60,
+  "points": [
+   [
+    1920,
+    "1920",
+    2.8
+   ],
+   [
+    1937,
+    "1937",
+    12
+   ],
+   [
+    1952,
+    "1951-52",
+    48
+   ]
+  ],
+  "breaks": [
+   {
+    "x": 1950,
+    "hi": "संविधान: प्रत्येक वयस्क को मत",
+    "en": "The Constitution: a vote for every adult"
+   }
+  ],
+  "note": {
+   "hi": "1920 और 1937 के अंक ब्रिटिश भारत के प्रांतीय चुनावों के हैं।",
+   "en": "The figures for 1920 and 1937 are for provincial elections in British India."
+  },
+  "sources": [
+   {
+    "name": {
+     "hi": "निर्वाचन आयोग, Leap of Faith",
+     "en": "Election Commission, Leap of Faith"
+    },
+    "url": "https://www.eci.gov.in/EBooks/Leap-of-Faith/files/basic-html/page26.html"
+   },
+   {
+    "name": {
+     "hi": "Chaudhary, Iyer और अन्य, मताधिकार का विस्तार",
+     "en": "Chaudhary, Iyer and others, Enfranchisement in India"
+    },
+    "url": "https://resolve.cambridge.org/core/product/DDE252CA4A3EA8C0AAD1F81CC07636CF/core-reader"
+   }
+  ]
+ }
+}

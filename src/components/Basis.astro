@@ -1,0 +1,22 @@
+---
+// What the figures of an old chart rest on: counted or estimated, and which land they cover.
+import { words, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; area: string; kind: 'counted' | 'estimated' | 'both'; line?: boolean }
+const { lang, area, kind, line = true } = Astro.props;
+const w = words(lang).beforePage;
+const land = w.areas[area as keyof typeof w.areas];
+if (!land) throw new Error(`no beforePage.areas.${area} in src/data/words.json`);
+---
+<p class="basis">
+  {(line || kind === 'estimated') && <span>{line && <i class={kind}></i>}{line ? w[kind] : w.guess}</span>}
+  <span><b aria-hidden="true"></b>{land}</span>
+</p>
+<style>
+  .basis { display: flex; flex-wrap: wrap; gap: 0.15rem 1.1rem; }
+  span { display: inline-flex; align-items: center; gap: 0.5rem; }
+  i { flex: none; width: 1.4rem; border-top: 3px solid var(--dye); }
+  .estimated { border-top-style: dotted; }
+  .both { border-image: linear-gradient(90deg, var(--dye) 48%, transparent 48% 60%, var(--dye) 60% 72%, transparent 72% 86%, var(--dye) 86%) 3; }
+  /* A plot of land. */
+  b { flex: none; width: 0.8rem; height: 0.65rem; border: 2px solid var(--mut); border-radius: 2px; }
+</style>

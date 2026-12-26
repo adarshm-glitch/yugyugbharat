@@ -1,0 +1,70 @@
+{
+ "id": "famines",
+ "order": 8,
+ "era": "raj",
+ "topic": "health",
+ "step": {
+  "hi": "अकाल",
+  "en": "Famine"
+ },
+ "axis": [
+  1876,
+  1944
+ ],
+ "area": "british",
+ "kind": "estimated",
+ "take": {
+  "hi": "पट्टी जितनी लंबी, विद्वानों के अनुमानों में उतना अंतर।",
+  "en": "The longer the bar, the further apart the scholars’ estimates are."
+ },
+ "ranges": {
+  "name": {
+   "hi": "अकाल में मृत लोग",
+   "en": "Lives lost to famine"
+  },
+  "unit": {
+   "hi": "लाख",
+   "en": "lakh"
+  },
+  "max": 80,
+  "rows": [
+   {
+    "year": "1943-44",
+    "low": 21,
+    "high": 21,
+    "hi": "बंगाल",
+    "en": "Bengal"
+   },
+   {
+    "year": "1899-1900",
+    "low": 20,
+    "high": 45,
+    "hi": "पश्चिम और मध्य भारत",
+    "en": "Western and central India"
+   },
+   {
+    "year": "1896-97",
+    "low": 25,
+    "high": 50,
+    "hi": "उत्तर और मध्य भारत",
+    "en": "Northern and central India"
+   },
+   {
+    "year": "1876-78",
+    "low": 50,
+    "high": 80,
+    "hi": "दक्षिण और पश्चिम भारत",
+    "en": "Southern and western India"
+   }
+  ],
+  "sources": [
+   {
+    "name": {
+     "hi": "Encyclopedia of Population, दक्षिण एशिया में अकाल",
+     "en": "Encyclopedia of Population, Famine in South Asia"
+    },
+    "url": "https://encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/famine-south-asia"
+   }
+  ]
+ }
+}

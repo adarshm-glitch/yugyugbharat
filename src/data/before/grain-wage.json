@@ -1,0 +1,123 @@
+{
+ "id": "grain-wage",
+ "order": 3,
+ "era": "mughal",
+ "topic": "prices",
+ "line": "hundred",
+ "step": {
+  "hi": "श्रम का मोल",
+  "en": "The worth of a day’s work"
+ },
+ "axis": [
+  1590,
+  1850
+ ],
+ "area": "cities",
+ "kind": "estimated",
+ "take": {
+  "hi": "1595 में आगरा का श्रमिक एक दिन में 5 kg गेहूँ जितना कमाता था, अंग्रेज़ श्रमिक से थोड़ा ही पीछे।",
+  "en": "In 1595 a labourer in Agra earned the worth of 5 kg of wheat a day, only a little less than one in England."
+ },
+ "title": {
+  "hi": "एक दिन के श्रम का गेहूँ",
+  "en": "Wheat for a day’s work"
+ },
+ "series": {
+  "id": "grain-wage",
+  "name": {
+   "hi": "भारत में",
+   "en": "In India"
+  },
+  "unit": {
+   "hi": "kg",
+   "en": "kg"
+  },
+  "good": "up",
+  "shape": "line",
+  "change": "none",
+  "decimals": 1,
+  "points": [
+   [
+    1595,
+    "1550-99",
+    5.2
+   ],
+   [
+    1637,
+    "1600-49",
+    3.8
+   ],
+   [
+    1690,
+    "1650-99",
+    4.3
+   ],
+   [
+    1725,
+    "1700-49",
+    3.2
+   ],
+   [
+    1775,
+    "1750-99",
+    2.3
+   ],
+   [
+    1825,
+    "1800-49",
+    2.5
+   ]
+  ],
+  "also": {
+   "name": {
+    "hi": "इंग्लैंड में",
+    "en": "In England"
+   },
+   "points": [
+    [
+     1595,
+     "1550-99",
+     6.3
+    ],
+    [
+     1637,
+     "1600-49",
+     4.0
+    ],
+    [
+     1690,
+     "1650-99",
+     5.4
+    ],
+    [
+     1725,
+     "1700-49",
+     8.0
+    ],
+    [
+     1775,
+     "1750-99",
+     7.0
+    ],
+    [
+     1825,
+     "1800-49",
+     8.6
+    ]
+   ]
+  },
+  "note": {
+   "hi": "1700 से पहले के अंक आगरा और सूरत के हैं, अठारहवीं शताब्दी के दक्षिण भारत के। दक्षिण का चावल गेहूँ के तुल्य आँका गया है।",
+   "en": "Figures before 1700 are from Agra and Surat, those of the 1700s from southern India. Rice in the south is counted as its worth in wheat."
+  },
+  "sources": [
+   {
+    "name": {
+     "hi": "Broadberry और Gupta, 2006",
+     "en": "Broadberry and Gupta, 2006"
+    },
+    "url": "https://cpi.stanford.edu/_media/pdf/Reference%20Media/Broadbery%20and%20Gupta_2006_History%20of%20Inequality.pdf"
+   }
+  ]
+ }
+}

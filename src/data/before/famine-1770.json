@@ -1,0 +1,49 @@
+{
+ "id": "famine-1770",
+ "order": 6,
+ "era": "company",
+ "topic": "health",
+ "step": {
+  "hi": "अकाल",
+  "en": "Famine"
+ },
+ "axis": [
+  1770,
+  1770
+ ],
+ "area": "british",
+ "kind": "estimated",
+ "take": {
+  "hi": "कंपनी को बंगाल का कर मिले पाँच ही वर्ष हुए थे।",
+  "en": "The Company had held Bengal’s taxes for only five years."
+ },
+ "ranges": {
+  "name": {
+   "hi": "अकाल में मृत लोग",
+   "en": "Lives lost to famine"
+  },
+  "unit": {
+   "hi": "लाख",
+   "en": "lakh"
+  },
+  "max": 100,
+  "rows": [
+   {
+    "year": "1769-70",
+    "low": 20,
+    "high": 100,
+    "hi": "बंगाल और बिहार",
+    "en": "Bengal and Bihar"
+   }
+  ],
+  "sources": [
+   {
+    "name": {
+     "hi": "Wikipedia, ब्रिटिश काल के अकाल",
+     "en": "Wikipedia, Famines in India during British rule"
+    },
+    "url": "https://en.wikipedia.org/wiki/Timeline_of_major_famines_in_India_during_British_rule"
+   }
+  ]
+ }
+}

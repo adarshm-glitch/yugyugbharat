@@ -1,0 +1,168 @@
+{
+ "eras": [
+  {
+   "id": "raj",
+   "name": {
+    "hi": "ब्रिटिश राज",
+    "en": "The British Raj"
+   },
+   "line": {
+    "hi": "शासन लंदन से चला। जनगणना, रेल और डाक के अंक यहीं से आरंभ होते हैं।",
+    "en": "Ruled from London. The figures of the census, the railways and the post begin here."
+   },
+   "events": [
+    {
+     "y": "1947",
+     "hi": "स्वतंत्रता और विभाजन",
+     "en": "Independence and Partition"
+    },
+    {
+     "y": "1930",
+     "hi": "गांधीजी की दांडी यात्रा",
+     "en": "Gandhi’s march to Dandi"
+    },
+    {
+     "y": "1911",
+     "hi": "राजधानी कोलकाता से दिल्ली लाने की घोषणा",
+     "en": "The capital is to move from Kolkata to Delhi"
+    },
+    {
+     "y": "1905",
+     "hi": "बंगाल का विभाजन और स्वदेशी आंदोलन",
+     "en": "Bengal is divided and the Swadeshi movement begins"
+    },
+    {
+     "y": "1885",
+     "hi": "कांग्रेस की स्थापना",
+     "en": "The Congress is founded"
+    },
+    {
+     "y": "1858",
+     "hi": "शासन कंपनी से ब्रिटेन की महारानी को गया",
+     "en": "Rule passes from the Company to the British Crown"
+    }
+   ]
+  },
+  {
+   "id": "company",
+   "name": {
+    "hi": "कंपनी का शासन",
+    "en": "Company Rule"
+   },
+   "line": {
+    "hi": "एक व्यापारी कंपनी ने सौ वर्षों में लगभग पूरा देश अपने अधीन किया।",
+    "en": "In a hundred years a trading company brought almost the whole country under it."
+   },
+   "events": [
+    {
+     "y": "1857",
+     "hi": "स्वतंत्रता संग्राम",
+     "en": "The great uprising"
+    },
+    {
+     "y": "1818",
+     "hi": "मराठा शक्ति का अंत",
+     "en": "The end of Maratha power"
+    },
+    {
+     "y": "1799",
+     "hi": "श्रीरंगपट्टन में टीपू सुल्तान की मृत्यु",
+     "en": "Tipu Sultan dies at Srirangapatna"
+    },
+    {
+     "y": "1765",
+     "hi": "कंपनी को बंगाल और बिहार का कर लेने का अधिकार",
+     "en": "The Company gains the taxes of Bengal and Bihar"
+    },
+    {
+     "y": "1761",
+     "hi": "पानीपत का तीसरा युद्ध",
+     "en": "The third battle of Panipat"
+    },
+    {
+     "y": "1757",
+     "hi": "प्लासी का युद्ध",
+     "en": "The battle of Plassey"
+    }
+   ]
+  },
+  {
+   "id": "mughal",
+   "name": {
+    "hi": "मुग़ल और मराठा",
+    "en": "Mughals and Marathas"
+   },
+   "line": {
+    "hi": "अंक विरल हैं, पर अकबर के समय का पूरा लेखा आज भी मिलता है।",
+    "en": "Figures are few, but the full account of Akbar’s time still exists."
+   },
+   "events": [
+    {
+     "y": "1739",
+     "hi": "नादिर शाह का दिल्ली पर आक्रमण",
+     "en": "Nader Shah attacks Delhi"
+    },
+    {
+     "y": "1737",
+     "hi": "बाजीराव की सेना दिल्ली पहुँची",
+     "en": "Bajirao’s army reaches Delhi"
+    },
+    {
+     "y": "1707",
+     "hi": "औरंगज़ेब की मृत्यु",
+     "en": "Aurangzeb dies"
+    },
+    {
+     "y": "1674",
+     "hi": "शिवाजी महाराज का राज्याभिषेक",
+     "en": "Shivaji Maharaj is crowned"
+    },
+    {
+     "y": "1600",
+     "hi": "ईस्ट इंडिया कंपनी बनी",
+     "en": "The East India Company is formed"
+    },
+    {
+     "y": "1595",
+     "hi": "अबुल फ़ज़ल की आईन-ए-अकबरी",
+     "en": "Abul Fazl’s Ain-i-Akbari"
+    }
+   ]
+  }
+ ],
+ "archives": [
+  {
+   "name": {
+    "hi": "अभिलेख पटल",
+    "en": "Abhilekh Patal"
+   },
+   "plain": {
+    "hi": "राष्ट्रीय अभिलेखागार के 20 करोड़ से अधिक पृष्ठ",
+    "en": "More than 20 crore pages of the National Archives"
+   },
+   "url": "https://www.abhilekh-patal.in/"
+  },
+  {
+   "name": {
+    "hi": "ब्रिटिश भारत का सांख्यिकीय सार",
+    "en": "Statistical Abstract relating to British India"
+   },
+   "plain": {
+    "hi": "1840 से 1920 की मूल सारणियाँ",
+    "en": "The original tables, 1840 to 1920"
+   },
+   "url": "https://dsal.uchicago.edu/statistics/"
+  },
+  {
+   "name": {
+    "hi": "आईन-ए-अकबरी",
+    "en": "Ain-i-Akbari"
+   },
+   "plain": {
+    "hi": "अकबर के शासन का लेखा, अंग्रेज़ी अनुवाद",
+    "en": "The account of Akbar’s rule, in English"
+   },
+   "url": "https://archive.org/stream/ainiakbarivolum00mubgoog/ainiakbarivolum00mubgoog_djvu.txt"
+  }
+ ]
+}

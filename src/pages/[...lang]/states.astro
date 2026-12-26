@@ -10,10 +10,12 @@ const t = words(lang);
 const w = t.statesPage;
 type State = { then?: { from: number; to: number; hi: string; en: string; own?: boolean }[]; estimated?: number[] };
 // What the land was at each census: [words, 1 when it was not yet a state of its own].
-const past = (s: State) => data.years.map((y) => { const t = s.then?.find((t) => t.from <= y && y <= t.to); return t ? [tr(t), t.own ? 0 : 1] : null; });
+const past = (s: State) => data.years.map((y) => { const t = s.then?.find((t) => t.from <= y && y <= t.to); return t ? [tr(t), t.own ? 0 : 1] : y < 1947 ? ['', 1] : null; });
 const rows = data.states.map((s, i) => ({ past: past(s as State), guess: data.years.map((y) => +!!(s as State).estimated?.includes(y)), n: tr(s), india: i === data.states.length - 1, literacy: s.literacy, population: s.population, me: s.en === 'Uttar Pradesh' }));
 // Every row is in its place before the script runs: the last census, literacy, highest first.
 const last = data.years.length - 1;
+// Literacy by state begins fifty years after the population figures do.
+const start = data.years.findIndex((_, i) => rows.some((r) => r.literacy[i] !== null));
 let tall = 0;
 const first = new Map(rows.filter((r) => r.literacy[last] !== null).sort((a, b) => b.literacy[last]! - a.literacy[last]!).map((r) => {
   const words = r.past[last]?.[0] ?? '';
@@ -34,8 +36,9 @@ const first = new Map(rows.filter((r) => r.literacy[last] !== null).sort((a, b) 
     </div>
     <div class="year"><output class="num">2011</output><span class="unit">{w.lit}</span></div>
     <label class="sr" for="year">{w.year}</label>
-    <input id="year" type="range" min="0" max={data.years.length - 1} step="1" value={data.years.length - 1} />
-    <p class="ticks num" aria-hidden="true">{data.years.map((y) => <span>{y}</span>)}</p>
+    <input id="year" type="range" min={start} max={data.years.length - 1} step="1" value={data.years.length - 1} />
+    <p class="ticks num" aria-hidden="true" data-for="literacy">{data.years.slice(start).map((y) => <span>{y}</span>)}</p>
+    <p class="ticks num" aria-hidden="true" data-for="population" hidden>{data.years.map((y) => <span>{y}</span>)}</p>
     <p class="key off"><i></i><span>{w.key}</span><b class="num"></b></p>
     <ol style={`--tall:${tall}`}>
       {rows.map((r) => (
@@ -66,6 +69,8 @@ const first = new Map(rows.filter((r) => r.literacy[last] !== null).sort((a, b) 
   .unit { color: var(--mut); }
   #year { width: 100%; height: 2.5rem; margin: 0.25rem 0 0; accent-color: var(--wires); }
   .ticks { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--mut); }
+  .ticks[hidden] { display: none; }
+  @media (max-width: 30rem) { [data-for='population'] span:nth-child(even) { visibility: hidden; } [data-for='population'] { font-size: 0.6875rem; } }
   ol { list-style: none; position: relative; height: calc(var(--tall, 72) * 1rem); margin: 1rem 0; }
   /* Opaque, so that a row passing another hides it: two lines of words never mix. */
   li { position: absolute; inset: 0 0 auto 0; background: var(--bg); height: calc(var(--h, 2) * 1rem); transform: translateY(calc(var(--at, 0) * 1rem)); }
@@ -107,6 +112,9 @@ const first = new Map(rows.filter((r) => r.literacy[last] !== null).sort((a, b) 
   const what = () => root.querySelector<HTMLInputElement>('[name=what]:checked')!.value as 'literacy' | 'population';
   const draw = () => {
     const k = what();
+    const start = k === 'literacy' ? years.findIndex((_, n) => rows.some((r) => r.literacy[n] !== null)) : 0;
+    slide.min = String(start);
+    root.querySelectorAll<HTMLElement>('.ticks').forEach((p) => (p.hidden = p.dataset.for !== k));
     const i = +slide.value;
     // The whole country would dwarf every state, so it runs only in the literacy race.
     const on = rows.filter((r) => r[k][i] !== null && !(k === 'population' && r.india)).sort((a, b) => b[k][i]! - a[k][i]!);
@@ -142,7 +150,7 @@ const first = new Map(rows.filter((r) => r.literacy[last] !== null).sort((a, b) 
   const stop = () => { clearInterval(timer); timer = 0; go.lastElementChild!.textContent = root.dataset.play!; };
   go.addEventListener('click', () => {
     if (timer) return stop();
-    slide.value = '0';
+    slide.value = slide.min;
     draw();
     go.lastElementChild!.textContent = root.dataset.stop!;
     timer = window.setInterval(() => {

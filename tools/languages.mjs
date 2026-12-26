@@ -37,7 +37,7 @@ const said = () => {
     if (HINDI.test(t) && !(all.has(t) && !all.get(t).project)) all.set(t, { en, project, inline });
   };
   const inEnglish = finder({ ...english, months: english.language.months });
-  for (const dir of ['src/data', 'src/data/topics', 'src/data/play'])
+  for (const dir of ['src/data', 'src/data/topics', 'src/data/before', 'src/data/play'])
     for (const f of fs.readdirSync(path.join(site, dir)).filter((f) => f.endsWith('.json'))) {
       const data = read(`${dir}/${f}`);
       pairs(data, ({ hi, en }) => put(hi, en, false, true));

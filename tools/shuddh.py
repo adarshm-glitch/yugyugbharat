@@ -69,7 +69,7 @@ def nk(s):   # one way of writing the dotted letters
 PH=[(nk(a),b) for a,b in PH]; W={nk(a):b for a,b in W.items()}
 RX=re.compile(f'(?<![{D}])('+'|'.join(sorted(map(re.escape,W),key=len,reverse=True))+f')(?![{D}])')
 PX=[(re.compile(f'(?<![{D}])'+re.escape(a)+(f'(?![{D}])' if re.match(f'[{D}]',a[-1]) else '')),b) for a,b in PH]
-KEEP=['मोइन-उल-हक़','सदर बाज़ार','चंद्रशेखर आज़ाद']
+KEEP=['मौसम विज्ञान संस्थान','मोइन-उल-हक़','सदर बाज़ार','चंद्रशेखर आज़ाद']
 def T(s):
     s=nk(s); hold=[]
     for k in KEEP:

@@ -1,0 +1,242 @@
+{
+ "id": "people",
+ "order": 2,
+ "era": "raj",
+ "topic": "people",
+ "line": "population",
+ "step": {
+  "hi": "जनसंख्या",
+  "en": "Population"
+ },
+ "axis": [
+  1900,
+  1952
+ ],
+ "long": [
+  1595,
+  2027
+ ],
+ "area": "today",
+ "take": {
+  "hi": "1911 से 1921 के बीच लोग घटे। तब से आज तक ऐसा और किसी दशक में नहीं हुआ।",
+  "en": "The population fell between 1911 and 1921. No decade since has seen that again."
+ },
+ "series": {
+  "id": "people",
+  "name": {
+   "hi": "जनसंख्या",
+   "en": "Population"
+  },
+  "unit": {
+   "hi": "करोड़",
+   "en": "crore"
+  },
+  "good": "",
+  "shape": "line",
+  "change": "times",
+  "decimals": 1,
+  "points": [
+   [
+    1901,
+    "1901",
+    23.84
+   ],
+   [
+    1911,
+    "1911",
+    25.21
+   ],
+   [
+    1921,
+    "1921",
+    25.13
+   ],
+   [
+    1931,
+    "1931",
+    27.9
+   ],
+   [
+    1941,
+    "1941",
+    31.87
+   ],
+   [
+    1951,
+    "1951",
+    36.11
+   ]
+  ],
+  "note": {
+   "hi": "जनगणना विभाग ने पुराने अंक आज की सीमाओं के अनुसार फिर से जोड़े हैं।",
+   "en": "The Census office has added up the old figures again within today’s borders."
+  },
+  "sources": [
+   {
+    "name": {
+     "hi": "जनगणना 2011, तालिका A-2",
+     "en": "Census 2011, Table A-2"
+    },
+    "url": "https://new.census.gov.in/nada/index.php/catalog/6834/download/9912/00%20A%202-India.pdf"
+   }
+  ]
+ },
+ "more": {
+  "before": [
+   [
+    1600,
+    "1600",
+    14.2
+   ],
+   [
+    1650,
+    "1650",
+    14.2
+   ],
+   [
+    1700,
+    "1700",
+    16.4
+   ],
+   [
+    1751,
+    "1751",
+    19.0
+   ],
+   [
+    1801,
+    "1801",
+    20.7
+   ],
+   [
+    1811,
+    "1811",
+    21.5
+   ],
+   [
+    1821,
+    "1821",
+    20.5
+   ],
+   [
+    1831,
+    "1831",
+    21.6
+   ],
+   [
+    1841,
+    "1841",
+    21.2
+   ],
+   [
+    1851,
+    "1851",
+    23.2
+   ],
+   [
+    1861,
+    "1861",
+    24.4
+   ],
+   [
+    1871,
+    "1871",
+    25.6
+   ]
+  ],
+  "after": [
+   [
+    1961,
+    "1961",
+    43.9
+   ],
+   [
+    1971,
+    "1971",
+    54.8
+   ],
+   [
+    1981,
+    "1981",
+    68.3
+   ],
+   [
+    1991,
+    "1991",
+    84.6
+   ],
+   [
+    2001,
+    "2001",
+    102.9
+   ],
+   [
+    2011,
+    "2011",
+    121.1
+   ],
+   [
+    2023,
+    "2022-23",
+    138.3
+   ],
+   [
+    2024,
+    "2023-24",
+    139.5
+   ],
+   [
+    2025,
+    "2024-25",
+    140.8
+   ],
+   [
+    2026,
+    "2025-26",
+    142.1
+   ]
+  ],
+  "guess": 1871,
+  "start": 1901,
+  "cuts": [
+   1880
+  ],
+  "breaks": [
+   {
+    "x": 1901,
+    "hi": "यहाँ से जनगणना, आज की सीमाओं में। पहले के अंक अविभाजित भारत के अनुमान हैं।",
+    "en": "From here the census, within today’s borders. Earlier figures are estimates for undivided India."
+   }
+  ],
+  "sources": [
+   {
+    "name": {
+     "hi": "जनगणना 2011, तालिका A-2",
+     "en": "Census 2011, Table A-2"
+    },
+    "url": "https://new.census.gov.in/nada/index.php/catalog/6834/download/9912/00%20A%202-India.pdf"
+   },
+   {
+    "name": {
+     "hi": "Broadberry और Gupta, 2010, तालिका 2",
+     "en": "Broadberry and Gupta, 2010, Table 2"
+    },
+    "url": "https://warwick.ac.uk/fac/soc/economics/research/centres/cage/manage/publications/07.2010_broadberry.pdf"
+   },
+   {
+    "name": {
+     "hi": "आर्थिक सर्वेक्षण 2025-26, सांख्यिकी परिशिष्ट",
+     "en": "Economic Survey 2025-26, Statistical Appendix"
+    },
+    "url": "https://www.indiabudget.gov.in/economicsurvey/doc/statistical-appendix-in-english.pdf"
+   },
+   {
+    "name": {
+     "hi": "MoSPI, 5 जून 2026",
+     "en": "MoSPI, 5 June 2026"
+    },
+    "url": "https://mospi.gov.in/uploads/latestReleases/latest_release_1780655857536_5ac01869-ca4a-422d-b7a7-57b81da60932_Press_Note_on_GDP_Estimates_for_Q4_2025-26_and_PE_FY_2025-26_F.pdf"
+   }
+  ]
+ }
+}

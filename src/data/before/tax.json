@@ -1,0 +1,79 @@
+{
+ "id": "tax",
+ "order": 4,
+ "era": "company",
+ "topic": "economy",
+ "step": {
+  "hi": "कर",
+  "en": "Taxes"
+ },
+ "axis": [
+  1857,
+  1857
+ ],
+ "area": "british",
+ "take": {
+  "hi": "कंपनी के प्रत्येक ₹100 में से ₹57 किसान की भूमि से आते थे।",
+  "en": "Of every ₹100 the Company took in, ₹57 came from the land."
+ },
+ "bars": {
+  "name": {
+   "hi": "कंपनी की आय, 1856-57",
+   "en": "The Company’s income, 1856-57"
+  },
+  "groups": [
+   {
+    "title": {
+     "hi": "प्रत्येक ₹100 में",
+     "en": "In every ₹100"
+    },
+    "unit": "₹",
+    "rows": [
+     {
+      "value": 57,
+      "hi": "भूमि-कर",
+      "en": "Land tax"
+     },
+     {
+      "value": 16,
+      "hi": "अहिफेन (opium)",
+      "en": "Opium"
+     },
+     {
+      "value": 9,
+      "hi": "लवण-कर",
+      "en": "Salt tax"
+     },
+     {
+      "value": 7,
+      "hi": "सीमा-शुल्क",
+      "en": "Customs"
+     },
+     {
+      "value": 5,
+      "hi": "मद्य-कर और वन",
+      "en": "Excise and forests"
+     },
+     {
+      "value": 6,
+      "hi": "शेष सब",
+      "en": "Everything else"
+     }
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "of": {
+     "hi": "ब्रिटिश भारत का सांख्यिकीय सार",
+     "en": "Statistical Abstract relating to British India"
+    },
+    "name": {
+     "hi": "1840-65",
+     "en": "1840-65"
+    },
+    "url": "https://dsal.uchicago.edu/cgi-bin/books/pages/query.py?object=8&bookid=HA1711_1867&display_type=page_display"
+   }
+  ]
+ }
+}

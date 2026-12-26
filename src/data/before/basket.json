@@ -1,0 +1,164 @@
+{
+ "id": "basket",
+ "order": 3,
+ "era": "company",
+ "topic": "trade",
+ "step": {
+  "hi": "समुद्री व्यापार",
+  "en": "Sea trade"
+ },
+ "axis": [
+  1857,
+  1857
+ ],
+ "area": "british",
+ "take": {
+  "hi": "कभी कपड़ा बेचने वाला भारत अब सबसे अधिक कपड़ा ही मँगा रहा था।",
+  "en": "India had once sold cloth to the world. Now cloth was the largest thing it bought."
+ },
+ "bars": {
+  "name": {
+   "hi": "1856-57 में क्या बेचा और क्या लिया",
+   "en": "What India sold and bought in 1856-57"
+  },
+  "groups": [
+   {
+    "title": {
+     "hi": "₹100 के निर्यात में",
+     "en": "In every ₹100 of exports"
+    },
+    "unit": "₹",
+    "rows": [
+     {
+      "value": 28,
+      "hi": "अहिफेन (opium)",
+      "en": "Opium"
+     },
+     {
+      "value": 9,
+      "hi": "चावल",
+      "en": "Rice"
+     },
+     {
+      "value": 8,
+      "hi": "नील",
+      "en": "Indigo"
+     },
+     {
+      "value": 7,
+      "hi": "चीनी",
+      "en": "Sugar"
+     },
+     {
+      "value": 6,
+      "hi": "कपास",
+      "en": "Raw cotton"
+     },
+     {
+      "value": 3,
+      "hi": "सूती कपड़ा और सूत",
+      "en": "Cotton cloth and yarn"
+     },
+     {
+      "value": 39,
+      "hi": "शेष सब",
+      "en": "Everything else"
+     }
+    ]
+   },
+   {
+    "title": {
+     "hi": "₹100 के आयात में",
+     "en": "In every ₹100 of imports"
+    },
+    "unit": "₹",
+    "rows": [
+     {
+      "value": 43,
+      "hi": "सूती कपड़ा और सूत",
+      "en": "Cotton cloth and yarn"
+     },
+     {
+      "value": 7,
+      "hi": "रेल की सामग्री",
+      "en": "Railway material"
+     },
+     {
+      "value": 50,
+      "hi": "शेष सब",
+      "en": "Everything else"
+     }
+    ]
+   },
+   {
+    "title": {
+     "hi": "सूती कपड़ा, 1913-14, करोड़ मीटर",
+     "en": "Cotton cloth, 1913-14, crore metres"
+    },
+    "unit": "",
+    "rows": [
+     {
+      "value": 293,
+      "hi": "भारत में आया",
+      "en": "Imports"
+     },
+     {
+      "value": 8,
+      "hi": "भारत से गया",
+      "en": "Exports"
+     }
+    ]
+   }
+  ],
+  "note": {
+   "hi": "केवल वस्तुएँ, सोना और चाँदी नहीं।",
+   "en": "Goods only, without gold and silver."
+  },
+  "sources": [
+   {
+    "of": {
+     "hi": "ब्रिटिश भारत का सांख्यिकीय सार",
+     "en": "Statistical Abstract relating to British India"
+    },
+    "name": {
+     "hi": "1840-65",
+     "en": "1840-65"
+    },
+    "url": "https://dsal.uchicago.edu/cgi-bin/books/pages/query.py?object=56&bookid=HA1711_1867&display_type=page_display"
+   },
+   {
+    "of": {
+     "hi": "ब्रिटिश भारत का सांख्यिकीय सार",
+     "en": "Statistical Abstract relating to British India"
+    },
+    "name": {
+     "hi": "1840-65",
+     "en": "1840-65"
+    },
+    "url": "https://dsal.uchicago.edu/cgi-bin/books/pages/query.py?object=50&bookid=HA1711_1867&display_type=page_display"
+   },
+   {
+    "of": {
+     "hi": "ब्रिटिश भारत का सांख्यिकीय सार",
+     "en": "Statistical Abstract relating to British India"
+    },
+    "name": {
+     "hi": "1910-20",
+     "en": "1910-20"
+    },
+    "url": "https://dsal.uchicago.edu/cgi-bin/books/pages/query.py?object=166&bookid=Statistics_1910&display_type=page_display"
+   },
+   {
+    "of": {
+     "hi": "ब्रिटिश भारत का सांख्यिकीय सार",
+     "en": "Statistical Abstract relating to British India"
+    },
+    "name": {
+     "hi": "1910-20",
+     "en": "1910-20"
+    },
+    "url": "https://dsal.uchicago.edu/cgi-bin/books/pages/query.py?object=172&bookid=Statistics_1910&display_type=page_display"
+   }
+  ]
+ }
+}
