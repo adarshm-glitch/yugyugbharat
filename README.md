@@ -34,7 +34,7 @@ Hindi is at these addresses; every other language has the same pages under its c
 | `src/data/play/rajya.json` | The kingdoms of मध्यकालीन भारत: years, seat, one line in Hindi and English |
 | `src/lib/eras.ts`, `src/lib/stamps.ts` | The five eras with their addresses, and the drawing that stands for each |
 | `src/data/prachin/`, `src/lib/prachin/`, `src/styles/prachin.css` | प्राचीन भारत: its texts, its scenes and its look |
-| `src/data/dhara/`, `src/lib/dhara/`, `src/styles/dhara.css` | सनातन धारा: its texts and maps, its twelve scenes with the sound and the panchang, and its look |
+| `src/data/dhara/`, `src/lib/dhara/`, `src/styles/dhara.css`, `src/audio/` | सनातन धारा: its texts and maps, its twelve scenes with the sound and the panchang, its look, and its recorded notes |
 | `public/dhara/rigveda.json` | All 1,028 hymns with seer, deity, metre and first line, fetched only by the second chapter |
 | `src/lib/chapters.ts` | The six chapters and their colours |
 | `src/data/play/` | The big days, and the states at every census |
@@ -82,7 +82,9 @@ The page keeps the traditional Vedic view, and says so at its opening.
 - The wheel of time follows the stone wheels of Konark (`src/lib/dhara/chakra.ts`), and the night of the page is a warm dark, never blue, so that the wheel is not taken for another emblem.
 - Every chapter in `src/data/dhara/chapters.ts` has `held`, what the tradition says, and `proof`, what a text, the sky or a count shows. A claim names its text and verse. A date in `places.ts` is the one that person's own tradition gives, and says whose it is where traditions differ.
 - `LEAVES` in `chapters.ts` holds the count of manuscripts; when a newer official figure comes, change it together with the dates in `proof` of the last chapter.
-- The sounds are made in the browser by `src/lib/dhara/sound.ts`; there are no recordings. An iPhone on silent mutes such sound unless the page asks for music playback inside the touch itself, which `claim()` does; keep it the first thing in `sound.start`.
+- Nothing that sounds is made by a computer. The recitations of "श्रुति" are pandits' own, played by YouTube's player from the channels of Sri Sathya Sai Veda Pratishtan, The Ghanapati and Vedadhara (`MANTRAS` and `WOVEN` in `lists.ts`; the player is fetched only when someone asks to hear). The tanpura is "Tanpura 10" by sankalp (Freesound, CC0), reached through `/dhvani/tanpura.mp3` in `netlify.toml`. The notes, the bell and the beats in `src/audio/` are from VSCO 2 Community Edition (CC0).
+- Only one thing sounds at a time, and the bell at the top ends whatever sounds. Every sound goes through `src/lib/dhara/sound.ts`, which keeps this rule; a recitation calls `sound.alone`.
+- An iPhone on silent mutes the sound of a page unless it asks for music playback inside the touch itself, which `claim()` does; keep it the first thing that `wake()` does.
 - After changing any word of the page run `FONT_FOLDER=<the folder of npm run fonts> node tools/dhara-fonts.mjs <folder with a copy of google/fonts>`: the verse font holds only the letters that the page uses.
 - Text of the Rigveda from VedaWeb (University of Cologne), seers and metres from the Anukramani dataset of Mahesh and Bhattacharya, coasts and rivers from Natural Earth, letters Tiro Devanagari Sanskrit and Noto (SIL Open Font Licence).
 

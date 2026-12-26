@@ -1,12 +1,11 @@
 import { LEAVES } from '../../../data/dhara/chapters';
 import { count, el, glide, plate, push, still, two } from '../kit';
-import { sound } from '../sound';
 const PAGES = [
   { lines: ['भग्नपृष्ठकटिग्रीवः स्तब्धदृष्टिरधोमुखः ।', 'कष्टेन लिखितं ग्रन्थं यत्नेन परिपालयेत् ॥'], means: two('पीठ, कटि और ग्रीवा टूट गई, दृष्टि जम गई, मुख झुका रहा। इतने कष्ट से लिखा यह ग्रंथ, इसे यत्न से सँभालना।', 'With back, hips and neck broken, eyes fixed, face bent low, I wrote this book in pain. Guard it with care.'), who: two('एक अनाम लिपिकार, पोथी के अंत में', 'An unnamed scribe, at the end of a manuscript') },
   { lines: ['सं गच्छध्वं सं वदध्वं सं वो मनांसि जानताम् ।', 'देवा भागं यथा पूर्वे सञ्जानाना उपासते ॥'], means: two('साथ चलो, साथ बोलो, तुम्हारे मन एक-दूसरे को जानें।', 'Walk together, speak together, let your minds know one another.'), who: two('ऋग्वेद 10.191.2', 'Rigveda 10.191.2') },
 ];
 export default (host: HTMLElement) => {
-  let page = 0, clean = false, swept = 0; const desk = el('div', { class: 'desk' }), told = el('div', { class: 'card mid', 'aria-live': 'polite' }), dust = document.createElement('canvas'), d = dust.getContext('2d')!; let last: [number, number] | undefined, cells = new Set<number>();
+  let page = 0, clean = false; const desk = el('div', { class: 'desk' }), told = el('div', { class: 'card mid', 'aria-live': 'polite' }), dust = document.createElement('canvas'), d = dust.getContext('2d')!; let last: [number, number] | undefined, cells = new Set<number>();
   const p = plate(desk, two('धूल से ढका ताड़पत्र', 'A palm leaf under dust'), (w) => Math.max(170, Math.min(250, w * 0.42)), () => { cover(); });
   const leaf = (g: CanvasRenderingContext2D, w: number, h: number) => { const m = 8; g.beginPath(); g.moveTo(m, h * 0.17); g.quadraticCurveTo(w / 2, h * 0.1, w - m, h * 0.17); g.quadraticCurveTo(w - m + 5, h / 2, w - m, h * 0.83); g.quadraticCurveTo(w / 2, h * 0.9, m, h * 0.83); g.quadraticCurveTo(m - 5, h / 2, m, h * 0.17); g.closePath(); };
   const draw = (fade = 1) => {
@@ -18,16 +17,16 @@ export default (host: HTMLElement) => {
     if (fade > 0) { g.globalAlpha = fade; g.drawImage(dust, 0, 0, w, h); } g.restore();
   };
   const cover = () => {
-    const { w, h } = p; clean = false; swept = 0; cells = new Set(); dust.width = w; dust.height = h; d.globalCompositeOperation = 'source-over'; d.fillStyle = '#6f675c'; d.fillRect(0, 0, w, h);
+    const { w, h } = p; clean = false; cells = new Set(); dust.width = w; dust.height = h; d.globalCompositeOperation = 'source-over'; d.fillStyle = '#6f675c'; d.fillRect(0, 0, w, h);
     for (let i = 0; i < w * 5; i++) { d.fillStyle = `rgba(${Math.random() > 0.5 ? '176, 166, 148' : '58, 52, 46'}, ${Math.random() * 0.34})`; const s = Math.random() * 3.4; d.fillRect(Math.random() * w, Math.random() * h, s, s); }
     draw(); told.replaceChildren(el('p', {}, two('उँगली से धूल हटाइए।', 'Wipe away the dust with your finger.')));
   };
   const wipe = (x: number, y: number) => {
     if (clean) return; const r = p.h * 0.17; d.globalCompositeOperation = 'destination-out'; d.lineCap = 'round'; d.lineWidth = r * 2; d.beginPath(); d.moveTo(...(last ?? [x, y])); d.lineTo(x + 0.01, y); d.stroke(); last = [x, y];
     for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const i = Math.floor((x + a * r * 0.6) / (p.w / 24)), j = Math.floor((y + b * r * 0.6) / (p.h / 8)); if (i >= 1 && i < 23 && j >= 2 && j < 6) cells.add(i * 8 + j); }
-    draw(); const now = cells.size / 88; if (now - swept > 0.12) { swept = now; sound.note(Math.floor(now * 11), 0.24); } if (now > 0.8) open();
+    draw(); const now = cells.size / 88; if (now > 0.8) open();
   };
-  const open = () => { if (clean) return; clean = true; glide(1, 0, 0.8, draw); sound.bell(0.4); const q = PAGES[page]!; told.replaceChildren(el('p', {}, q.means), el('p', { class: 'soft' }, q.who)); };
+  const open = () => { if (clean) return; clean = true; glide(1, 0, 0.8, draw); const q = PAGES[page]!; told.replaceChildren(el('p', {}, q.means), el('p', { class: 'soft' }, q.who)); };
   const c = p.canvas, spot = (e: PointerEvent): [number, number] => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   c.addEventListener('pointerdown', (e) => { last = undefined; c.setPointerCapture(e.pointerId); wipe(...spot(e)); }); c.addEventListener('pointermove', (e) => { if (e.buttons) wipe(...spot(e)); }); c.addEventListener('pointerup', () => { last = undefined; });
   host.append(desk, told, el('div', { class: 'row mid' }, push(two('एक साथ हटाइए', 'Clear it all'), open), push(two('अगली पोथी', 'Next leaf'), () => { page = (page + 1) % PAGES.length; cover(); })));

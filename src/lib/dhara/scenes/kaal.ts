@@ -2,7 +2,6 @@ import { DAY, UNITS } from '../../../data/dhara/lists';
 import { chakra, HUB, nave } from '../chakra';
 import { awake, choose, count, el, glide, plate, push, say, slide, still, two } from '../kit';
 import { julian, panchang, sunrise } from '../panchang';
-import { sound } from '../sound';
 import krittika from './krittika';
 
 const length = (s: number) => {
@@ -19,7 +18,7 @@ const length = (s: number) => {
 
 export default (host: HTMLElement) => {
   const wheelSide = el('div', { class: 'side' }), daySide = el('div', { class: 'side', hidden: true }), skySide = el('div', { class: 'side whole', hidden: true }); let sky3 = false;
-  const tabs = choose(two('क्या देखें', 'What to see'), [two('निमेष से कल्प', 'Blink to aeon'), two('मेरा दिन', 'My day'), two('वेद का आकाश', 'The Vedic sky')], (i) => { [wheelSide, daySide, skySide].forEach((s, k) => { s.hidden = k !== i; }); if (i === 2 && !sky3) { sky3 = true; krittika(skySide); } sound.note([0, 7, 12][i]!); });
+  const tabs = choose(two('क्या देखें', 'What to see'), [two('निमेष से कल्प', 'Blink to aeon'), two('मेरा दिन', 'My day'), two('वेद का आकाश', 'The Vedic sky')], (i) => { [wheelSide, daySide, skySide].forEach((s, k) => { s.hidden = k !== i; }); if (i === 2 && !sky3) { sky3 = true; krittika(skySide); } });
   host.append(tabs.row, wheelSide, daySide, skySide);
 
   // ---- wheels within wheels
@@ -52,7 +51,7 @@ export default (host: HTMLElement) => {
     at = Math.max(0, Math.min(UNITS.length - 1, k)); bar.value = String(at);
     const u = UNITS[at]!, before = UNITS[at - 1];
     said.replaceChildren(el('h3', {}, say(u.name)), el('p', { class: 'big num' }, length(u.s)), el('p', {}, before ? el('i', { class: 'stud' }) : '', before ? `${count(u.n)} ${say(before.name)}${at === 12 ? two(' और उनकी संधियाँ', ' and the twilights between') : ''}` : say(u.like)), before ? el('p', { class: 'soft' }, at === 4 ? two('कोणार्क के चक्र जैसे आठ चौड़े अर, दिन-रात के आठ प्रहर', 'Eight broad spokes, as at Konark, for the eight praharas of a day and night') : say(u.like)) : '');
-    stop(); stop = glide(z, at, 0.9, (v) => { z = v; if (still) paint(0); }); sound.note(at);
+    stop(); stop = glide(z, at, 0.9, (v) => { z = v; if (still) paint(0); });
   };
   const bar = slide(two('काल की इकाई', 'Unit of time'), UNITS.length - 1, 0, go);
   wheelSide.append(stage, said, el('div', { class: 'steps' }, push('−', () => go(at - 1), 'sq'), bar, push('+', () => go(at + 1), 'sq')));
@@ -99,7 +98,7 @@ export default (host: HTMLElement) => {
       el('p', { class: 'soft' }, two(`उज्जैन के सूर्योदय (${rise}) पर।${!bright && !day.extra ? ` दक्षिण और पश्चिम भारत में मास ${say(DAY.month[day.month]!)} कहलाता है।` : ''}`, `At sunrise in Ujjain (${rise}).${!bright && !day.extra ? ` In the south and west the month is called ${say(DAY.month[day.month]!)}.` : ''}`)),
     );
     halt(); const from = shown, to = day.phase + (day.phase < from - 180 ? 360 : 0); halt = glide(from, to, 1.1, (v) => { shown = ((v % 360) + 360) % 360; moon(); });
-    sound.note(day.nakshatra % 12); sound.bell(0.18, 0.2);
+    
   };
   const input = el('input', { type: 'date', min: '1900-01-01', max: '2100-12-31', 'aria-label': two('दिनांक', 'Date'), change: () => ask(input.value) });
   const n = new Date(), today = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;

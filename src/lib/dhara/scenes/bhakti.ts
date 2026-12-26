@@ -1,7 +1,6 @@
 import { STREAMS, VOICES } from '../../../data/dhara/places';
 import { art, card, choose, count, el, push, say, slide, two } from '../kit';
 import { india, spotOf } from '../map';
-import { sound } from '../sound';
 
 type Stream = keyof typeof STREAMS;
 const KEYS = Object.keys(STREAMS) as Stream[];
@@ -24,7 +23,7 @@ export default (host: HTMLElement) => {
   let shown = VOICES.map((_, i) => i), at = 0, timer = 0;
 
   const label = (s: Stream | undefined) => el('span', {}, s ? el('i', { class: s }) : '', `${s ? say(STREAMS[s]) : two('सब', 'All')} `, el('small', { class: 'num' }, count(s ? VOICES.filter((v) => v.stream === s).length : VOICES.length)));
-  const streams = choose(two('परंपरा चुनें', 'Choose a path'), [label(undefined), ...KEYS.map(label)], (i) => { halt(); only(KEYS[i - 1]); sound.note([0, 0, 4, 7, 9, 11, 12][i]!); }, 0, 'chips');
+  const streams = choose(two('परंपरा चुनें', 'Choose a path'), [label(undefined), ...KEYS.map(label)], (i) => { halt(); only(KEYS[i - 1]); }, 0, 'chips');
 
   const name = art('g');
   const lamps = VOICES.map((v, i) => { const [x, y] = SEATS[i]!, g = art('g', { class: `voice ${v.stream}`, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, role: 'button', tabindex: 0, 'aria-label': say(v.name), click: () => { halt(); go(shown.indexOf(i)); }, keydown: (e: KeyboardEvent) => { if (e.key === 'Enter') { halt(); go(shown.indexOf(i)); } } }, art('circle', { r: 7, class: 'touch' }), art('circle', { r: 10, class: 'glow' }), art('circle', { r: 3.4 })); top.append(g); return g; });
@@ -38,7 +37,7 @@ export default (host: HTMLElement) => {
     bar.max = String(shown.length - 1);
     groups = s ? shown.reduce((m, i) => m.set(sect(VOICES[i]!), [...(m.get(sect(VOICES[i]!)) ?? []), i]), new Map<string, number[]>()) : new Map();
     ways.replaceChildren(...(s ? [el('p', { class: 'soft' }, two('इस परंपरा के संप्रदाय और मार्ग', 'Its sampradayas and paths')), el('div', { class: 'row chips' }, ...[...groups].map(([w, all]) => el('button', { type: 'button', class: 'brick', 'aria-pressed': 'false', click: () => { halt(); go(shown.indexOf(all[(all.indexOf(shown[at]!) + 1) % all.length]!)); } }, `${w} `, all.length > 1 ? el('small', { class: 'num' }, count(all.length)) : ''))) ] : []));
-    go(0, true);
+    go(0);
   };
 
   /** The name goes to whichever side of the lamp covers the fewest other lamps. */
@@ -47,14 +46,14 @@ export default (host: HTMLElement) => {
     const best = ([[x + 13, y + 4.5], [x - 13 - w, y + 4.5], [x - w / 2, y - 13], [x - w / 2, y + 22], [x + 8, y - 9], [x + 8, y + 18], [x - 8 - w, y - 9], [x - 8 - w, y + 18]] as const).map(([l, b], n) => ({ l, b, cost: n * 0.3 + (l < 0 || l + w > 352 || b < 14 ? 99 : 0) + shown.filter((j) => { const [a, c] = SEATS[j]!; return j !== i && a > l - 4 && a < l + w + 4 && c > b - 14 && c < b + 5; }).length })).sort((a, c) => a.cost - c.cost)[0]!;
     t.setAttribute('x', best.l.toFixed(1)); t.setAttribute('y', best.b.toFixed(1));
   };
-  const go = (k: number, quiet = false) => {
+  const go = (k: number) => {
     at = Math.max(0, Math.min(shown.length - 1, k)); const i = shown[at]!, v = VOICES[i]!; bar.value = String(at);
     lamps.forEach((g, j) => { const n = shown.indexOf(j); g.classList.toggle('lit', n >= 0 && n <= at); g.classList.toggle('on', j === i); }); threads.forEach(([n, q]) => q.classList.toggle('lit', n <= at));
     const mine = [...groups.keys()].indexOf(sect(v)); ways.querySelectorAll('button').forEach((q, j) => q.setAttribute('aria-pressed', String(j === mine)));
     seatName(i);
     told.className = `card ${v.stream}`;
     told.replaceChildren(el('p', { class: 'where' }, say(v.when), el('span', {}, `${say(v.place)}, ${say(v.tongue)}`)), el('h3', {}, say(v.name)), el('p', { class: 'way' }, el('i', {}), say(v.way)), el('p', { class: `line ${v.script}`, lang: v.tongue.hi === 'असमिया' ? 'as' : TONGUE[v.script] }, v.says), el('p', {}, say(v.means)));
-    if (!quiet) { sound.note([0, 2, 4, 7, 9][at % 5]! + 12 * Math.floor((at % 10) / 5)); sound.ting(0.12, 0.12); }
+    
   };
 
   const bar = slide(two('समय', 'Time'), VOICES.length - 1, 0, (v) => { halt(); go(v); });

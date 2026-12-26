@@ -1,7 +1,6 @@
 import { FAR } from '../../../data/dhara/places';
 import { art, card, choose, el, glide, push, say, still, two } from '../kit';
 import { maps } from '../map';
-import { sound } from '../sound';
 const at = ([lon, lat]: readonly [number, number]) => [(lon - 28) * 4, (50 - lat) * 4.3] as const;
 const COAST: [number, number] = [79.95, 10.76], STRAIT: [number, number][] = [[85, 6.4], [95, 6.2], [100.4, 3.1], [104.4, 1.1]];
 /** Sea roads, roughly as sailors on the monsoon took them. A place with none is not reached by one voyage. */
@@ -20,12 +19,12 @@ export default (host: HTMLElement) => {
     const show = () => { told.replaceChildren(el('p', { class: 'where' }, say(f.land), el('span', {}, say(f.when))), el('h3', {}, say(f.name)), el('p', {}, say(f.what))); };
     show(); road.setAttribute('d', way ? curve(way) : ''); wake.setAttribute('d', way ? curve(way) : ''); ship.style.display = way ? '' : 'none';
     const pan = (a: number[], z: number[], sec: number, done?: () => void) => { stop = glide(0, 1, sec, (v) => { view = a.map((n, k) => n + (z[k]! - n) * v); frame(); }, done); };
-    if (!way) { pan(from, to, quick ? 0 : 1.6); if (!quick) sound.bell(0.25, 0.8); return; }
+    if (!way) { pan(from, to, quick ? 0 : 1.6); return; }
     const long = wake.getTotalLength(), place = (v: number) => { const q = wake.getPointAtLength(v * long), r = wake.getPointAtLength(Math.min(long, v * long + 1)); ship.setAttribute('transform', `translate(${q.x} ${q.y}) scale(${r.x < q.x ? -1 : 1} 1)`); wake.setAttribute('stroke-dasharray', `${v * long} ${long}`); };
-    place(quick || still ? 1 : 0); pan(from, wide, quick ? 0 : 1, () => { if (quick) { view = to; frame(); return; } halt = glide(0, 1, 3.4, place, () => { sound.bell(0.28); pan(wide, to, 1.3); }); });
+    place(quick || still ? 1 : 0); pan(from, wide, quick ? 0 : 1, () => { if (quick) { view = to; frame(); return; } halt = glide(0, 1, 3.4, place, () => { pan(wide, to, 1.3); }); });
   };
   const curve = (w: [number, number][]) => { const q = w.map(at); let d = `M${q[0]![0]} ${q[0]![1]}`; for (let i = 1; i < q.length - 1; i++) { const [x, y] = q[i]!, [a, c] = q[i + 1]!; d += `Q${x} ${y} ${(x + a) / 2} ${(y + c) / 2}`; } const z = q.at(-1)!; return `${d}L${z[0]} ${z[1]}`; };
-  const row = choose(two('कहाँ चलें', 'Where to'), FAR.map((f) => say(f.name)), (i) => { go(i); sound.note([7, 0, 4, 5, 2, 9, 11, 4, 12][i]!); }, 5, 'chips');
+  const row = choose(two('कहाँ चलें', 'Where to'), FAR.map((f) => say(f.name)), (i) => { go(i); }, 5, 'chips');
   const next = push(two('अगला तट', 'Next shore'), () => row.set((now + 1) % FAR.length), 'lead');
   host.append(el('div', { class: 'pair' }, pic, el('div', {}, told, el('div', { class: 'row mid' }, next), row.row))); go(5, true);
 };

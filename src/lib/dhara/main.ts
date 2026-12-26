@@ -1,6 +1,6 @@
 // The walk through "सनातन धारा": opens each chapter as it comes near, follows the day, lights the bricks of the altar.
 import { hindi, later, still, two } from './kit';
-import { sound, type Air } from './sound';
+import { sound } from './sound';
 
 const scenes: Record<string, () => Promise<{ default: (host: HTMLElement) => void | Promise<void> }>> = {
   kaal: () => import('./scenes/kaal'), rig: () => import('./scenes/rig'), shruti: () => import('./scenes/shruti'), vriksha: () => import('./scenes/vriksha'), ganit: () => import('./scenes/ganit'), sanskar: () => import('./scenes/sanskar'),
@@ -24,7 +24,7 @@ const show = () => {
   dock.querySelector('.done')!.textContent = `${lit.size}/12`; dock.querySelectorAll('.course i').forEach((b, i) => b.classList.toggle('lit', lit.has(i))); end.classList.toggle('whole', lit.size === 12);
   const left = end.querySelector<HTMLElement>('.left')!; left.textContent = lit.size === 12 ? '' : two(`${12 - lit.size} ${12 - lit.size > 1 ? 'ईंटें' : 'ईंट'} अभी शेष हैं। छूकर वहीं पहुँचिए।`.replace('ईंट अभी शेष हैं', 'ईंट अभी शेष है'), `${12 - lit.size} ${12 - lit.size > 1 ? 'bricks' : 'brick'} still dark. Touch one to go there.`);
 };
-const light = (i: number) => { if (lit.has(i)) return; lit.add(i); sound.note(i, 0.4); try { localStorage.setItem(KEY, JSON.stringify([...lit])); } catch { /* not kept */ } show(); };
+const light = (i: number) => { if (lit.has(i)) return; lit.add(i); try { localStorage.setItem(KEY, JSON.stringify([...lit])); } catch { /* not kept */ } show(); };
 show();
 
 // ---- where on the page we are
@@ -33,25 +33,27 @@ const name = (i: number, text: string) => { now.textContent = text; course.forEa
 const watch = new IntersectionObserver((list) => {
   for (const x of list) {
     if (!x.isIntersecting) continue; const i = x.target === end ? 12 : all.indexOf(x.target as HTMLElement); if (i === here) continue; here = i; clearTimeout(wait);
-    if (i === 12) { sound.place('birds'); name(12, end.dataset.name!); continue; } if (i < 0) { sound.place('night'); continue; }
-    const c = all[i]!; name(i, c.querySelector('h2')!.textContent!); sound.place((c.querySelector<HTMLElement>('.stage')!.dataset.air ?? c.dataset.air) as Air); wait = later(1.6, () => light(i));
+    if (i === 12) { name(12, end.dataset.name!); continue; } if (i < 0) continue;
+    const c = all[i]!; name(i, c.querySelector('h2')!.textContent!); wait = later(1.6, () => light(i));
   }
 }, { rootMargin: '-48% 0px -48% 0px' });
 [...all, end, document.querySelector('.opening')!].forEach((c) => watch.observe(c));
 
 // ---- sound
 const button = dock.querySelector<HTMLButtonElement>('.sound')!;
-sound.listen((on) => { button.setAttribute('aria-pressed', String(on)); page.classList.toggle('sounding', on); });
 const hint = dock.querySelector<HTMLElement>('.hint')!; let told = false, gone = 0;
-const tell = (text: string) => { hint.textContent = text; hint.classList.add('shown'); clearTimeout(gone); gone = window.setTimeout(() => hint.classList.remove('shown'), 6500); };
-sound.listen((on) => {
-  if (!on) hint.classList.remove('shown');
-  else if (!told && matchMedia('(pointer: coarse)').matches) { told = true; tell(two('ध्वनि चल रही है। सुनाई न दे तो फ़ोन की ध्वनि बढ़ाइए।', 'Sound is on. If you hear nothing, turn up your phone’s volume.')); }
+const tell = (text: string, seconds = 6.5) => { hint.textContent = text; hint.classList.add('shown'); clearTimeout(gone); gone = later(seconds, () => hint.classList.remove('shown')); };
+sound.listen((on, coming) => {
+  button.setAttribute('aria-pressed', String(sound.any())); page.classList.toggle('sounding', on); page.classList.toggle('coming', coming);
+  if (coming) tell(two('तानपूरा आ रहा है…', 'The tanpura is on its way…'), 20);
+  else if (on && !told && matchMedia('(pointer: coarse)').matches) { told = true; tell(two('ध्वनि चल रही है। सुनाई न दे तो फ़ोन की ध्वनि बढ़ाइए।', 'Sound is on. If you hear nothing, turn up your phone’s volume.')); }
+  else hint.classList.remove('shown');
 });
-sound.ifStuck(() => tell(two('फ़ोन ने ध्वनि रोक दी है। घंटी को एक बार फिर छुइए।', 'Your phone held the sound back. Touch the bell once more.')));
-button.addEventListener('click', () => { if (sound.on) sound.stop(); else void sound.start(); });
-document.querySelector('.with')!.addEventListener('click', () => { void sound.start().then(() => sound.conch()); });
-document.querySelectorAll<HTMLElement>('.svara').forEach((b, i) => b.addEventListener('click', () => { const ring = () => { sound.note(i, 0.6); sound.note(i + 12, 0.18, 0.02); }; if (sound.on) ring(); else void sound.start().then(ring); b.classList.remove('rung'); void b.offsetWidth; b.classList.add('rung'); }));
+sound.ifStuck((why) => tell(why === 'held' ? two('फ़ोन ने ध्वनि रोक दी है। घंटी को एक बार फिर छुइए।', 'Your phone held the sound back. Touch the bell once more.') : two('तानपूरा अभी नहीं आ सका। थोड़ी देर में घंटी फिर छुइए।', 'The tanpura could not be fetched. Touch the bell again in a while.')));
+// The bell is the one switch: whatever sounds, it ends; when all is still, it begins the tanpura.
+button.addEventListener('click', () => { if (sound.any()) sound.stop(); else void sound.start(); });
+document.querySelector('.with')!.addEventListener('click', () => void sound.start());
+document.querySelectorAll<HTMLElement>('.svara').forEach((b, i) => b.addEventListener('click', () => { sound.notes([[i, 0]]); b.classList.remove('rung'); void b.offsetWidth; b.classList.add('rung'); }));
 
 // ---- the altar as a map
 const sheet = document.querySelector<HTMLDialogElement>('.plan')!;
@@ -59,7 +61,7 @@ dock.querySelector('.see')!.addEventListener('click', () => sheet.showModal());
 sheet.addEventListener('click', (e) => { if (e.target === sheet || (e.target as Element).closest('a, .close')) sheet.close(); });
 document.querySelectorAll<SVGSVGElement>('.altar').forEach((a) => {
   const said = a.parentElement!.querySelector<HTMLElement>('.said');
-  a.querySelectorAll<SVGAElement>('[data-brick]').forEach((b) => { const i = +b.dataset.brick!; for (const ev of ['pointerenter', 'focus'] as const) b.addEventListener(ev, () => { if (said) said.textContent = b.getAttribute('aria-label'); if (ev === 'pointerenter') sound.note(i, 0.3); }); });
+  a.querySelectorAll<SVGAElement>('[data-brick]').forEach((b) => { for (const ev of ['pointerenter', 'focus'] as const) b.addEventListener(ev, () => { if (said) said.textContent = b.getAttribute('aria-label'); }); });
 });
 
 // ---- the sun and moon between the hours move with the scroll
@@ -73,7 +75,7 @@ if (!still && bands.length) {
 const fly = end.querySelector<HTMLButtonElement>('.fly')!;
 fly.addEventListener('click', () => {
   end.classList.remove('flying'); void end.offsetWidth; end.classList.add('flying'); fly.disabled = true;
-  const go = () => { for (let i = 0; i < 13; i++) sound.note(i, 0.4, i * 0.21); sound.bell(0.4, 2.8); sound.conch(); }; if (sound.on) go(); else void sound.start().then(go);
+  if (sound.on) { sound.notes(Array.from({ length: 13 }, (_, i) => [i, i * 0.24]), 0.5); sound.bell(); }
   later(still ? 0.2 : 7, () => { fly.disabled = false; });
 });
 void hindi;

@@ -37,7 +37,7 @@ const JOINT = { rig: 'dawn', vriksha: 'noon', sanskar: 'low', mandir: 'dusk', bh
     </div>
     {CHAPTERS.map((c, i) => (
       <>
-        <section class={`chapter ${c.hour}`} id={c.id} data-hour={c.hour} data-air={c.air} aria-labelledby={`${c.id}-h`}>
+        <section class={`chapter ${c.hour}`} id={c.id} data-hour={c.hour} aria-labelledby={`${c.id}-h`}>
           <header>
             <button type="button" class="svara" aria-label={two(`स्वर ${SVARA[i]} सुनिए`, `Hear this chapter’s note, ${i + 1} of 12`)}>{SVARA[i]}</button>
             <div><h2 id={`${c.id}-h`}>{say(c.name)}</h2><p>{say(c.line)}</p></div>

@@ -1,158 +1,26 @@
-// Every sound of "सनातन धारा", made in the browser: there is no recording to download.
-// A tanpura keeps सा and प; the twelve chapters are the twelve notes of the octave, in just intonation.
-export const RATIOS = [1, 16 / 15, 9 / 8, 6 / 5, 5 / 4, 4 / 3, 45 / 32, 3 / 2, 8 / 5, 5 / 3, 9 / 5, 15 / 8];
-const SA = 138.59;
-const LOUD = 2.2;
-const RATE = 22050;
-type Air = 'night' | 'birds' | 'fire' | 'wind' | 'rain' | 'river' | 'sea' | 'temple' | 'evening' | 'still';
-/** One syllable of a chant: its vowel, whether it is long, and its tone: -1 अनुदात्त, 0 उदात्त, 1 स्वरित. */
-export type Syllable = [vowel: string, long: 0 | 1, tone: -1 | 0 | 1];
+// Every sound of "सनातन धारा" is a recording of a real instrument; nothing is made by the computer. The voices of the Veda are pandits' own (scenes/shruti.ts).
+// Only one thing sounds at a time: the tanpura of the page, or a recitation. Starting one ends the other, and a stop ends everything,
+// also what was still on its way.
+import a4 from '../../audio/harp-a4.mp3?url';
+import c5 from '../../audio/harp-c5.mp3?url';
+import d4 from '../../audio/harp-d4.mp3?url';
+import e5 from '../../audio/harp-e5.mp3?url';
+import f4 from '../../audio/harp-f4.mp3?url';
+import ghanti from '../../audio/ghanti.mp3?url';
+import guru from '../../audio/guru.mp3?url';
+import laghu from '../../audio/laghu.mp3?url';
 
-export const maker = (ctx: BaseAudioContext, out: AudioNode) => {
-  const dry = ctx.createGain(), wet = ctx.createGain(), hall = ctx.createConvolver();
-  const echo = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), e = echo.getChannelData(0);
-  for (let i = 0; i < e.length; i++) e[i] = (Math.random() * 2 - 1) * (1 - i / e.length) ** 3.2;
-  hall.buffer = echo;
-  dry.connect(out); dry.connect(hall); hall.connect(wet); wet.connect(out);
-  wet.gain.value = 0.16;
+/** The twelve notes of the octave in just intonation, as they stand over the सा of a tanpura. */
+const RATIOS = [1, 16 / 15, 9 / 8, 6 / 5, 5 / 4, 4 / 3, 45 / 32, 3 / 2, 8 / 5, 5 / 3, 9 / 5, 15 / 8];
+/** Plucked strings with the pitch each was recorded at. */
+const STRINGS: [url: string, pitch: number][] = [[d4, 291.5], [f4, 349.1], [a4, 437.2], [c5, 519.8], [e5, 654.6]];
+/** netlify.toml sends this address on to the recording at Freesound. */
+const TANPURA = '/dhvani/tanpura.mp3';
+/** The even part of that recording, in seconds, and how long its end and its beginning flow into each other. */
+const FROM = 2, TO = 46, FLOW = 4;
 
-  const kept = new Map<string, AudioBuffer>();
-  const keep = (key: string, seconds: number, fill: (d: Float32Array) => void) => {
-    let b = kept.get(key);
-    if (!b) { b = ctx.createBuffer(1, Math.floor(RATE * seconds), RATE); fill(b.getChannelData(0)); kept.set(key, b); }
-    return b;
-  };
-  const noise = () => keep('noise', 4, (d) => { for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; });
-
-  /** A plucked string (Karplus and Strong): noise going round a loop that softens it. */
-  const string = (f: number) => keep(`s${f.toFixed(1)}`, 2.2, (d) => {
-    const n = RATE / f, whole = Math.floor(n - 0.5), part = n - 0.5 - whole;
-    const loop = new Float32Array(whole + 1);
-    let soft = 0;
-    for (let i = 0; i <= whole; i++) loop[i] = soft = soft * 0.35 + (Math.random() * 2 - 1) * 0.65;
-    const lean = loop.reduce((x, y) => x + y, 0) / loop.length;
-    loop.forEach((v, i) => (loop[i] = v - lean));
-    let last = 0, k = 0;
-    for (let i = 0; i < d.length; i++) {
-      const a = loop[k]!, b = loop[(k + 1) % loop.length]!;
-      const now = a * part + b * (1 - part);
-      loop[k] = (now + last) * 0.4975; last = now; k = (k + 1) % loop.length;
-      d[i] = now * Math.min(1, i / 60) * Math.min(1, (d.length - i) / 4000);
-    }
-  });
-  /** One string of a tanpura: its overtones bloom one after another, as the thread on the bridge makes them. */
-  const tanpura = (f: number) => keep(`t${f.toFixed(1)}`, 5.2, (d) => {
-    const top = Math.min(28, Math.floor(7500 / f)), step = 64;
-    for (let h = 1; h <= top; h++) {
-      const w = (2 * Math.PI * f * h * (1 + 0.00004 * h * h)) / RATE, c = 2 * Math.cos(w);
-      const bloom = 0.05 + h * 0.055, fade = 2.6 - h * 0.045, size = 0.9 / h ** 0.62;
-      const loud = (t: number) => size * Math.min(1, t / 0.012) * (0.35 + Math.exp(-(((t - bloom) / 0.5) ** 2))) * Math.exp(-t / fade);
-      let a = 0, b = -Math.sin(w), from = 0;
-      for (let i = 0; i < d.length; i += step) {
-        const to = loud((i + step) / RATE), up = (to - from) / step;
-        for (let j = i; j < Math.min(d.length, i + step); j++) { const x = c * a - b; b = a; a = x; from += up; d[j]! += x * from; }
-      }
-    }
-    for (let i = 1; i < 5000; i++) d[d.length - i]! *= i / 5000;
-    let peak = 0; for (const v of d) peak = Math.max(peak, Math.abs(v));
-    for (let i = 0; i < d.length; i++) d[i]! /= peak;
-  });
-  const bronze = (f: number, seconds: number) => keep(`b${f}`, seconds, (d) => {
-    const parts = [[0.5, 1, 1], [1, 0.9, 0.8], [1.19, 0.55, 0.6], [1.5, 0.4, 0.5], [2, 0.6, 0.45], [2.74, 0.35, 0.3], [3, 0.25, 0.25], [3.76, 0.2, 0.18], [4.07, 0.15, 0.14], [5.2, 0.1, 0.09]] as const;
-    for (const [r, size, stay] of parts) {
-      const w = (2 * Math.PI * f * r) / RATE;
-      for (let i = 0; i < d.length; i++) d[i]! += (Math.sin(w * i) * 0.6 + Math.sin(w * 1.0016 * i) * 0.4) * size * 0.22 * Math.exp(-i / (RATE * seconds * 0.32 * stay)) * Math.min(1, i / 40) * Math.min(1, (d.length - i) / 3000);
-    }
-  });
-  const play = (b: AudioBuffer, gain: number, when = 0, to: AudioNode = dry, rate = 1) => {
-    const s = ctx.createBufferSource(), g = ctx.createGain();
-    s.buffer = b; s.playbackRate.value = rate; g.gain.value = gain;
-    s.connect(g).connect(to); s.start(ctx.currentTime + when);
-    return { s, g };
-  };
-  /** Note 0 is सा; 12 is the सा above. */
-  const pitch = (n: number) => SA * 2 * RATIOS[((n % 12) + 12) % 12]! * 2 ** Math.floor(n / 12);
-  const note = (n: number, gain = 0.5, when = 0) => { play(string(pitch(n)), gain, when); };
-  const bell = (gain = 0.4, when = 0, f = 415) => { play(bronze(f, 4.5), gain, when); };
-  const ting = (gain = 0.2, when = 0) => { play(bronze(2210, 1.4), gain, when); };
-  const drum = (heavy: boolean, gain = 0.6, when = 0) => {
-    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + when;
-    o.frequency.setValueAtTime(heavy ? 150 : 330, t); o.frequency.exponentialRampToValueAtTime(heavy ? 68 : 270, t + 0.09);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + (heavy ? 0.55 : 0.16));
-    o.connect(g).connect(dry); o.start(t); o.stop(t + 0.6);
-  };
-  const conch = (gain = 0.3, when = 0) => {
-    const t = ctx.currentTime + when, o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain(), v = ctx.createOscillator(), vg = ctx.createGain();
-    o.type = 'sawtooth'; f.type = 'lowpass'; f.Q.value = 3;
-    o.frequency.setValueAtTime(262, t); o.frequency.exponentialRampToValueAtTime(SA * 2, t + 0.5); o.frequency.setValueAtTime(SA * 2, t + 2.6); o.frequency.exponentialRampToValueAtTime(268, t + 3.4);
-    f.frequency.setValueAtTime(380, t); f.frequency.linearRampToValueAtTime(1150, t + 1.1); f.frequency.linearRampToValueAtTime(420, t + 3.4);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.45); g.gain.setValueAtTime(gain, t + 2.4); g.gain.exponentialRampToValueAtTime(0.0001, t + 3.4);
-    v.frequency.value = 5.2; vg.gain.value = 2.4; v.connect(vg).connect(o.frequency);
-    o.connect(f).connect(g).connect(dry); o.start(t); v.start(t); o.stop(t + 3.5); v.stop(t + 3.5);
-  };
-
-  // A humming voice: a buzz shaped by the three hollows of the mouth. It gives the vowels and the three tones of a mantra.
-  const MOUTH: Record<string, [number, number, number]> = { a: [680, 1150, 2500], i: [300, 2200, 2900], u: [320, 820, 2350], e: [430, 1950, 2600], o: [440, 880, 2450], r: [420, 1350, 1750], m: [260, 950, 2200] };
-  const chant = (syllables: Syllable[], beat = 0.2, gain = 0.5, when = 0) => {
-    const t0 = ctx.currentTime + when + 0.02, o = ctx.createOscillator(), g = ctx.createGain(), sum = ctx.createGain();
-    o.type = 'sawtooth'; g.gain.value = 0;
-    const filters = [0, 1, 2].map((k) => { const f = ctx.createBiquadFilter(), a = ctx.createGain(); f.type = 'bandpass'; f.Q.value = [6, 10, 12][k]!; a.gain.value = [1, 0.55, 0.22][k]!; o.connect(f).connect(a).connect(sum); return f; });
-    sum.connect(g).connect(dry);
-    let t = t0;
-    syllables.forEach(([v, long, tone]) => {
-      const last = beat * (long ? 1.9 : 1), f = SA * (tone < 0 ? 8 / 9 : tone > 0 ? 9 / 8 : 1);
-      o.frequency.setTargetAtTime(f, t, 0.025);
-      filters.forEach((q, k) => q.frequency.setTargetAtTime(MOUTH[v]![k]!, t, 0.03));
-      g.gain.setTargetAtTime(gain, t, 0.018);
-      g.gain.setTargetAtTime(gain * 0.12, t + last - 0.045, 0.014);
-      t += last;
-    });
-    g.gain.setTargetAtTime(0, t - 0.03, 0.05);
-    o.start(t0); o.stop(t + 0.4);
-    return t - t0;
-  };
-
-  /** The air of a place: loops and small chances, all quiet. Returns a way to end it. */
-  const air = (kind: Air, seconds?: number) => {
-    const g = ctx.createGain(), t = ctx.currentTime, off: (() => void)[] = [];
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.8, t + 1.6); g.connect(dry);
-    const hiss = (type: BiquadFilterType, f: number, q: number, gain: number, sway = 0, depth = 0) => {
-      const s = ctx.createBufferSource(), b = ctx.createBiquadFilter(), v = ctx.createGain();
-      s.buffer = noise(); s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = q; v.gain.value = gain;
-      s.connect(b).connect(v).connect(g); s.start(t, Math.random() * 3); off.push(() => s.stop(ctx.currentTime + 1.5));
-      if (sway) { const l = ctx.createOscillator(), d = ctx.createGain(); l.frequency.value = sway; d.gain.value = gain * depth; l.connect(d).connect(v.gain); l.start(t); off.push(() => l.stop(ctx.currentTime + 1.5)); }
-    };
-    const chance = (every: number, act: (when: number) => void) => {
-      if (seconds) { for (let x = every * 0.4; x < seconds; x += every * (0.5 + Math.random())) act(x); return; }
-      let id = 0; const again = () => { id = window.setTimeout(() => { act(0); again(); }, every * (500 + Math.random() * 1000)); };
-      again(); off.push(() => clearTimeout(id));
-    };
-    const chirp = (when: number, f: number, n: number, gain: number) => {
-      const o = ctx.createOscillator(), v = ctx.createGain(), at = ctx.currentTime + when; v.gain.value = 0; o.connect(v).connect(g);
-      for (let i = 0; i < n; i++) { const a = at + i * 0.13; o.frequency.setValueAtTime(f, a); o.frequency.exponentialRampToValueAtTime(f * (1.25 + Math.random() * 0.3), a + 0.05); o.frequency.exponentialRampToValueAtTime(f * 0.9, a + 0.1); v.gain.setValueAtTime(0, a); v.gain.linearRampToValueAtTime(gain, a + 0.02); v.gain.linearRampToValueAtTime(0, a + 0.1); }
-      o.start(at); o.stop(at + n * 0.13 + 0.1);
-    };
-    const cricket = (when: number) => { const o = ctx.createOscillator(), v = ctx.createGain(), at = ctx.currentTime + when; o.frequency.value = 4300 + Math.random() * 300; v.gain.value = 0; o.connect(v).connect(g); for (let i = 0; i < 14; i++) { v.gain.setValueAtTime(0, at + i * 0.045); v.gain.linearRampToValueAtTime(0.018, at + i * 0.045 + 0.012); v.gain.linearRampToValueAtTime(0, at + i * 0.045 + 0.03); } o.start(at); o.stop(at + 0.8); };
-    if (kind === 'night') { chance(1.7, cricket); hiss('lowpass', 260, 0.4, 0.05, 0.07, 0.6); }
-    if (kind === 'birds') { chance(1.5, (w) => chirp(w, 1900 + Math.random() * 1500, 2 + Math.floor(Math.random() * 4), 0.035)); hiss('bandpass', 500, 0.5, 0.025, 0.09, 0.7); }
-    if (kind === 'fire') { hiss('bandpass', 240, 0.6, 0.11, 0.7, 0.4); chance(0.16, (w) => play(keep('crack', 0.03, (d) => { for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / 70); }), 0.05 + Math.random() * 0.16, w, g, 0.6 + Math.random())); }
-    if (kind === 'wind') { hiss('bandpass', 420, 0.7, 0.1, 0.11, 0.75); hiss('bandpass', 1700, 0.8, 0.02, 0.17, 0.8); chance(5, (w) => chirp(w, 1500, 2, 0.02)); }
-    if (kind === 'rain') { hiss('highpass', 1400, 0.3, 0.075, 0.13, 0.25); hiss('lowpass', 420, 0.5, 0.09, 0.05, 0.5); }
-    if (kind === 'river') { hiss('bandpass', 620, 0.8, 0.09, 0.23, 0.45); hiss('bandpass', 1500, 1.4, 0.03, 0.61, 0.6); chance(6, (w) => play(bronze(415, 4.5), 0.05, w, g)); }
-    if (kind === 'sea') { hiss('lowpass', 520, 0.4, 0.17, 0.09, 0.85); hiss('bandpass', 1900, 0.5, 0.022, 0.09, 0.95); }
-    if (kind === 'temple') { hiss('lowpass', 300, 0.4, 0.05); chance(4.5, (w) => play(bronze(415, 4.5), 0.1, w, g)); }
-    if (kind === 'evening') { chance(2.6, cricket); chance(2.2, (w) => play(bronze(2210, 1.4), 0.05, w, g)); }
-    return () => { const n = ctx.currentTime; g.gain.cancelScheduledValues(n); g.gain.setTargetAtTime(0.0001, n, 0.4); off.forEach((f) => f()); setTimeout(() => g.disconnect(), 2500); };
-  };
-  /** One round of the tanpura: प सा सा सा, the last an octave lower. */
-  const round = (when = 0, gain = 0.13) => { [[SA * 1.5, 0], [SA * 2, 1.05], [SA * 2, 2.0], [SA, 2.95]].forEach(([f, at]) => play(tanpura(f!), gain * (f === SA ? 1.15 : 0.8), when + at!)); };
-  return { note, bell, ting, drum, conch, chant, air, round };
-};
-
-type Maker = ReturnType<typeof maker>;
-let ctx: AudioContext | undefined, make: Maker | undefined, all: GainNode, timer = 0, end: (() => void) | undefined, kind: Air = 'night', next = 0;
-
-// An iPhone on silent mutes sound that a page makes itself, though not music or video. The page has to say that it is playing music:
+// ---- the phone's leave to be heard
+// An iPhone on silent mutes sound that a page makes, though not music or video. The page has to say that it is playing music:
 // through the audio session where there is one, and on older phones by keeping an empty recording running beside the sound.
 let empty: HTMLAudioElement | undefined;
 const session = () => (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
@@ -172,51 +40,114 @@ const claim = () => {
   void empty.play().catch(() => { /* heard only when the phone is not on silent */ });
 };
 const release = () => { empty?.pause(); const s = session(); try { if (s) s.type = 'auto'; } catch { /* as above */ } };
-const drone = () => {
-  if (!ctx || !make) return;
-  while (next < ctx.currentTime + 2.5) { make.round(Math.max(0, next - ctx.currentTime)); next += 4.1; }
+
+// ---- the instruments
+let ctx: AudioContext | undefined, all: GainNode, sa = 138.59;
+let drone: { source: AudioBufferSourceNode; level: GainNode } | undefined;
+let loop: Promise<AudioBuffer> | undefined, small: Promise<{ strings: { b: AudioBuffer; pitch: number }[]; bell: AudioBuffer; heavy: AudioBuffer; light: AudioBuffer }> | undefined;
+const load = async (c: AudioContext, url: string) => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return c.decodeAudioData(await r.arrayBuffer()); };
+
+/** Cuts the even part out and lets its end flow into its beginning, so that the round has no seam. Also sets the level. */
+const round = (c: AudioContext, b: AudioBuffer) => {
+  const rate = b.sampleRate, from = Math.floor(Math.min(FROM, b.duration * 0.05) * rate), to = Math.floor(Math.min(TO, b.duration * 0.98) * rate), flow = Math.floor(Math.min(FLOW, (to - from) / rate / 4) * rate), n = to - from - flow;
+  const out = c.createBuffer(b.numberOfChannels, n, rate); let sum = 0;
+  for (let k = 0; k < b.numberOfChannels; k++) {
+    const x = b.getChannelData(k), y = out.getChannelData(k);
+    for (let i = 0; i < n; i++) y[i] = i < flow ? x[from + i]! * Math.sin((i / flow) * Math.PI / 2) + x[from + n + i]! * Math.cos((i / flow) * Math.PI / 2) : x[from + i]!;
+    for (let i = 0; i < n; i += 16) sum += y[i]! * y[i]!;
+  }
+  const level = 0.1 / (Math.sqrt(sum / ((n / 16) * b.numberOfChannels)) || 1);
+  for (let k = 0; k < b.numberOfChannels; k++) { const y = out.getChannelData(k); for (let i = 0; i < n; i++) y[i]! *= level; }
+  return out;
 };
-const heard = new Set<(on: boolean) => void>();
-let stuck: () => void = () => {};
-const change = (on: boolean) => { sound.on = on; heard.forEach((f) => f(on)); };
-/** Quiet until someone asks for sound; every call is safe before that. */
+/** Listens for the सा of the tanpura, so that the notes of the page are in tune with it: the pitch whose first five overtones ring the most. */
+const pitchOf = (b: AudioBuffer) => {
+  const step = 4, rate = b.sampleRate / step, x = b.getChannelData(0), d = new Float32Array(Math.min(Math.floor(rate * 8), Math.floor(x.length / step)));
+  for (let i = 0; i < d.length; i++) d[i] = x[i * step]! + x[i * step + 1]! + x[i * step + 2]! + x[i * step + 3]!;
+  const rings = (f: number, n: number) => {
+    let sum = 0;
+    for (let h = 1; h < 6; h++) { const c = 2 * Math.cos((2 * Math.PI * f * h) / rate); let u = 0, v = 0; for (let i = 0; i < n; i++) { const w = d[i]! + c * u - v; v = u; u = w; } sum += Math.sqrt(Math.sqrt(Math.max(0, u * u + v * v - c * u * v))); }
+    return sum;
+  };
+  const best = (from: number, to: number, by: number, n: number) => { let at = from, top = 0, sum = 0, k = 0; for (let f = from; f <= to; f += by) { const r = rings(f, n); sum += r; k++; if (r > top) { top = r; at = f; } } return { at, clear: top / (sum / k) }; };
+  const near = best(120, 158, 0.4, Math.min(d.length, Math.floor(rate * 2.5)));
+  return near.clear < 1.4 ? sa : best(near.at - 0.5, near.at + 0.5, 0.05, d.length).at;
+};
+const tanpura = () => (loop ??= load(ctx!, TANPURA).then((b) => { const r = round(ctx!, b); sa = pitchOf(r); return r; }).catch((e: unknown) => { loop = undefined; throw e; }));
+const pieces = () => (small ??= Promise.all([...STRINGS.map(([url]) => url), ghanti, guru, laghu].map((u) => load(ctx!, u)))
+  .then((b) => ({ strings: STRINGS.map(([, pitch], i) => ({ b: b[i]!, pitch })), bell: b[5]!, heavy: b[6]!, light: b[7]! })).catch((e: unknown) => { small = undefined; throw e; }));
+const play = (b: AudioBuffer, gain: number, when: number, rate = 1) => { const s = ctx!.createBufferSource(), g = ctx!.createGain(); s.buffer = b; s.playbackRate.value = rate; g.gain.value = gain; s.connect(g).connect(all); s.start(ctx!.currentTime + when); };
+
+// ---- who may sound
+/** Goes up with every start and stop; whatever was begun under an older number is given up. */
+let turn = 0, sleep = 0, other: (() => void) | undefined, stuck: (why: 'held' | 'lost') => void = () => {};
+const heard = new Set<(on: boolean, coming: boolean) => void>();
+const tell = (on: boolean, coming = false) => { sound.on = on; sound.coming = coming; heard.forEach((f) => f(on, coming)); };
+/** Ends the recitation, if there is one. */
+const hush = () => { const f = other; other = undefined; f?.(); };
+/** Opens the way for sound, inside a touch. */
+const wake = () => {
+  if (typeof AudioContext === 'undefined') return false;
+  claim(); clearTimeout(sleep);
+  if (!ctx) {
+    ctx = new AudioContext({ latencyHint: 'playback' }); all = ctx.createGain();
+    const even = ctx.createDynamicsCompressor(); even.threshold.value = -9; even.knee.value = 9; even.ratio.value = 8; even.attack.value = 0.003; even.release.value = 0.25;
+    all.connect(even).connect(ctx.destination);
+  }
+  all.gain.cancelScheduledValues(ctx.currentTime); all.gain.setValueAtTime(1, ctx.currentTime);
+  return true;
+};
+const rest = (seconds: number) => { clearTimeout(sleep); sleep = window.setTimeout(() => { if (sound.on || sound.coming) return; void ctx?.suspend(); release(); }, seconds * 1000); };
+/** A note, a bell or a beat that a touch asked for. It ends a recitation, and falls silent with everything else at a stop. */
+const touch = (f: (p: Awaited<ReturnType<typeof pieces>>) => void, seconds: number) => {
+  hush(); if (!wake()) return;
+  const mine = turn; void Promise.all([ctx!.resume(), pieces()]).then(([, p]) => { if (mine === turn) f(p); }).catch(() => { /* the picture goes on without it */ });
+  if (!sound.on && !sound.coming) rest(seconds);
+};
+const pluck = (p: Awaited<ReturnType<typeof pieces>>, n: number, gain: number, when: number) => {
+  const f = sa * 2 * RATIOS[((n % 12) + 12) % 12]! * 2 ** Math.floor(n / 12), s = p.strings.reduce((a, b) => (Math.abs(Math.log(b.pitch / f)) < Math.abs(Math.log(a.pitch / f)) ? b : a));
+  play(s.b, gain, when, f / s.pitch);
+};
+
 export const sound = {
-  on: false,
-  listen: (f: (on: boolean) => void) => { heard.add(f); },
-  /** What to do when the phone does not let the sound begin. */
-  ifStuck: (f: () => void) => { stuck = f; },
+  /** The tanpura is sounding; it has been asked for and is on its way. */
+  on: false, coming: false,
+  listen: (f: (on: boolean, coming: boolean) => void) => { heard.add(f); },
+  /** What to say when the phone holds the sound back, or when the recording cannot be had. */
+  ifStuck: (f: (why: 'held' | 'lost') => void) => { stuck = f; },
   start: async () => {
-    if (typeof AudioContext === 'undefined') return;
-    claim();
-    if (!ctx) {
-      const c = new AudioContext({ latencyHint: 'playback' });
-      // Loud enough for the small speaker of a phone, and held below the point where it would crackle.
-      all = c.createGain(); const even = c.createDynamicsCompressor(); even.threshold.value = -16; even.knee.value = 8; even.ratio.value = 12; even.attack.value = 0.002; even.release.value = 0.2;
-      all.connect(even).connect(c.destination); make = maker(c, all); ctx = c;
-    }
-    const wait = window.setTimeout(() => stuck(), 1500);
-    try { await ctx.resume(); } finally { clearTimeout(wait); }
-    all.gain.cancelScheduledValues(ctx.currentTime); all.gain.setTargetAtTime(LOUD, ctx.currentTime, 0.2);
-    if (!sound.on) { next = ctx.currentTime + 0.1; drone(); clearInterval(timer); timer = window.setInterval(drone, 900); end?.(); end = make!.air(kind); }
-    change(true);
+    if (sound.on || sound.coming) return;
+    hush(); if (!wake()) return;
+    const mine = ++turn; tell(false, true);
+    const open = ctx!.resume(), wait = window.setTimeout(() => { if (mine === turn && ctx!.state !== 'running') stuck('held'); }, 2500);
+    try {
+      const b = await tanpura(); await open; if (mine !== turn) return;
+      const source = ctx!.createBufferSource(), level = ctx!.createGain(), t = ctx!.currentTime;
+      source.buffer = b; source.loop = true; level.gain.setValueAtTime(0, t); level.gain.linearRampToValueAtTime(1, t + 2.5);
+      source.connect(level).connect(all); source.start(); drone = { source, level }; tell(true);
+      void pieces().catch(() => { /* only the notes are missing */ });
+    } catch { if (mine === turn) { turn++; tell(false); rest(0); stuck('lost'); } } finally { clearTimeout(wait); }
   },
+  /** Ends everything, at once. */
   stop: () => {
-    change(false); clearInterval(timer); end?.(); end = undefined;
-    if (ctx) { all.gain.setTargetAtTime(0, ctx.currentTime, 0.15); const c = ctx; setTimeout(() => { if (!sound.on) { void c.suspend(); release(); } }, 900); }
+    turn++; hush(); tell(false); if (!ctx) return;
+    const t = ctx.currentTime, d = drone; drone = undefined;
+    all.gain.cancelScheduledValues(t); all.gain.setValueAtTime(all.gain.value, t); all.gain.linearRampToValueAtTime(0, t + 0.25);
+    if (d) window.setTimeout(() => { d.source.stop(); d.source.disconnect(); d.level.disconnect(); }, 280);
+    rest(0.35);
   },
-  /** Another place, another air. */
-  place: (k: Air) => { if (k === kind) return; kind = k; if (sound.on && make) { end?.(); end = make.air(k); } },
-  note: (n: number, gain?: number, when?: number) => { if (sound.on) make!.note(n, gain, when); },
-  bell: (gain?: number, when?: number, f?: number) => { if (sound.on) make!.bell(gain, when, f); },
-  ting: (gain?: number, when?: number) => { if (sound.on) make!.ting(gain, when); },
-  drum: (heavy: boolean, gain?: number, when?: number) => { if (sound.on) make!.drum(heavy, gain, when); },
-  conch: () => { if (sound.on) make!.conch(); },
-  /** Returns how long the words last, also when nothing is heard, so that pictures can keep time with it. */
-  chant: (s: Syllable[], beat = 0.2, gain?: number) => { if (sound.on) make!.chant(s, beat, gain); return s.reduce((t, x) => t + beat * (x[1] ? 1.9 : 1), 0); },
+  /** Silence for a recitation. `end` closes it when something else is to be heard. */
+  alone: (end: () => void) => { sound.stop(); other = end; tell(false); },
+  /** The recitation has closed by itself. */
+  done: (end: () => void) => { if (other === end) { other = undefined; tell(sound.on, sound.coming); } },
+  /** Is anything to be heard? */
+  any: () => sound.on || sound.coming || !!other,
+  /** Notes on a string, 0 being सा: [note, seconds from now]. */
+  notes: (list: [note: number, when: number][], gain = 0.75) => touch((p) => list.forEach(([n, when]) => pluck(p, n, gain, when)), 4 + Math.max(...list.map((x) => x[1]))),
+  /** The bell of a temple, only for someone who walks with sound. */
+  bell: () => { if (sound.on) touch((p) => play(p.bell, 0.35, 0), 5); },
+  /** Beats of a metre: true for the long syllable. */
+  beats: (list: [long: boolean, when: number][]) => touch((p) => list.forEach(([long, when]) => play(long ? p.heavy : p.light, long ? 0.9 : 0.6, when)), 2 + Math.max(...list.map((x) => x[1]))),
 };
-if (typeof document !== 'undefined') {
-  document.addEventListener('visibilitychange', () => { if (!ctx || !sound.on) return; if (document.hidden) void ctx.suspend(); else void ctx.resume(); });
-  // After a call or another app the phone may wait for a touch before it lets the sound go on.
-  document.addEventListener('click', () => { if (ctx && sound.on && ctx.state !== 'running') { claim(); void ctx.resume(); } }, true);
-}
-export type { Air };
+// Sound never goes on behind the visitor's back.
+if (typeof document !== 'undefined') { document.addEventListener('visibilitychange', () => { if (document.hidden && (sound.on || sound.coming)) sound.stop(); }); addEventListener('pagehide', () => sound.stop()); }

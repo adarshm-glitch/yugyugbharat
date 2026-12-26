@@ -1,7 +1,6 @@
 import { TREE } from '../../../data/dhara/lists';
 import { b } from '../../../data/dhara/chapters';
 import { art, card, el, later, say, still, two } from '../kit';
-import { sound } from '../sound';
 
 const GROUPS = { veda: b('मूल: चार वेद', 'The roots: four Vedas'), layer: b('तना: वेद के तीन स्तर', 'The trunk: three layers of the Veda'), anga: b('छह वेदांग: वेद के अंग', 'Six Vedangas, the limbs of the Veda'), upa: b('चार उपवेद: जीवन की विद्याएँ', 'Four Upavedas, the working arts'), darshan: b('छह दर्शन: देखने की छह दृष्टियाँ', 'Six Darshanas, six ways of seeing') };
 /** Where each leaf hangs, in a picture 360 wide and 632 high. */
@@ -32,7 +31,7 @@ export default (host: HTMLElement) => {
     const touch = () => {
       chosen?.classList.remove('on'); node.classList.add('on'); chosen = node;
       wood.querySelectorAll('.lit').forEach((q) => q.classList.remove('lit')); way[leaf.id]!.forEach((q, i) => later(still ? 0 : i * 0.05, () => { if (chosen === node) q.classList.add('lit'); }));
-      told.replaceChildren(el('p', { class: 'soft' }, say(GROUPS[g])), el('h3', {}, say(leaf.name)), el('p', {}, say(leaf.what))); sound.note(n % 12 + (n > 11 ? 12 : 0), 0.45);
+      told.replaceChildren(el('p', { class: 'soft' }, say(GROUPS[g])), el('h3', {}, say(leaf.name)), el('p', {}, say(leaf.what)));
     };
     node.addEventListener('click', touch);
     node.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); touch(); } });

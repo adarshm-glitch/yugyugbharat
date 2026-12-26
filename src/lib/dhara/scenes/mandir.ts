@@ -29,11 +29,11 @@ const build = (style: string): { shape: Shape; lines: string; hall: string } => 
 };
 export default (host: HTMLElement) => {
   const outside = el('div', { class: 'side' }), inside = el('div', { class: 'side', hidden: true });
-  const ways = choose(two('कहाँ से देखें', 'From where'), [two('बाहर से', 'From outside'), two('भीतर चलिए', 'Walk in')], (i) => { outside.hidden = i > 0; inside.hidden = i < 1; if (i) enter(0); sound.bell(0.4); });
+  const ways = choose(two('कहाँ से देखें', 'From where'), [two('बाहर से', 'From outside'), two('भीतर चलिए', 'Walk in')], (i) => { outside.hidden = i > 0; inside.hidden = i < 1; if (i) enter(0); });
   host.append(ways.row, outside, inside);
 
   const pic = art('svg', { viewBox: '0 40 360 356', class: 'temple', role: 'group', 'aria-label': two('मंदिर, पार्श्व से', 'A temple from the side') }), told = card(); let style = 0, part = 1, looks: Record<string, SVGPathElement> = {};
-  const kinds = choose(two('शैली', 'Style'), STYLES.map((s) => say(s.name)), (i) => { style = i; draw(); sound.note([0, 7, 4][i]!); });
+  const kinds = choose(two('शैली', 'Style'), STYLES.map((s) => say(s.name)), (i) => { style = i; draw(); });
   const draw = () => {
     const { shape, lines, hall } = build(STYLES[style]!.id); looks = {}; pic.replaceChildren(art('path', { class: 'floor', d: `M0 ${BASE}H360` }), art('path', { class: 'hall', d: hall, 'fill-rule': 'evenodd' }));
     for (const id of ['pada', 'jangha', 'nasa', 'skandha', 'shikhara', 'griva', 'kalasha', 'garbha']) {
@@ -44,7 +44,7 @@ export default (host: HTMLElement) => {
     show();
   };
   const show = () => { const p = PARTS[part]!; Object.entries(looks).forEach(([id, q]) => q.classList.toggle('on', id === p.id)); told.replaceChildren(el('h3', {}, say(p.name)), el('p', { class: 'big' }, say(p.body)), el('p', { class: 'soft' }, `${say(STYLES[style]!.name)}. ${say(STYLES[style]!.where)}`)); row.set(part, true); };
-  const touch = (i: number) => { part = i; show(); sound.note([12, 9, 7, 5, 4, 2, 0, -5][i]!); if (i === 0) sound.bell(0.25); };
+  const touch = (i: number) => { part = i; show(); };
   const row = choose(two('अंग', 'Part'), PARTS.map((p) => say(p.name)), touch, 1, 'chips');
   outside.append(kinds.row, el('div', { class: 'pair' }, pic, el('div', {}, told, row.row))); draw();
 
@@ -66,7 +66,7 @@ export default (host: HTMLElement) => {
     g.fillStyle = '#6b3a1c'; g.beginPath(); g.ellipse(cx, y + r * 1.25, r * 1.1, r * 0.4, 0, 0, 7); g.fill(); g.fillStyle = '#ffdf9a'; g.beginPath(); g.moveTo(cx, y - r * 1.1); g.bezierCurveTo(cx + r * 0.7, y - r * 0.1, cx + r * 0.55, y + r * 1.1, cx, y + r * 1.1); g.bezierCurveTo(cx - r * 0.55, y + r * 1.1, cx - r * 0.7, y - r * 0.1, cx, y - r * 1.1); g.fill();
   };
   const SAID = [two('बाहर धूप है। द्वार की चौखट पर गंगा और यमुना उकेरी जाती हैं।', 'Outside there is sun. Ganga and Yamuna are carved on the door frame.'), two('सभा का स्थान: संगीत, नृत्य और कथा।', 'The place of gathering: music, dance and story.'), two('प्रकाश घटता है, स्वर धीमा होता है।', 'The light goes down, and so do voices.'), two('न चित्र, न खिड़की। केवल एक दीप और आप।', 'No picture, no window. One lamp, and you.')];
-  const enter = (v: number) => { deep = v; bar.value = String(v); paint(); const k = v > 0.93 ? 3 : v > 0.62 ? 2 : v > 0.2 ? 1 : 0; if (k !== room) { room = k; said.replaceChildren(el('h3', {}, say(ROOMS[k]!)), el('p', {}, SAID[k]!)); if (k === 3) sound.bell(0.5, 0, 277); else sound.note([0, 7, 5][k]!); } };
+  const enter = (v: number) => { deep = v; bar.value = String(v); paint(); const k = v > 0.93 ? 3 : v > 0.62 ? 2 : v > 0.2 ? 1 : 0; if (k !== room) { room = k; said.replaceChildren(el('h3', {}, say(ROOMS[k]!)), el('p', {}, SAID[k]!)); if (k === 3) sound.bell(); } };
   const bar = slide(two('भीतर चलिए', 'Walk in'), 1, 0, enter, 0, 0.005);
   inside.append(way, el('div', { class: 'steps' }, bar), said);
   let y0 = -1; way.addEventListener('pointerdown', (e) => { y0 = e.clientX; }); way.addEventListener('pointermove', (e) => { if (y0 < 0 || !e.buttons) return; enter(Math.max(0, Math.min(1, deep + (e.clientX - y0) / 420))); y0 = e.clientX; }); way.addEventListener('pointerup', () => { y0 = -1; });

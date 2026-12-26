@@ -1,10 +1,8 @@
 import { DAY, FEASTS, VEDIC } from '../../../data/dhara/lists';
 import { art, awake, card, el, glide, plate, say, still, two } from '../kit';
 import { panchang } from '../panchang';
-import { sound, type Air } from '../sound';
 interface Bit { x: number; y: number; v: number; s: number; a: number }
 const SKY = [['#ffe38f', '#f6b84b', '#7b8f2a'], ['#ffd98a', '#f08a3c', '#a8552a'], ['#5b7896', '#9db4c0', '#2f6b46'], ['#1b2a5c', '#6e86c4', '#cfd6c0'], ['#a9b9cf', '#e6dfe4', '#6f7f6c'], ['#7f8fae', '#dfe6f0', '#a5a39c']];
-const AIRS: Air[] = ['birds', 'wind', 'rain', 'evening', 'wind', 'still'];
 export default (host: HTMLElement) => {
   const now = new Date(), today = panchang(now.getFullYear(), now.getMonth() + 1, now.getDate());
   const stage = el('div', { class: 'season' }), told = card(); let month = today.monthNorth, season = Math.floor(month / 2), was = season, mix = 1, stop = () => {};
@@ -42,16 +40,16 @@ export default (host: HTMLElement) => {
   const turn = (a: number) => { angle = a; rim.setAttribute('transform', `rotate(${a})`); };
   const go = (i: number, quick = false) => {
     month = i; const s = Math.floor(i / 2), to = -i * 30 + Math.round((angle + i * 30) / 360) * 360; stop(); stop = glide(angle, to, quick ? 0 : 0.7, turn);
-    if (s !== season) { was = season; season = s; mix = 0; glide(0, 1, 1.2, (v) => { mix = v; if (still) paint(0, 0); }); sound.place(AIRS[s]!); host.dataset.air = AIRS[s]!; }
+    if (s !== season) { was = season; season = s; mix = 0; glide(0, 1, 1.2, (v) => { mix = v; if (still) paint(0, 0); }); }
     slices.forEach((x, k) => x.classList.toggle('on', k === i));
     told.replaceChildren(el('p', { class: 'where' }, say(DAY.season[s]!), el('span', {}, two(`वेद में ${say(VEDIC[i]!)}`, `${say(VEDIC[i]!)} in the Veda`))), el('h3', {}, say(DAY.month[i]!), i === today.monthNorth ? el('small', {}, two(' यही मास चल रहा है', ' this is the present month')) : ''),
       ...FEASTS[i]!.map((f) => el('div', { class: 'feast' }, el('p', {}, el('b', {}, say(f.name)), el('span', {}, say(f.day))), f.also.length ? el('ul', {}, ...f.also.map((v) => el('li', {}, el('b', {}, say(v.name)), ` ${say(v.where)}`))) : '')));
-    if (!quick) { sound.note(i); if (FEASTS[i]!.some((f) => f.also.length)) sound.bell(0.14, 0.15); }
+    
   };
   let grab: { a: number; from: number; moved: boolean } | undefined;
   const where = (e: PointerEvent) => { const r = wheel.getBoundingClientRect(); return (Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180) / Math.PI; };
   wheel.addEventListener('pointerdown', (e) => { const r = wheel.getBoundingClientRect(); if (Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) > r.width / 2) return; stop(); grab = { a: where(e), from: angle, moved: false }; wheel.setPointerCapture(e.pointerId); });
-  wheel.addEventListener('pointermove', (e) => { if (!grab) return; let d = where(e) - grab.a; d = ((d + 540) % 360) - 180; if (Math.abs(d) > 3) grab.moved = true; if (!grab.moved) return; const before = Math.round(-angle / 30); turn(angle + d); grab.a += d; if (Math.round(-angle / 30) !== before) sound.ting(0.08); });
+  wheel.addEventListener('pointermove', (e) => { if (!grab) return; let d = where(e) - grab.a; d = ((d + 540) % 360) - 180; if (Math.abs(d) > 3) grab.moved = true; if (!grab.moved) return; turn(angle + d); grab.a += d; });
   wheel.addEventListener('pointerup', (e) => { if (!grab) return; const g = grab; grab = undefined; const i = g.moved ? Math.round(-angle / 30) : Math.round((where(e) + 90 - angle) / 30); go(((i % 12) + 12) % 12); });
   wheel.addEventListener('pointercancel', () => { grab = undefined; go(month); });
   turn(angle); go(month, true);

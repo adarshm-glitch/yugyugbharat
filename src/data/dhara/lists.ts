@@ -1,3 +1,4 @@
+import type { Both } from '../../lib/i18n';
 import { b } from './chapters';
 // ---------- 1 काल ----------
 /** Vishnu Purana 1.3: each unit holds `n` of the one before; `s` is its length in seconds. */
@@ -40,17 +41,31 @@ export const FAMOUS = [
 ];
 // ---------- 3 श्रुति ----------
 /** Four words of a mantra as the पदपाठ gives them, each with its syllables: vowel, long, tone. */
-export const MANTRAS = [
-  { from: b('ऋग्वेद 1.1.1', 'Rigveda 1.1.1'), name: b('अग्नि', 'Agni'), words: ['अ॒ग्निम्', 'ई॒ळे॒', 'पु॒रःऽहि॑तम्', 'य॒ज्ञस्य॑'], say: [[['a', 1, -1], ['i', 1, 0]], [['i', 1, -1], ['e', 1, -1]], [['u', 0, -1], ['o', 1, 0], ['i', 0, 1], ['a', 1, 0]], [['a', 1, -1], ['a', 1, 0], ['a', 0, 1]]] },
-  { from: b('ऋग्वेद 3.62.10', 'Rigveda 3.62.10'), name: b('गायत्री', 'Gayatri'), words: ['तत्', 'स॒वि॒तुः', 'वरे॑ण्यम्', 'भर्गः॑'], say: [[['a', 1, 0]], [['a', 0, -1], ['i', 0, -1], ['u', 1, 0]], [['a', 0, 0], ['e', 1, 1], ['a', 1, 0]], [['a', 1, 0], ['a', 1, 1]]] },
-  { from: b('ऋग्वेद 7.59.12', 'Rigveda 7.59.12'), name: b('महामृत्युंजय', 'Mahamrityunjaya'), words: ['त्र्य॑म्बकम्', 'य॒जा॒म॒हे॒', 'सु॒ऽगन्धि॑म्', 'पु॒ष्टि॒ऽवर्ध॑नम्'], say: [[['a', 1, 1], ['a', 0, 0], ['a', 1, 0]], [['a', 0, -1], ['a', 1, -1], ['a', 0, -1], ['e', 1, -1]], [['u', 0, -1], ['a', 1, 0], ['i', 1, 1]], [['u', 1, -1], ['i', 0, -1], ['a', 1, 0], ['a', 0, 1], ['a', 1, 0]]] },
+/** Who recites. `from` is said under the recording. */
+const vedamu = b('श्री सत्य साई वेद प्रतिष्ठान, हैदराबाद', 'Sri Sathya Sai Veda Pratishtan, Hyderabad');
+const first = b('पूरे अध्याय का पाठ है, जो इसी मंत्र से आरंभ होता है।', 'The whole chapter is recited here, and it begins with this mantra.');
+const second = b('यह पाठ ऋग्वेद 1.20 के मंत्र “अयं देवाय जन्मने” से आरंभ होता है।', 'This recitation begins with the mantra “ayam devaya janmane” of Rigveda 1.20.');
+/** A recording of pandits, played by YouTube's own player from the channel of those who made it. */
+export interface Recital { id: string; by: Both; from: Both }
+const recital = (id: string, by: Both, from: Both): Recital => ({ id, by, from });
+const gayatri = recital('bd8d_tmQoW0', b('श्री के. सुरेश, द घनपाठी', 'Sri K. Suresh, The Ghanapati'), b('पाठ की विधियाँ समझाकर गायत्री मंत्र इन्हीं विधियों में सुनाया गया है।', 'He explains the ways of reciting and chants the Gayatri in them.'));
+const tryambaka = recital('5dJAD5gnbp4', b('वेदधारा', 'Vedadhara'), b('संहिता, पद, क्रम, जटा और घन, पाँचों पाठ क्रम से।', 'Samhita, Pada, Krama, Jata and Ghana, one after another.'));
+const all = (r: Recital) => ({ samhita: r, pada: r, krama: r, jata: r, ghana: r });
+export const MANTRAS: { from: Both; name: Both; words: string[]; hear: Record<string, Recital> }[] = [
+  { from: b('ऋग्वेद 1.1.1', 'Rigveda 1.1.1'), name: b('अग्नि', 'Agni'), words: ['अ॒ग्निम्', 'ई॒ळे॒', 'पु॒रःऽहि॑तम्', 'य॒ज्ञस्य॑'],
+    hear: { samhita: recital('565pu8q1lJk', vedamu, first), pada: recital('Ktf7qFxgd_A', vedamu, second), krama: recital('zl6sqVF81_I', vedamu, first), jata: recital('oJVuk8LD5YQ', vedamu, second), ghana: recital('wKv7aygpbmc', vedamu, first) } },
+  { from: b('ऋग्वेद 3.62.10', 'Rigveda 3.62.10'), name: b('गायत्री', 'Gayatri'), words: ['तत्', 'स॒वि॒तुः', 'वरे॑ण्यम्', 'भर्गः॑'], hear: all(gayatri) },
+  { from: b('ऋग्वेद 7.59.12', 'Rigveda 7.59.12'), name: b('महामृत्युंजय', 'Mahamrityunjaya'), words: ['त्र्य॑म्बकम्', 'य॒जा॒म॒हे॒', 'सु॒ऽगन्धि॑म्', 'पु॒ष्टि॒ऽवर्ध॑नम्'], hear: all(tryambaka) },
 ];
 export const WAYS = [
+  { id: 'samhita', name: b('संहिता', 'Samhita'), what: b('मंत्र जैसा है वैसा, एक ही प्रवाह में', 'the mantra as it is, in one flow') },
   { id: 'pada', name: b('पद', 'Pada'), what: b('प्रत्येक शब्द अकेला', 'each word alone') },
   { id: 'krama', name: b('क्रम', 'Krama'), what: b('दो-दो शब्द, सीढ़ी की भाँति', 'two by two, like stairs') },
   { id: 'jata', name: b('जटा', 'Jata'), what: b('आगे, पीछे, फिर आगे: जटा की गूँथ', 'forward, back, forward: a braid') },
   { id: 'ghana', name: b('घन', 'Ghana'), what: b('सबसे सघन: एक शब्द बदले तो सारी लड़ी टूट जाए', 'the densest: change one word and the whole chain breaks') },
 ];
+/** The other six of the eight woven ways, all from the second chapter of the Rigveda. */
+export const WOVEN: { name: Both; hear: Recital }[] = ([['माला', 'Mala', 'fb_Snlgr1Gg'], ['शिखा', 'Shikha', 'P4bUxHNcM14'], ['रेखा', 'Rekha', 'bEKehTHQlus'], ['ध्वज', 'Dhvaja', '5cN7nYWhj74'], ['दण्ड', 'Danda', 'YKlKHOlsOA4'], ['रथ', 'Ratha', '_CY4v1xJhr0']] as const).map(([hi, en, id]) => ({ name: b(hi, en), hear: recital(id, vedamu, second) }));
 export const BRANCHES = [{ name: b('ऋग्वेद', 'Rigveda'), n: 21 }, { name: b('यजुर्वेद', 'Yajurveda'), n: 101 }, { name: b('सामवेद', 'Samaveda'), n: 1000 }, { name: b('अथर्ववेद', 'Atharvaveda'), n: 9 }];
 // ---------- 4 ज्ञान-वृक्ष ----------
 type Leaf = { id: string; name: ReturnType<typeof b>; what: ReturnType<typeof b> };

@@ -1,9 +1,10 @@
-import { BRANCHES, MANTRAS, WAYS } from '../../../data/dhara/lists';
+import { BRANCHES, MANTRAS, WAYS, WOVEN, type Recital } from '../../../data/dhara/lists';
 import { awake, choose, count, el, glide, plate, push, say, still, two } from '../kit';
-import { sound, type Syllable } from '../sound';
+import { sound } from '../sound';
 
 /** The order in which each way of recitation walks over the words, in groups that take one breath. */
 export const walk = (way: string, n: number): number[][] => {
+  if (way === 'samhita') return [Array.from({ length: n }, (_, i) => i)];
   const out: number[][] = [];
   if (way === 'pada') return Array.from({ length: n }, (_, i) => [i]);
   for (let i = 0; i < n - 1; i++) {
@@ -15,20 +16,42 @@ export const walk = (way: string, n: number): number[][] => {
   return out;
 };
 
+/** The voices of pandits: YouTube's own player, fetched only when someone asks to hear, and taken away again at "stop". */
+const listening = (changed: () => void) => {
+  const box = el('figure', { class: 'recital', hidden: true }), frame = el('div', { class: 'frame' }), told = el('figcaption', { 'aria-live': 'polite' });
+  box.append(frame, told); let now: Recital | undefined;
+  const close = () => { if (!now) return; now = undefined; frame.replaceChildren(); box.hidden = true; sound.done(close); changed(); };
+  const open = (r: Recital, name: string) => {
+    sound.alone(close); now = r;
+    frame.replaceChildren(el('iframe', { src: `https://www.youtube-nocookie.com/embed/${r.id}?autoplay=1&playsinline=1&rel=0`, title: name, allow: 'autoplay; encrypted-media; picture-in-picture', referrerpolicy: 'strict-origin-when-cross-origin', allowfullscreen: true }));
+    told.replaceChildren(el('b', {}, name), el('span', {}, say(r.by)), el('small', {}, `${say(r.from)} ${two('पाठ अपने आप न चले तो चित्र के बीच का चिह्न छुइए।', 'If it does not begin by itself, touch the sign in the middle of the picture.')} `, el('a', { href: `https://www.youtube.com/watch?v=${r.id}` }, two('YouTube पर देखिए', 'Watch on YouTube'))));
+    box.hidden = false; changed(); box.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+  };
+  return { box, open, close, playing: () => now };
+};
+
 export default (host: HTMLElement) => {
-  let mantra = 0, way = 2, playing = 0, step = -1, path: { word: number; breath: boolean }[] = [];
+  let mantra = 0, way = 4, moving = 0, step = -1, path: { word: number; breath: boolean }[] = [];
   const tiles = el('div', { class: 'tiles', lang: 'sa' }), loom = el('div', { class: 'loom' }), told = el('p', { class: 'soft mid', 'aria-live': 'polite' });
   const picks = choose(two('मंत्र', 'Mantra'), MANTRAS.map((m) => say(m.name)), (i) => { mantra = i; set(); }, 0);
-  const ways = choose(two('पाठ', 'Way of reciting'), WAYS.map((x) => say(x.name)), (i) => { way = i; set(); sound.note(i * 2); }, way);
-  const start = push(two('सुनिए', 'Listen'), () => (playing ? halt() : play()), 'lead');
-  host.append(picks.row, tiles, loom, ways.row, told, el('div', { class: 'row mid' }, start));
+  const ways = choose(two('पाठ', 'Way of reciting'), WAYS.map((x) => say(x.name)), (i) => { way = i; set(); }, way);
+  const mine = () => MANTRAS[mantra]!.hear[WAYS[way]!.id]!;
+  const hear = push('', () => { if (voice.playing()) sound.stop(); else voice.open(mine(), `${say(MANTRAS[mantra]!.name)}, ${say(WAYS[way]!.name)}`); }, 'lead');
+  const weave = push('', () => (moving ? halt() : run()));
+  const more = WOVEN.map((x) => el('button', { type: 'button', class: 'brick', 'aria-pressed': 'false', click: () => { if (voice.playing() === x.hear) sound.stop(); else { halt(); voice.open(x.hear, `${say(x.name)} ${two('पाठ', 'recitation')}`); } } }, say(x.name)));
+  const voice = listening(() => {
+    const now = voice.playing(); hear.textContent = now ? two('पाठ रोकिए', 'Stop the recitation') : two('पंडितों से सुनिए', 'Hear the pandits');
+    more.forEach((q, i) => q.setAttribute('aria-pressed', String(now === WOVEN[i]!.hear)));
+  });
+  hear.textContent = two('पंडितों से सुनिए', 'Hear the pandits');
+  host.append(picks.row, tiles, loom, ways.row, told, el('div', { class: 'row mid' }, hear, weave), voice.box, el('p', { class: 'soft mid' }, two('आठ विकृतियों में से शेष छह भी सुनिए', 'Hear the other six of the eight woven ways')), el('div', { class: 'row mid', role: 'group', 'aria-label': two('अन्य पाठ', 'Other ways') }, ...more));
   const p = plate(loom, two('शब्दों की गूँथ', 'The braid of words'), (w) => Math.min(330, w * 0.74), () => draw());
   const x = (i: number) => ((i + 0.5) / 4) * p.w;
   const draw = (part = 1) => {
     const { g, w, h } = p; if (!w) return;
     g.clearRect(0, 0, w, h); g.lineCap = 'round'; g.lineJoin = 'round';
     for (let i = 0; i < 4; i++) { g.strokeStyle = 'rgba(43, 17, 54, .16)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x(i), 0); g.lineTo(x(i), h); g.stroke(); }
-    const n = path.length, y = (k: number) => 14 + ((k + 0.5) / n) * (h - 28), upto = playing ? step + part : n - 1;
+    const n = path.length, y = (k: number) => 14 + ((k + 0.5) / n) * (h - 28), upto = moving ? step + part : n - 1;
     const line = (to: number, c: string, wide: number) => {
       g.strokeStyle = c; g.lineWidth = wide; g.beginPath(); g.moveTo(x(path[0]!.word), y(0));
       for (let k = 1; k < n && k <= Math.ceil(to); k++) {
@@ -38,30 +61,26 @@ export default (host: HTMLElement) => {
       g.stroke();
     };
     line(n - 1, 'rgba(200, 50, 31, .2)', 7); if (upto > 0) { line(upto, '#c8321f', 7); line(upto, '#ffb84d', 2.4); }
-    path.forEach((q, k) => { const on = playing && k === step; g.fillStyle = k <= upto ? '#c8321f' : 'rgba(200, 50, 31, .35)'; g.beginPath(); g.arc(x(q.word), y(k), on ? 9 : 4, 0, 7); g.fill(); if (on) { g.fillStyle = '#ffe9b8'; g.beginPath(); g.arc(x(q.word), y(k), 4.5, 0, 7); g.fill(); } });
+    path.forEach((q, k) => { const on = moving && k === step; g.fillStyle = k <= upto ? '#c8321f' : 'rgba(200, 50, 31, .35)'; g.beginPath(); g.arc(x(q.word), y(k), on ? 9 : 4, 0, 7); g.fill(); if (on) { g.fillStyle = '#ffe9b8'; g.beginPath(); g.arc(x(q.word), y(k), 4.5, 0, 7); g.fill(); } });
   };
   const set = () => {
-    halt(); const m = MANTRAS[mantra]!, w = WAYS[way]!;
-    tiles.replaceChildren(...m.words.map((q, i) => el('button', { type: 'button', class: 'tile', click: () => { sound.chant(m.say[i] as Syllable[], 0.24); flash(i); } }, q)));
+    halt(); voice.close(); const m = MANTRAS[mantra]!, w = WAYS[way]!;
+    tiles.replaceChildren(...m.words.map((q) => el('span', { class: 'tile' }, q)));
     path = walk(w.id, 4).flatMap((s) => s.map((word, k) => ({ word, breath: k === s.length - 1 })));
     told.textContent = `${say(m.from)}. ${say(w.name)}: ${say(w.what)}. ${two(`4 शब्द, ${path.length} उच्चारण।`, `4 words, spoken ${path.length} times.`)}`;
     draw();
   };
   const flash = (i: number) => { [...tiles.children].forEach((t, k) => t.classList.toggle('on', k === i)); };
+  // The braid can be watched word by word, without sound.
   let timer = 0;
-  const halt = () => { playing = 0; step = -1; clearTimeout(timer); start.textContent = two('सुनिए', 'Listen'); flash(-1); draw(); };
-  const play = () => {
-    if (!sound.on) void sound.start();
-    playing = 1; step = -1; start.textContent = two('रोकिए', 'Stop');
-    const next = () => {
-      step++; if (step >= path.length) { sound.bell(0.25); timer = window.setTimeout(halt, 1200); return; }
-      const q = path[step]!, long = sound.chant(MANTRAS[mantra]!.say[q.word] as Syllable[], 0.17);
-      flash(q.word); if (step) glide(0, 1, 0, () => draw(1)); draw(0);
-      timer = window.setTimeout(next, (long + (q.breath ? 0.28 : 0.04)) * 1000);
-    };
-    timer = window.setTimeout(next, sound.on ? 60 : 350);
+  const halt = () => { moving = 0; step = -1; clearTimeout(timer); weave.textContent = two('गूँथ देखिए', 'Watch the braid'); flash(-1); draw(); };
+  const run = () => {
+    moving = 1; step = -1; weave.textContent = two('गूँथ रोकिए', 'Stop the braid');
+    const next = () => { step++; if (step >= path.length) { timer = window.setTimeout(halt, 900); return; } const q = path[step]!; flash(q.word); draw(0); timer = window.setTimeout(next, q.breath ? 640 : 400); };
+    next();
   };
-  new IntersectionObserver(([v]) => { if (!v!.isIntersecting && playing) halt(); }).observe(loom);
+  // A recitation ends when its chapter is left.
+  new IntersectionObserver(([v]) => { if (!v!.isIntersecting) { halt(); voice.close(); } }, { rootMargin: '120px' }).observe(host.closest('.chapter') ?? host);
   set();
 
   // ---- 1,131 lamps, of which thirteen burn
@@ -70,7 +89,7 @@ export default (host: HTMLElement) => {
   const lamps: { x: number; y: number; dies: number; keep: number; wink: number }[] = [];
   const age = choose(two('समय', 'Time'), [two('पतंजलि का समय', 'Patanjali’s time'), two('आज', 'Today')], (i) => {
     stop(); stop = glide(gone, i, i ? 3.4 : 1, (v) => { gone = v; if (still) lamp(0); }); word(i);
-    if (i) { for (let k = 0; k < 12; k++) sound.note(11 - k, 0.34 - k * 0.02, k * 0.26); } else sound.bell(0.3);
+   
   });
   const word = (i: number) => { line.replaceChildren(el('b', { class: 'num' }, i ? '13' : count(total)), ` ${i ? two('शाखाएँ अब भी गूँजती हैं', 'branches are still sung') : two('शाखाएँ', 'branches')}`); };
   /** Where the four clusters sit: in a row on a wide screen, the great Samaveda below the rest on a phone. */

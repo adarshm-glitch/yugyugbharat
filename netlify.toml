@@ -22,6 +22,12 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
+# The tanpura of /dhara/: "Tanpura 10" by sankalp, Creative Commons 0, https://freesound.org/s/153262/
+[[redirects]]
+  from = "/dhvani/tanpura.mp3"
+  to = "https://cdn.freesound.org/previews/153/153262_1859932-hq.mp3"
+  status = 200
+
 # The pages were sorted into five eras in December 2026; old addresses lead to the new ones.
 [[redirects]]
   from = "/yug/*"

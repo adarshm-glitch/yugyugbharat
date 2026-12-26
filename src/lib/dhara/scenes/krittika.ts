@@ -1,7 +1,6 @@
 // The sky as evidence: the Shatapatha Brahmana says the Krittikas do not leave the east.
 // Slide through the centuries and see when that was so.
 import { awake, el, glide, later, plate, push, slide, still, two } from '../kit';
-import { sound } from '../sound';
 const rad = Math.PI / 180, LAT = 30, FIRST = -4500, STEP = 25, LAST = Math.ceil((2026 - FIRST) / STEP);
 /** Declination of Alcyone, the brightest Krittika, in degrees: its place in 2000 carried back by precession (IAU 2006) and its own motion. */
 export const height = (year: number) => {
@@ -15,7 +14,7 @@ const SEVEN = [[0, 0, 3.4], [-9, 5, 2.4], [8, 5, 2.2], [13, -2, 2], [10, -10, 2.
 
 export default (host: HTMLElement) => {
   const sky = el('div', { class: 'dawnsky' }), told = el('div', { class: 'card mid', 'aria-live': 'polite' });
-  let at = LAST, year = 2026, stop = () => {}, met = false;
+  let at = LAST, year = 2026, stop = () => {};
   const p = plate(sky, two('पूर्व दिशा में कृत्तिका का उदय', 'The Krittikas rising in the east'), (w) => Math.min(380, w * 0.82), () => paint(0));
   const paint = (t: number) => {
     const { g, w, h } = p; if (!w) return; const ground = h * 0.76, k = w / 72, mid = w / 2, off = rising(year), near = Math.max(0, 1 - Math.abs(off) / 1.6);
@@ -43,7 +42,7 @@ export default (host: HTMLElement) => {
     const off = rising(year), n = Math.round(Math.abs(off)), due = Math.abs(off) < 0.75, when = year < 0 ? two(`लगभग ${Math.round(-year / 10) * 10} ईसा पूर्व`, `about ${Math.round(-year / 10) * 10} BCE`) : year > 2000 ? two('आज', 'today') : two(`${Math.round(year)} ईस्वी`, `${Math.round(year)} CE`);
     told.replaceChildren(el('p', { class: 'where' }, when), el('h3', {}, due ? two('ठीक पूर्व', 'Due east') : off > 0 ? two(`पूर्व से ${n}° उत्तर`, `${n}° north of east`) : two(`पूर्व से ${n}° दक्षिण`, `${n}° south of east`)),
       el('p', {}, due ? two('यही आकाश शतपथ ब्राह्मण ने देखा: कृत्तिकाएँ पूर्व दिशा से नहीं हटतीं।', 'This is the sky the Shatapatha Brahmana saw: the Krittikas do not leave the east.') : two('कृत्तिकाएँ यहाँ से उगती हैं। समय खिसकाइए और उन्हें पूर्व में लाइए।', 'The Krittikas rise here. Slide time until they come up in the east.')));
-    if (due && !met) { sound.bell(0.4); sound.note(12, 0.3, 0.1); } met = due;
+    
   };
   const go = (i: number) => { stop(); at = i; year = i >= LAST ? 2026 : FIRST + i * STEP; if (still) paint(0); say(); };
   const bar = slide(two('शताब्दियाँ', 'The centuries'), LAST, LAST, go);

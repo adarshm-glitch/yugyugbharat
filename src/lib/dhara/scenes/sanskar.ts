@@ -1,6 +1,5 @@
 import { ASHRAMS, RITES } from '../../../data/dhara/lists';
 import { art, card, el, glide, push, say, slide, still, two } from '../kit';
-import { sound } from '../sound';
 /** One small drawing for each rite, on a field of 48. */
 const SIGNS = [
   'M24 41V21M24 27C15 27 11 21 11 13C20 13 24 18 24 27M24 23C33 23 37 17 37 9C28 9 24 14 24 23',
@@ -39,7 +38,7 @@ export default (host: HTMLElement) => {
     sign.setAttribute('d', SIGNS[at]!); if (!still) { sign.style.animation = 'none'; void sign.getBoundingClientRect(); sign.style.animation = ''; }
     stops.forEach((s, k) => s.classList.toggle('on', k <= at));
     told.replaceChildren(el('p', { class: 'where num' }, `${at + 1} / 16`, el('span', {}, say(r.when))), el('h3', {}, say(r.name)), el('p', {}, say(r.what)), at === n - 1 ? el('p', { class: 'line', lang: 'sa' }, 'वायुरनिलममृतमथेदं भस्मान्तं शरीरम्') : '', at === n - 1 ? el('p', { class: 'soft' }, two('प्राण अमर वायु में मिले, और यह शरीर भस्म में। (ईशोपनिषद् 17)', 'May the breath join the deathless wind, and this body end in ash. (Isha Upanishad 17)')) : '');
-    if (at === n - 1) sound.bell(0.22); else sound.note([0, 2, 4, 5, 7, 9, 11, 12, 14, 11, 12, 14, 12, 16, 19, 12][at]!);
+    
   };
   const bar = slide(two('जीवन का पथ', 'The path of life'), n - 1, 0, go);
   const back = push('‹', () => go(at - 1), 'sq'), on = push('›', () => go(at + 1), 'sq'); back.setAttribute('aria-label', two('पिछला', 'Previous')); on.setAttribute('aria-label', two('अगला', 'Next'));
