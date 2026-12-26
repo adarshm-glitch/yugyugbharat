@@ -14,21 +14,21 @@ const SIGNS = [
   'M18 29C13 24 13 8 25 8C35 8 37 18 32 24C28 29 29 36 23 37C20 37 18 35 18 32M20 21C20 15 29 14 28 20M24 41A2.5 2.5 0 1 0 24 46A2.5 2.5 0 0 0 24 41',
   'M24 5A6 6 0 1 0 24 17A6 6 0 0 0 24 5M12 43C12 28 16 21 24 21C32 21 36 28 36 43M31 22C28 30 20 37 13 38',
   'M8 11H40M8 11V33H40V11M13 17H35M13 22H35M13 27H27M12 38H36',
+  'M8 43L23 27M23 27L33 6C41 11 43 21 36 29L23 27ZM12 33L18 39',
   'M8 42V24L24 10L40 24V42M19 42V29H29V42M24 4V10',
-  'M24 43C16 40 14 32 19 26C20 30 22 30 22 26C22 19 26 16 24 8C33 14 38 24 33 34C31 39 28 42 24 43ZM8 43H40',
-  'M14 43V30M14 30C6 30 5 19 14 9C23 19 22 30 14 30M33 43V33M33 33C26 33 25 24 33 16C41 24 40 33 33 33M5 43H43',
-  'M31 5V44M12 26H23V38C23 42 12 42 12 38ZM13 26C13 18 22 18 22 26M31 10L37 7M31 16L37 13',
-  'M8 38L40 32M8 32L40 38M24 31C15 28 15 20 20 14C21 18 23 18 23 14C23 9 26 7 25 3C33 9 35 20 30 27C28 30 26 31 24 31Z',
+  'M18 31A12 12 0 1 0 18 7A12 12 0 0 0 18 31M30 31A12 12 0 1 0 30 7A12 12 0 0 0 30 31M6 41H6.1M12 41H12.1M18 41H18.1M24 41H24.1M30 41H30.1M36 41H36.1M42 41H42.1',
+  'M24 37C17 35 15 28 19 22C20 26 22 26 22 22C22 16 26 13 24 6C32 12 36 20 32 29C30 34 28 36 24 37ZM12 37H36L33 43H15Z',
+  'M10 34C5 32 5 25 10 18C15 25 15 32 10 34M24 34C18 31 18 22 24 12C30 22 30 31 24 34M38 34C33 32 33 25 38 18C43 25 43 32 38 34M10 45A4.5 4.5 0 1 0 10 36A4.5 4.5 0 0 0 10 45M19.5 36H28.5V45H19.5ZM32.5 37H43.5A5.5 7 0 0 1 32.5 37Z',
 ];
 export default (host: HTMLElement) => {
   const n = RITES.length, pic = art('svg', { viewBox: '0 0 360 262', class: 'path', role: 'group', 'aria-label': two('सोलह संस्कारों का पथ', 'The path of sixteen rites') });
   const seat = (i: number) => { const a = Math.PI * (1 - i / (n - 1)); return [180 + 160 * Math.cos(a), 206 - 172 * Math.sin(a)] as const; };
   const arc = (from: number, to: number) => `M${Array.from({ length: 40 }, (_, i) => seat(from + ((to - from) * i) / 39).map((v) => v.toFixed(1)).join(' ')).join('L')}`;
   pic.append(art('path', { class: 'ground', d: 'M0 206H360' }), art('path', { class: 'way', d: arc(0, n - 1) }));
-  ASHRAMS.forEach((a, i) => { const x = Math.max(9, a.from) - 0.42, y = a.to + 0.42; pic.append(art('path', { class: `ashram a${i}`, d: arc(x, y) })); });
+  ASHRAMS.forEach((a, i) => { const x = Math.max(9, a.from) - 0.42, y = Math.min(n - 1, a.to + 0.42); pic.append(art('path', { class: `ashram a${i}`, d: arc(x, y) })); });
   const gone = art('path', { class: 'gone' }), glow = art('circle', { r: 17, class: 'glow' }), sun = art('circle', { r: 9, class: 'sun' }), sign = art('path', { class: 'sign', transform: 'translate(144 88) scale(1.5)' });
   const stops = RITES.map((r, i) => { const [x, y] = seat(i); return art('g', { class: 'stop', role: 'button', tabindex: 0, 'aria-label': say(r.name), click: () => go(i), keydown: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(i); } } }, art('circle', { cx: x, cy: y, r: 13, class: 'touch' }), art('circle', { cx: x, cy: y, r: 3.6 })); });
-  const low = art('g', { class: 'key' }); const col = [two('4', '6'), two('96', '82'), two('186', '186'), two('276', '262')].map(Number); ASHRAMS.forEach((a, i) => low.append(art('rect', { x: col[i]!, y: 226, width: 10, height: 10, class: `ashram a${i}` }), art('text', { x: col[i]! + 14, y: 235.5 }, say(a.name))));
+  const low = art('g', { class: 'key' }); const col = [two('92', '82'), two('206', '186')].map(Number); ASHRAMS.forEach((a, i) => low.append(art('rect', { x: col[i]!, y: 226, width: 10, height: 10, class: `ashram a${i}` }), art('text', { x: col[i]! + 14, y: 235.5 }, say(a.name))));
   pic.append(gone, ...stops, glow, sun, sign, low);
   const told = card(); let at = -1, pos = 0, stop = () => {};
   const go = (i: number) => {
@@ -37,7 +37,7 @@ export default (host: HTMLElement) => {
     sign.setAttribute('d', SIGNS[at]!); if (!still) { sign.style.animation = 'none'; void sign.getBoundingClientRect(); sign.style.animation = ''; }
     stops.forEach((s, k) => s.classList.toggle('on', k <= at));
     told.replaceChildren(el('p', { class: 'where num' }, `${at + 1} / 16`, el('span', {}, say(r.when))), el('h3', {}, say(r.name)), el('p', {}, say(r.what)));
-    if (at === n - 1) sound.bell(0.35, 0, 311); else sound.note([0, 2, 4, 5, 7, 9, 11, 12, 14, 12, 14, 16, 19, 12, 7, 0][at]!);
+    if (at === n - 1) sound.bell(0.35); else sound.note([0, 2, 4, 5, 7, 9, 11, 12, 14, 12, 14, 12, 16, 19, 16, 12][at]!);
   };
   const bar = slide(two('जीवन का पथ', 'The path of life'), n - 1, 0, go);
   const back = push('‹', () => go(at - 1), 'sq'), on = push('›', () => go(at + 1), 'sq'); back.setAttribute('aria-label', two('पिछला', 'Previous')); on.setAttribute('aria-label', two('अगला', 'Next'));

@@ -161,6 +161,7 @@ export const sound = {
   on: false,
   listen: (f: (on: boolean) => void) => { heard.add(f); },
   start: async () => {
+    if (typeof AudioContext === 'undefined') return;
     if (!ctx) {
       const c = new AudioContext({ latencyHint: 'playback' });
       all = c.createGain(); const even = c.createDynamicsCompressor(); even.threshold.value = -14; even.ratio.value = 4;

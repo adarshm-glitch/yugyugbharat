@@ -11,6 +11,7 @@ A personal, unofficial project. It is not connected with the Government of India
 | `/` | Two doors: युग युग भारत (since 1950) and आज का भारत (now) |
 | `/yug/` | Nineteen stories in six chapters on one timeline |
 | `/before/` | पूर्वकथा: twenty figures from 1595 to 1950, in three layers going down (British Raj, Company Rule, Mughals and Marathas) |
+| `/dhara/` | सनातन धारा: the culture of Bharat from the Vedas to today, as one day in twelve chapters, with sound. Hindi and English only; other languages link to the nearer of the two |
 | `/topics/<topic>/` | Every line of one story, with its source, notes and all figures. Fourteen of them have an "इससे पहले" button that draws the older years |
 | `/today/` | What the country is building now: figures, capital, governance, construction, invention |
 | `/since/` | Enter a date and see how far the country has come since. The date never leaves the phone |
@@ -27,6 +28,8 @@ Hindi is at these addresses; every other language has the same pages under its c
 | `src/data/topics/*.json` | The figures from 1950, one file per story, one line per year |
 | `src/data/before/*.json` | The figures before 1950, one file per figure |
 | `src/data/play/eras.json` | The three layers, their big days, and the archives |
+| `src/data/dhara/`, `src/lib/dhara/`, `src/styles/dhara.css` | सनातन धारा: its texts and maps, its twelve scenes with the sound and the panchang, and its look |
+| `public/dhara/rigveda.json` | All 1,028 hymns with seer, deity, metre and first line, fetched only by the second chapter |
 | `src/lib/chapters.ts` | The six chapters and their colours |
 | `src/data/play/` | The big days, and the states at every census |
 | `public/data/today.json` | The dashboard's data, one row per line |
@@ -63,6 +66,17 @@ This happens every Sunday morning, Japan time. `docs/weekly.md` has the whole pr
 ## Adding a figure
 
 Open the topic's file and add a line to `points`: `[1951, "1950-51", 5.08]`. The first number places it on the timeline (a financial year sits at the year it ended), the text is the year as the source writes it, and the last number is the value. Update `sources` if the figure comes from somewhere new.
+
+## सनातन धारा
+
+The page keeps the traditional Vedic view, and says so at its opening.
+
+- The Vedas are without beginning and without author. Dates for the Vedas and Upanishads from outside the tradition are not used, and nothing is taken from the reform movements of the nineteenth century: the sixteen rites are those of the Vyasa Smriti, and the Brahmanas and Upanishads are Veda.
+- Every chapter in `src/data/dhara/chapters.ts` has `held`, what the tradition says, and `proof`, what a text, the sky or a count shows. A claim names its text and verse. A date in `places.ts` is the one that person's own tradition gives, and says whose it is where traditions differ.
+- `LEAVES` in `chapters.ts` holds the count of manuscripts; when a newer official figure comes, change it together with the dates in `proof` of the last chapter.
+- The sounds are made in the browser by `src/lib/dhara/sound.ts`; there are no recordings.
+- After changing any word of the page run `node tools/dhara-fonts.mjs <folder with a copy of google/fonts>`: the verse font holds only the letters that the page uses.
+- Text of the Rigveda from VedaWeb (University of Cologne), seers and metres from the Anukramani dataset of Mahesh and Bhattacharya, coasts and rivers from Natural Earth, letters Tiro Devanagari Sanskrit and Noto (SIL Open Font Licence).
 
 ## Figures before 1950
 

@@ -14,7 +14,7 @@ export const UNITS = [
   { name: b('दिव्य वर्ष', 'Divine year'), n: 360, s: 86400 * 365.25 * 360, like: b('360 मानव वर्ष', '360 human years') },
   { name: b('चतुर्युग', 'Chaturyuga'), n: 12000, s: 86400 * 365.25 * 4320000, like: b('सत्य, त्रेता, द्वापर और कलि', 'Satya, Treta, Dvapara and Kali') },
   { name: b('मन्वंतर', 'Manvantara'), n: 71, s: 86400 * 365.25 * 306720000, like: b('एक मनु का समय', 'the time of one Manu') },
-  { name: b('कल्प', 'Kalpa'), n: 14, s: 86400 * 365.25 * 4320000000, like: b('ब्रह्मा का एक दिन। शोध के अनुसार पृथ्वी की आयु: 454 करोड़ वर्ष', 'one day of Brahma. By research, the Earth is 4.54 billion years old') },
+  { name: b('कल्प', 'Kalpa'), n: 14, s: 86400 * 365.25 * 4320000000, like: b('ब्रह्मा का एक दिन। आज के विज्ञान में पृथ्वी की आयु 454 करोड़ वर्ष है', 'one day of Brahma. Today’s science puts the age of the Earth at 4,540 million years') },
 ];
 export const DAY = {
   weekday: [b('रविवार', 'Sunday'), b('सोमवार', 'Monday'), b('मंगलवार', 'Tuesday'), b('बुधवार', 'Wednesday'), b('गुरुवार', 'Thursday'), b('शुक्रवार', 'Friday'), b('शनिवार', 'Saturday')],
@@ -56,13 +56,14 @@ export const BRANCHES = [{ name: b('ऋग्वेद', 'Rigveda'), n: 21 }, { 
 type Leaf = { id: string; name: ReturnType<typeof b>; what: ReturnType<typeof b> };
 const leaf = (id: string, hi: string, en: string, whatHi: string, whatEn: string): Leaf => ({ id, name: b(hi, en), what: b(whatHi, whatEn) });
 export const TREE: Record<'veda' | 'layer' | 'anga' | 'upa' | 'darshan', Leaf[]> = {
-  veda: [leaf('rk', 'ऋग्वेद', 'Rigveda', 'स्तुति के मंत्र। सबसे प्राचीन।', 'Mantras of praise. The oldest.'), leaf('yajus', 'यजुर्वेद', 'Yajurveda', 'यज्ञ की विधि और उसके वाक्य।', 'The words and steps of the ritual.'), leaf('sama', 'सामवेद', 'Samaveda', 'गाए जाने वाले मंत्र। भारतीय संगीत का मूल यहीं माना जाता है।', 'Mantras to be sung. Indian music traces its root here.'), leaf('atharva', 'अथर्ववेद', 'Atharvaveda', 'गृह, स्वास्थ्य, भूमि और समाज के मंत्र।', 'Mantras for home, health, land and society.')],
-  layer: [leaf('brahmana', 'ब्राह्मण', 'Brahmanas', 'यज्ञ क्यों और कैसे: गद्य में व्याख्या।', 'Why and how of the ritual, explained in prose.'), leaf('aranyaka', 'आरण्यक', 'Aranyakas', 'वन में पढ़े जाने वाले ग्रंथ, कर्म से चिंतन की ओर।', 'Books for the forest, from ritual toward reflection.'), leaf('upanishad', 'उपनिषद', 'Upanishads', 'मैं कौन हूँ? ब्रह्म क्या है? परंपरा 108 गिनती है, प्राचीन लगभग तेरह हैं।', 'Who am I? What is Brahman? Tradition counts 108; about thirteen are ancient.')],
+  veda: [leaf('rk', 'ऋग्वेद', 'Rigveda', 'स्तुति के मंत्र: 10,552 ऋचाएँ।', 'Mantras of praise: 10,552 verses.'), leaf('yajus', 'यजुर्वेद', 'Yajurveda', 'यज्ञ की विधि और उसके वाक्य।', 'The words and steps of the ritual.'), leaf('sama', 'सामवेद', 'Samaveda', 'गाए जाने वाले मंत्र। भारतीय संगीत का मूल यहीं माना जाता है।', 'Mantras to be sung. Indian music traces its root here.'), leaf('atharva', 'अथर्ववेद', 'Atharvaveda', 'गृह, स्वास्थ्य, भूमि और समाज के मंत्र।', 'Mantras for home, health, land and society.')],
+  layer: [leaf('brahmana', 'ब्राह्मण', 'Brahmanas', 'यज्ञ क्यों और कैसे: गद्य में व्याख्या।', 'Why and how of the ritual, explained in prose.'), leaf('aranyaka', 'आरण्यक', 'Aranyakas', 'वन में पढ़े जाने वाले ग्रंथ, कर्म से चिंतन की ओर।', 'Books for the forest, from ritual toward reflection.'), leaf('upanishad', 'उपनिषद', 'Upanishads', 'मैं कौन हूँ? ब्रह्म क्या है? मुक्तिकोपनिषद में श्रीराम हनुमान को 108 उपनिषद गिनाते हैं।', 'Who am I? What is Brahman? In the Muktikopanishad, Rama names 108 of them to Hanuman.')],
   anga: [leaf('shiksha', 'शिक्षा', 'Shiksha', 'उच्चारण। वेद की नासिका।', 'Pronunciation. The nose of the Veda.'), leaf('kalpa', 'कल्प', 'Kalpa', 'विधि और वेदी की नाप। वेद के हाथ।', 'Ritual and the measuring of altars. The hands of the Veda.'), leaf('vyakarana', 'व्याकरण', 'Vyakarana', 'पाणिनि की अष्टाध्यायी। वेद का मुख।', 'Panini’s Ashtadhyayi. The mouth of the Veda.'), leaf('nirukta', 'निरुक्त', 'Nirukta', 'शब्दों का मूल: यास्क। वेद के कान।', 'Where words come from: Yaska. The ears of the Veda.'), leaf('chhanda', 'छंद', 'Chhanda', 'मात्रा और लय: पिंगल। वेद के चरण।', 'Metre and rhythm: Pingala. The feet of the Veda.'), leaf('jyotisha', 'ज्योतिष', 'Jyotisha', 'यज्ञ का समय: लगध। वेद के नेत्र।', 'The timing of rites: Lagadha. The eyes of the Veda.')],
   upa: [leaf('ayur', 'आयुर्वेद', 'Ayurveda', 'जीवन का विज्ञान: चरक और सुश्रुत।', 'The science of life: Charaka and Sushruta.'), leaf('dhanur', 'धनुर्वेद', 'Dhanurveda', 'शस्त्र और युद्ध की विद्या।', 'The art of arms and war.'), leaf('gandharva', 'गांधर्ववेद', 'Gandharvaveda', 'संगीत, नृत्य और नाट्य: भरत मुनि।', 'Music, dance and drama: Bharata Muni.'), leaf('sthapatya', 'स्थापत्यवेद', 'Sthapatyaveda', 'भवन, मंदिर और नगर। कुछ सूचियों में यहाँ अर्थशास्त्र है।', 'Buildings, temples and towns. Some lists have Arthashastra here.')],
   darshan: [leaf('nyaya', 'न्याय', 'Nyaya', 'तर्क और प्रमाण: गौतम।', 'Logic and proof: Gautama.'), leaf('vaisheshika', 'वैशेषिक', 'Vaisheshika', 'पदार्थ और परमाणु: कणाद।', 'Matter and atoms: Kanada.'), leaf('sankhya', 'सांख्य', 'Sankhya', 'पुरुष और प्रकृति: कपिल।', 'Spirit and nature: Kapila.'), leaf('yoga', 'योग', 'Yoga', 'चित्त की वृत्तियों का निरोध: पतंजलि।', 'Stilling the movements of the mind: Patanjali.'), leaf('mimamsa', 'मीमांसा', 'Mimamsa', 'वैदिक वाक्य का अर्थ और धर्म: जैमिनि।', 'What Vedic sentences mean, and duty: Jaimini.'), leaf('vedanta', 'वेदांत', 'Vedanta', 'ब्रह्म की जिज्ञासा: बादरायण।', 'The inquiry into Brahman: Badarayana.')],
 };
 // ---------- 6 संस्कार ----------
+// The sixteen of Vyasa Smriti 1.13-15, in its order; the times are those of the Paraskara Grihyasutra.
 const rite = (hi: string, en: string, whenHi: string, whenEn: string, whatHi: string, whatEn: string, age: number) => ({ name: b(hi, en), when: b(whenHi, whenEn), what: b(whatHi, whatEn), age });
 export const RITES = [
   rite('गर्भाधान', 'Garbhadhana', 'जन्म से पहले', 'before birth', 'माता-पिता संतान का संकल्प लेते हैं।', 'The parents resolve to have a child.', 0),
@@ -76,13 +77,13 @@ export const RITES = [
   rite('कर्णवेध', 'Karnavedha', 'तीसरा अथवा पाँचवाँ वर्ष', 'third or fifth year', 'कान छेदे जाते हैं।', 'The ears are pierced.', 3),
   rite('उपनयन', 'Upanayana', 'लगभग आठवाँ वर्ष', 'around the eighth year', 'गुरु के पास जाना: यज्ञोपवीत और गायत्री।', 'Going to the teacher: the sacred thread and the Gayatri.', 8),
   rite('वेदारंभ', 'Vedarambha', 'उपनयन के साथ अथवा पश्चात', 'with or after Upanayana', 'अध्ययन का आरंभ।', 'Study begins.', 9),
-  rite('समावर्तन', 'Samavartana', 'लगभग 24 वर्ष', 'about 24', 'शिक्षा पूरी, स्नान और घर की ओर।', 'Studies done, a bath, and the road home.', 24),
+  rite('केशांत', 'Keshanta', 'सोलहवाँ वर्ष', 'sixteenth year', 'दाढ़ी का पहला क्षौर, और गुरु को गौ का दान।', 'The first shave, and the gift of a cow to the teacher.', 16),
+  rite('समावर्तन', 'Samavartana', 'लगभग 24 वर्ष', 'about 24', 'विद्या पूरी, स्नान और घर की ओर।', 'Studies done, a bath, and the road home.', 24),
   rite('विवाह', 'Vivaha', 'लगभग 25 वर्ष', 'about 25', 'अग्नि के सामने सात पग साथ।', 'Seven steps together before the fire.', 25),
-  rite('वानप्रस्थ', 'Vanaprastha', 'लगभग 50 वर्ष', 'about 50', 'दायित्व संतान को सौंपकर वन की ओर।', 'Duties handed to the children, a turn toward the forest.', 50),
-  rite('संन्यास', 'Sannyasa', 'लगभग 75 वर्ष', 'about 75', 'सब कुछ का त्याग।', 'Everything given up.', 75),
-  rite('अंत्येष्टि', 'Antyeshti', 'देह के अंत पर', 'when the body ends', 'अंतिम यज्ञ, जिसमें आहुति स्वयं देह है।', 'The last sacrifice, where the offering is the body itself.', 100),
+  rite('विवाहाग्नि', 'Vivahagni', 'विवाह के पश्चात', 'after the wedding', 'विवाह की अग्नि घर लाई जाती है और जीवन भर जलती है।', 'The wedding fire is brought home and kept alight for life.', 25),
+  rite('त्रेताग्नि', 'Tretagni', 'गृहस्थ जीवन में', 'in the householder’s years', 'तीन वैदिक अग्नियों की स्थापना: गार्हपत्य, आहवनीय और दक्षिणाग्नि।', 'The three Vedic fires are set up: Garhapatya, Ahavaniya and Dakshinagni.', 30),
 ];
-export const ASHRAMS = [{ name: b('ब्रह्मचर्य', 'Student'), from: 9, to: 11 }, { name: b('गृहस्थ', 'Householder'), from: 12, to: 12 }, { name: b('वानप्रस्थ', 'Forest'), from: 13, to: 13 }, { name: b('संन्यास', 'Renouncer'), from: 14, to: 14 }];
+export const ASHRAMS = [{ name: b('ब्रह्मचर्य', 'Student'), from: 9, to: 12 }, { name: b('गृहस्थ', 'Householder'), from: 13, to: 15 }];
 // ---------- 7 ऋतु ----------
 const feast = (hi: string, en: string, dayHi: string, dayEn: string, also: [string, string, string, string][] = []) => ({ name: b(hi, en), day: b(dayHi, dayEn), also: also.map(([a, c, d, e]) => ({ name: b(a, c), where: b(d, e) })) });
 export const VEDIC = [b('मधु', 'Madhu'), b('माधव', 'Madhava'), b('शुक्र', 'Shukra'), b('शुचि', 'Shuchi'), b('नभस्', 'Nabhas'), b('नभस्य', 'Nabhasya'), b('इष', 'Isha'), b('ऊर्ज', 'Urja'), b('सहस्', 'Sahas'), b('सहस्य', 'Sahasya'), b('तपस्', 'Tapas'), b('तपस्य', 'Tapasya')];

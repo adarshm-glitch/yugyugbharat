@@ -2,6 +2,7 @@ import { DAY, UNITS } from '../../../data/dhara/lists';
 import { awake, choose, count, el, glide, plate, push, say, slide, still, two } from '../kit';
 import { julian, panchang, sunrise } from '../panchang';
 import { sound } from '../sound';
+import krittika from './krittika';
 
 const length = (s: number) => {
   const year = 86400 * 365.25, n = (v: number, d = 0) => count(+v.toFixed(d));
@@ -16,9 +17,9 @@ const length = (s: number) => {
 };
 
 export default (host: HTMLElement) => {
-  const wheelSide = el('div', { class: 'side' }), daySide = el('div', { class: 'side', hidden: true });
-  const tabs = choose(two('क्या देखें', 'What to see'), [two('निमेष से कल्प', 'Blink to aeon'), two('मेरा दिन', 'My day')], (i) => { wheelSide.hidden = i > 0; daySide.hidden = i < 1; sound.note(i * 7); });
-  host.append(tabs.row, wheelSide, daySide);
+  const wheelSide = el('div', { class: 'side' }), daySide = el('div', { class: 'side', hidden: true }), skySide = el('div', { class: 'side whole', hidden: true }); let sky3 = false;
+  const tabs = choose(two('क्या देखें', 'What to see'), [two('निमेष से कल्प', 'Blink to aeon'), two('मेरा दिन', 'My day'), two('वेद का आकाश', 'The Vedic sky')], (i) => { [wheelSide, daySide, skySide].forEach((s, k) => { s.hidden = k !== i; }); if (i === 2 && !sky3) { sky3 = true; krittika(skySide); } sound.note([0, 7, 12][i]!); });
+  host.append(tabs.row, wheelSide, daySide, skySide);
 
   // ---- wheels within wheels
   const stage = el('div', { class: 'round' }), said = el('div', { class: 'card mid', 'aria-live': 'polite' });
@@ -93,7 +94,7 @@ export default (host: HTMLElement) => {
     const limb = (a: string, v: string) => el('div', {}, el('dt', {}, a), el('dd', {}, v));
     told.replaceChildren(
       el('h3', {}, `${day.extra ? two('अधिक ', 'Adhika ') : ''}${say(DAY.month[day.monthNorth]!)} ${half} ${say(name)}`),
-      el('p', {}, `${say(DAY.season[day.season]!)}. ${two('विक्रम संवत्', 'Vikram Samvat')} ${day.vikram}, ${two('शक संवत्', 'Shaka')} ${day.shaka}, ${two(`${say(DAY.samvatsara[day.samvatsara]!)} संवत्सर`, `the year ${say(DAY.samvatsara[day.samvatsara]!)}`)}`),
+      el('p', {}, `${say(DAY.season[day.season]!)}. ${two('विक्रम संवत्', 'Vikram Samvat')} ${day.vikram}, ${two('शक संवत्', 'Shaka')} ${day.shaka}, ${two('गत कलि', 'Kali years gone')} ${day.vikram + 3044}, ${two(`${say(DAY.samvatsara[day.samvatsara]!)} संवत्सर`, `the year ${say(DAY.samvatsara[day.samvatsara]!)}`)}`),
       el('dl', { class: 'limbs' }, limb(two('वार', 'Vara'), say(DAY.weekday[day.weekday]!)), limb(two('तिथि', 'Tithi'), say(name)), limb(two('नक्षत्र', 'Nakshatra'), say(DAY.nakshatra[day.nakshatra]!)), limb(two('योग', 'Yoga'), say(DAY.yoga[day.yoga]!)), limb(two('करण', 'Karana'), say(DAY.karana[day.karana]!))),
       iso === '1949-11-26' ? el('p', {}, two('संविधान की उद्देशिका में यही मिति लिखी है: मार्गशीर्ष शुक्ला सप्तमी, संवत् 2006 विक्रमी।', 'The Hindi preamble of the Constitution gives this very date: Margashirsha Shukla Saptami, Samvat 2006.')) : '',
       el('p', { class: 'soft' }, two(`उज्जैन के सूर्योदय (${rise}) पर।${!bright && !day.extra ? ` दक्षिण और पश्चिम भारत में मास ${say(DAY.month[day.month]!)} कहलाता है।` : ''}`, `At sunrise in Ujjain (${rise}).${!bright && !day.extra ? ` In the south and west the month is called ${say(DAY.month[day.month]!)}.` : ''}`)),
