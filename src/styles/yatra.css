@@ -11,7 +11,8 @@
 .yatra .chapter > header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem 1rem; align-items: start; }
 .hear { font: 600 0.9375rem/1.2 var(--text); display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; padding: 0.3rem 0.85rem; margin-top: 0.35rem; border: 0; border-radius: 3px; background: var(--clay); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--edge); cursor: pointer; white-space: nowrap; }
 .hear .icon { width: 1.15rem; height: 1.15rem; }
-.hear[aria-pressed='true'] { background: var(--hot); color: var(--lit-ink); }
+.hear { position: relative; overflow: hidden; } .hear::after { content: ''; position: absolute; left: 0; bottom: 0; height: 4px; width: var(--heard, 0%); background: currentColor; }
+.hear[aria-pressed='true'] { background: var(--hot); color: var(--lit-ink); } .hear.coming { animation: coming 1s ease-in-out infinite alternate; }
 
 /* ---- maps */
 .yatra .atlas .river:not(.saraswati) { stroke-width: calc(1px * var(--w, 1)); }

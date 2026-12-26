@@ -40,7 +40,7 @@ Hindi is at these addresses; every other language has the same pages under its c
 | `src/lib/eras.ts`, `src/lib/stamps.ts` | The five eras with their addresses, and the drawing that stands for each |
 | `src/data/prachin/`, `src/lib/prachin/`, `src/styles/prachin.css` | प्राचीन भारत: its texts, its scenes and its look |
 | `src/data/yatra/`, `src/lib/yatra/`, `src/styles/yatra.css` | The story pages: their texts and sources, their scenes (one file per chapter in `scenes/`), their look. `Walk.astro` draws every one of them |
-| `src/lib/voice.ts` | सुनिए: a chapter read aloud by the phone's own voice |
+| `src/audio/vani/`, `src/lib/vani.ts`, `src/lib/voice.ts` | सुनिए: the presenter's own recording of a chapter. `tools/vani/hi.txt` is what he reads |
 | `src/pages/data/khoj.json.ts`, `src/lib/khoj.ts` | The index of the search, made at every build, and the search itself |
 | `src/data/dhara/`, `src/lib/dhara/`, `src/styles/dhara.css`, `src/audio/` | सनातन धारा: its texts and maps, its twelve scenes with the sound and the panchang, its look, and its recorded notes |
 | `public/dhara/rigveda.json` | All 1,028 hymns with seer, deity, metre and first line, fetched only by the second chapter |
@@ -115,7 +115,7 @@ A point on the map is the seat of a kingdom, never its borders. One line in `raj
 - `/prachin/itihas/` gives no outside date for the two epics. `/madhya/shaurya/` shows those who defended and those who rebuilt; it names what was broken and by whom in one plain line and says nothing about any community.
 - `/kal/` holds only targets that the Government of India has announced (`src/data/yatra/kal.ts`), and `/nagar/<city>/` a city's works. Their figures of today come from `public/data/today.json` at every build (`src/lib/yatra/live.ts`), so the Sunday refresh renews them. A new city is one entry in `src/pages/[...lang]/nagar/[city].astro` and one data file.
 - Letters, patterns, maps and pictures there are our own drawings, never photographs of the things themselves.
-- The voice of सुनिए belongs to the visitor's phone and is not used on सनातन धारा, where nothing that sounds is made by a computer. It goes through `sound.alone`, so it ends every other sound and they end it.
+- No computer speaks on this site. सुनिए plays Adarsh's own recordings, and a chapter that he has not recorded yet has no button. `python3 tools/vani.py <page> <recording>` cuts one recording of a page into its chapters at the pauses, evens the level and puts them in `src/audio/vani/hi/<page>/`; `tools/vani/hi.txt` gives the order. English pages play the Hindi recording until there is one in `src/audio/vani/en/`. It goes through `sound.alone`, so it ends every other sound and they end it.
 - New icons are named in the data and collected by `node tools/signs.mjs <folder of lucide's icons>`; our own are in `src/lib/yatra/own.json`. The old scripts of "एक ब्राह्मी" are drawn from fonts by `tools/lipi.py`.
 - After changing a text run `tools/dhara-fonts.mjs`; after changing a title run `tools/name.mjs`.
 

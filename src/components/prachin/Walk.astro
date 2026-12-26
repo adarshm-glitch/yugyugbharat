@@ -5,6 +5,7 @@ import Page from '../../layouts/Page.astro';
 import type { Chapter } from '../../data/prachin/chapter';
 import { DHARA, dharaFonts } from '../../lib/dhara/page';
 import { speaker, to, type Both, type Lang } from '../../lib/i18n';
+import { vani } from '../../lib/vani';
 import '../../styles/dhara.css';
 import '../../styles/prachin.css';
 import '../../styles/yatra.css';
@@ -12,6 +13,7 @@ interface Props { lang: Lang; path: string; picture: string; name: Both; line: B
 const { lang, path, picture, name, line, description, chapters, onward, live } = Astro.props;
 const say = speaker(lang);
 const two = (hi: string, en: string) => say({ hi, en });
+const heard = Object.fromEntries(chapters.map((c) => [c.id, vani(lang, path, c.id)]));
 ---
 <Page lang={lang} path={path} title={say(name)} description={say(description)} picture={picture} langs={DHARA}>
   <style is:inline set:html={dharaFonts}></style>
@@ -25,7 +27,7 @@ const two = (hi: string, en: string) => say({ hi, en });
     </section>
     {chapters.map((c) => (
       <section class={`chapter ${c.ground}`} id={c.id} aria-labelledby={`${c.id}-h`}>
-        <header><div><h2 id={`${c.id}-h`}>{say(c.name)}</h2><p>{say(c.line)}</p></div><button type="button" class="hear" data-voice hidden aria-pressed="false"><Icon name="voice" /><span>{two('सुनिए', 'Listen')}</span></button></header>
+        <header><div><h2 id={`${c.id}-h`}>{say(c.name)}</h2><p>{say(c.line)}</p></div>{heard[c.id] && <button type="button" class="hear" data-voice={heard[c.id]!.url} aria-pressed="false"><Icon name="voice" /><span>{heard[c.id]!.hindi ? 'Listen in Hindi' : two('सुनिए', 'Listen')}</span></button>}</header>
         <div class="stage"><noscript>{two('यह चित्र JavaScript से चलता है।', 'This picture needs JavaScript.')}</noscript></div>
         <footer>
           <blockquote><p class="mantra" lang={c.verse.lang ?? 'sa'}>{c.verse.text.replaceAll(' ।', '\u00a0।')}</p><p>{say(c.verse.means)}</p><cite>{say(c.verse.from)}</cite></blockquote>
