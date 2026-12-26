@@ -7,7 +7,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const tr = speaker(lang);
 const w = words(lang).rajya;
-const START = 1010, FROM = 600, TO = 1750;
+const START = 1010, FROM = 600, TO = 1850;
 const at = ([lon, lat]: number[]) => [+((lon! - 67) * 11.4).toFixed(1), +((37.4 - lat!) * 12.3).toFixed(1)] as const;
 const alive = (x: { from: number; to: number }) => x.from <= START && x.to >= START;
 const first = 'chola';

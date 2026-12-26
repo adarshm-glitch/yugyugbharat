@@ -1,0 +1,13 @@
+---
+import Walk from '../../../components/prachin/Walk.astro';
+import { CHAPTERS } from '../../../data/yatra/sangram';
+import { b } from '../../../data/prachin/chapter';
+import { DHARA } from '../../../lib/dhara/page';
+import { to, type Lang } from '../../../lib/i18n';
+export const getStaticPaths = () => DHARA.map((lang) => ({ params: { lang: lang === 'hi' ? undefined : lang }, props: { lang } }));
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Walk lang={lang} path="/british/sangram/" picture="british" chapters={CHAPTERS} name={b('स्वाधीनता संग्राम', 'The Fight for Freedom')} line={b('दो सौ वर्ष, जिनमें कोई पीढ़ी चुप नहीं बैठी', 'Two hundred years, and no generation sat still')}
+  description={b('1763 के संन्यासी विद्रोह से 1857, क्रांतिकारियों, दांडी यात्रा और नेताजी की सेना तक: स्वाधीनता संग्राम मानचित्र पर।', 'From the Sannyasi rising of 1763 to 1857, the revolutionaries, the march to Dandi and Netaji’s army: the fight for freedom on the map.')}
+  onward={[{ name: b('राष्ट्र का जन्म', 'The Birth of a Nation'), href: to(lang, '/adhunik/nirman/') }, { name: b('ब्रिटिश भारत के अंक', 'British Bharat in figures'), href: to(lang, '/british/') }]} />

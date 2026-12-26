@@ -1,0 +1,14 @@
+---
+import Walk from '../../components/prachin/Walk.astro';
+import { CHAPTERS } from '../../data/yatra/kal';
+import { b } from '../../data/prachin/chapter';
+import { DHARA } from '../../lib/dhara/page';
+import { to, type Lang } from '../../lib/i18n';
+import { LIVE } from '../../lib/yatra/live';
+export const getStaticPaths = () => DHARA.map((lang) => ({ params: { lang: lang === 'hi' ? undefined : lang }, props: { lang } }));
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Walk lang={lang} path="/kal/" picture="home" live={LIVE} chapters={CHAPTERS} name={b('कल का भारत', 'Kal Ka Bharat')} line={b('2047 में स्वतंत्रता के सौ वर्ष: क्या संकल्प है और कहाँ तक पहुँचे', 'In 2047 freedom turns a hundred: what has been promised, and how far we are')}
+  description={b('गगनयान, बुलेट ट्रेन, स्वच्छ बिजली, अंतरिक्ष स्टेशन, चंद्रमा और 2047: भारत शासन के घोषित लक्ष्य, और प्रत्येक की अब तक की प्रगति।', 'Gaganyaan, the bullet train, clean power, a space station, the Moon and 2047: the targets India has announced, and how far each has come.')}
+  onward={[{ name: b('आज का भारत', 'Aaj Ka Bharat'), href: to(lang, '/today/') }, { name: b('एक सूत्र, पाँच युग', 'One Thread, Five Eras'), href: to(lang, '/sutra/') }]} />

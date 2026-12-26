@@ -8,21 +8,26 @@ A personal, unofficial project. It is not connected with the Government of India
 
 | Address | What it shows |
 |---|---|
-| `/` | The name, and a door to each of the five eras. Nothing else: no figures and no charts |
-| `/prachin/` | प्राचीन भारत: सिंधु-सरस्वती सभ्यता, वैदिक सभ्यता (धर्म and राजधर्म) and उत्तर-वैदिक काल. Hindi and English only; other languages link to the nearer of the two |
+| `/` | The name, and a door to each of the five eras. Hindi and English also have a sixth door, कल का भारत, and four ways across all the eras. No figures and no charts |
+| `/prachin/` | प्राचीन भारत: सिंधु-सरस्वती सभ्यता, वैदिक सभ्यता (धर्म, राजधर्म and इतिहास), उत्तर-वैदिक काल, and विद्या और विज्ञान. Hindi and English only; other languages link to the nearer of the two |
 | `/prachin/sindhu/`, `/prachin/rajdharma/`, `/prachin/uttar/` | Seventeen chapters, each with a scene to touch, what the texts hold, the evidence and the sources |
 | `/dhara/` | सनातन धारा, the Dharma of the Vedic part: from the Vedas to today, as one day in twelve chapters, with sound. Hindi and English only |
-| `/madhya/` | मध्यकालीन भारत, 650 to 1757: which kingdoms stood in which year, and the accounts of Akbar's time |
+| `/madhya/` | मध्यकालीन भारत, 650 to 1850: which kingdoms stood in which year, and the accounts of Akbar's time |
 | `/british/` | ब्रिटिश भारत, 1757 to 1947: the Raj and the Company in figures, and the archives |
 | `/adhunik/` | आधुनिक भारत, from 1950: nineteen stories in six chapters on one timeline |
 | `/today/` | आज का भारत: what the country is building now |
+| `/prachin/itihas/`, `/prachin/vidya/`, `/madhya/shaurya/`, `/british/sangram/`, `/adhunik/nirman/`, `/adhunik/veer/` | The stories of the eras: Ramayana and Mahabharata; learning and science; valour and rebuilding; the fight for freedom; the birth of the nation; the five wars and the twenty-one Param Vir Chakras |
+| `/samay/` | One map and one slider from 3300 BCE to today, with the world of the same year below it |
+| `/sutra/`, `/kala/`, `/nagar/prayagraj/` | One thing through five eras and one day in each; art and language; a city through the ages |
+| `/kal/` | कल का भारत: the targets that the Government of India itself has announced up to 2047, and how far each has come |
+| `/khoj/` | Search over the whole site. The index is fetched when someone searches, and what is typed never leaves the phone |
 | `/topics/<topic>/` | Every line of one story, with its source, notes and all figures. Fourteen of them have an "इससे पहले" button that draws the older years |
 | `/since/` | Enter a date and see how far the country has come since. The date never leaves the phone |
 | `/states/` | The states at every census as a race: population from 1901, literacy from 1951 |
 | `/guess/` | Seven questions made from the site's own figures |
 | `/sources/` | Where each figure comes from, the years it covers, and downloads |
 
-Hindi is at these addresses; every other language has the same pages under its code: `/en/`, `/ta/`, `/bn/`. The old addresses `/yug/` and `/before/` lead to `/adhunik/` and `/british/` (`netlify.toml`).
+Hindi is at these addresses; every other language has the same pages under its code: `/en/`, `/ta/`, `/bn/`. The stories, `/kal/`, `/samay/`, `/sutra/`, `/kala/`, `/nagar/` and `/khoj/` are in Hindi and English only, and the other languages do not link to them. The old addresses `/yug/` and `/before/` lead to `/adhunik/` and `/british/` (`netlify.toml`).
 
 ## Where things are
 
@@ -34,6 +39,9 @@ Hindi is at these addresses; every other language has the same pages under its c
 | `src/data/play/rajya.json` | The kingdoms of मध्यकालीन भारत: years, seat, one line in Hindi and English |
 | `src/lib/eras.ts`, `src/lib/stamps.ts` | The five eras with their addresses, and the drawing that stands for each |
 | `src/data/prachin/`, `src/lib/prachin/`, `src/styles/prachin.css` | प्राचीन भारत: its texts, its scenes and its look |
+| `src/data/yatra/`, `src/lib/yatra/`, `src/styles/yatra.css` | The story pages: their texts and sources, their scenes (one file per chapter in `scenes/`), their look. `Walk.astro` draws every one of them |
+| `src/lib/voice.ts` | सुनिए: a chapter read aloud by the phone's own voice |
+| `src/pages/data/khoj.json.ts`, `src/lib/khoj.ts` | The index of the search, made at every build, and the search itself |
 | `src/data/dhara/`, `src/lib/dhara/`, `src/styles/dhara.css`, `src/audio/` | सनातन धारा: its texts and maps, its twelve scenes with the sound and the panchang, its look, and its recorded notes |
 | `public/dhara/rigveda.json` | All 1,028 hymns with seer, deity, metre and first line, fetched only by the second chapter |
 | `src/lib/chapters.ts` | The six chapters and their colours |
@@ -99,6 +107,17 @@ The page keeps the traditional Vedic view, and says so at its opening.
 ## मध्यकालीन भारत
 
 A point on the map is the seat of a kingdom, never its borders. One line in `rajya.json` is one kingdom; every kingdom, whoever ruled it, gets the same plain treatment: what it built, defended or was.
+
+## The story pages
+
+- A page is one file in `src/data/yatra/` with its chapters, and one scene per chapter in `src/lib/yatra/scenes/` named after the chapter's id. `src/lib/yatra/kit.ts` has the shared pieces: a walk on the map, a map with years, a ring, a board.
+- Every chapter has a verse or a line with its source, a sentence on what is held and one on how it is known, and links. Verses of the Ramayana, the Mahabharata, the Gita and the Upanishads were checked word for word against the Digital Corpus of Sanskrit.
+- `/prachin/itihas/` gives no outside date for the two epics. `/madhya/shaurya/` shows those who defended and those who rebuilt; it names what was broken and by whom in one plain line and says nothing about any community.
+- `/kal/` holds only targets that the Government of India has announced (`src/data/yatra/kal.ts`), and `/nagar/<city>/` a city's works. Their figures of today come from `public/data/today.json` at every build (`src/lib/yatra/live.ts`), so the Sunday refresh renews them. A new city is one entry in `src/pages/[...lang]/nagar/[city].astro` and one data file.
+- Letters, patterns, maps and pictures there are our own drawings, never photographs of the things themselves.
+- The voice of सुनिए belongs to the visitor's phone and is not used on सनातन धारा, where nothing that sounds is made by a computer. It goes through `sound.alone`, so it ends every other sound and they end it.
+- New icons are named in the data and collected by `node tools/signs.mjs <folder of lucide's icons>`; our own are in `src/lib/yatra/own.json`. The old scripts of "एक ब्राह्मी" are drawn from fonts by `tools/lipi.py`.
+- After changing a text run `tools/dhara-fonts.mjs`; after changing a title run `tools/name.mjs`.
 
 ## Figures before 1950
 

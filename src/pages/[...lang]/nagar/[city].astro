@@ -1,0 +1,16 @@
+---
+// One city through all the ages. A new city is one more line in CITIES, with a file of its own in src/data/yatra/.
+import Walk from '../../../components/prachin/Walk.astro';
+import * as prayag from '../../../data/yatra/prayag';
+import { b } from '../../../data/prachin/chapter';
+import { DHARA } from '../../../lib/dhara/page';
+import { to, type Lang } from '../../../lib/i18n';
+import { works } from '../../../lib/yatra/live';
+const CITIES = { prayagraj: { chapters: prayag.CHAPTERS, place: 'प्रयागराज', name: b('प्रयागराज', 'Prayagraj'), line: b('तीर्थराज की यात्रा: प्रजापति के यज्ञ से एक्सप्रेसवे तक', 'The journey of the king of tirthas, from the sacrifice of Prajapati to the expressway'), description: b('प्रयागराज युगों में: संगम, समुद्रगुप्त की प्रशस्ति, हर्ष का दान, अकबर का दुर्ग, चंद्रशेखर आज़ाद, कुंभ का आकाश और आज बन रहे मार्ग।', 'Prayagraj through the ages: the Sangam, the praise of Samudragupta, the gifts of Harsha, Akbar’s fort, Chandrashekhar Azad, the sky of the Kumbh, and the roads being built today.') } } as const;
+type City = keyof typeof CITIES;
+export const getStaticPaths = () => (['prayagraj'] as const).flatMap((city) => DHARA.map((lang) => ({ params: { city, lang: lang === 'hi' ? undefined : lang }, props: { lang, city } })));
+interface Props { lang: Lang; city: City }
+const { lang, city } = Astro.props, c = CITIES[city];
+---
+<Walk lang={lang} path={`/nagar/${city}/`} picture="home" live={{ works: works(c.place) }} chapters={c.chapters} name={c.name} line={c.line} description={c.description}
+  onward={[{ name: b('एक सूत्र, पाँच युग', 'One Thread, Five Eras'), href: to(lang, '/sutra/') }, { name: b('आज का भारत', 'Aaj Ka Bharat'), href: to(lang, '/today/') }]} />

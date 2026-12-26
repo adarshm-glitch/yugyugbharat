@@ -1,0 +1,13 @@
+---
+import Walk from '../../../components/prachin/Walk.astro';
+import { CHAPTERS } from '../../../data/yatra/itihas';
+import { b } from '../../../data/prachin/chapter';
+import { DHARA } from '../../../lib/dhara/page';
+import { to, type Lang } from '../../../lib/i18n';
+export const getStaticPaths = () => DHARA.map((lang) => ({ params: { lang: lang === 'hi' ? undefined : lang }, props: { lang } }));
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Walk lang={lang} path="/prachin/itihas/" picture="prachin" chapters={CHAPTERS} name={b('रामायण और महाभारत', 'Ramayana and Mahabharata')} line={b('इतिहास का अर्थ है: ऐसा ही हुआ था', 'Itihasa means: so indeed it was')}
+  description={b('राम का अयोध्या से लंका तक का पथ, सात कांड, कुरुक्षेत्र में आए राज्य, गीता के अठारह अध्याय और महाभारत के बढ़ने की कथा।', 'The path of Rama from Ayodhya to Lanka, the seven books, the kingdoms at Kurukshetra, the eighteen chapters of the Gita, and how the Mahabharata grew.')}
+  onward={[{ name: b('वैदिक सभ्यता: धर्म', 'Vedic Civilisation: Dharma'), href: to(lang, '/dhara/') }, { name: b('विद्या और विज्ञान', 'Learning and Science'), href: to(lang, '/prachin/vidya/') }]} />

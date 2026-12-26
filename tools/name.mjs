@@ -47,7 +47,7 @@ for (const l of files) {
   if (script in LINE) bar = LINE[script];
   // The widest single word among the names of the eras, in letter heights: tools and pages set the size by it.
   const wide = (text) => Math.max(...text.split(' ').map((word) => { const b = new hb.Buffer(); b.addText(word); b.guessSegmentProperties(); hb.shape(font, b); return b.getGlyphPositions().reduce((sum, q) => sum + q.xAdvance, 0) / em; }));
-  names[l.code] = { bar, eras: +Math.max(...Object.values(words.eras).map((e) => wide(say(l, e.name)))).toFixed(2), words: drawn };
+  names[l.code] = { bar, eras: +Math.max(...Object.values(words.eras).map((e) => wide(say(l, e.name)))).toFixed(2), words: drawn, ...(['hi', 'en'].includes(l.code) && { wide: Object.fromEntries(extra.map((x) => [x[l.code], +wide(x[l.code]).toFixed(2)])) }) };
   console.log(l.code, drawn.map((w) => `${w.right - w.left}×${w.bottom - w.top}`).join(' '), 'line', bar, `${Math.round(JSON.stringify(drawn).length / 1024)} KB`);
 }
 fs.writeFileSync(`${out}/names.json`, `${JSON.stringify(names)}\n`);

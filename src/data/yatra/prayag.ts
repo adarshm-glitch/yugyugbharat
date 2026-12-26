@@ -1,0 +1,45 @@
+// A city through the ages. The first is Prayagraj; another city is one more file like this one and one more line in CITIES.
+import { b, src, WHY, wiki, type Chapter } from '../prachin/chapter';
+const up = wiki('प्रयागराज', 'Prayagraj', 'Prayagraj');
+export const CHAPTERS: Chapter[] = [
+  { id: 'sangam', ground: 'sagar', name: b('संगम, युग-युग में', 'The Sangam through the ages'), line: b('आगे बढ़िए: नगर वही है, समय बदलता है', 'Step on: the city stays, the time changes'),
+    verse: { text: 'सितासिते सरिते यत्र सङ्गते तत्राप्लुतासो दिवमुत्पतन्ति', means: b('जहाँ श्वेत और श्याम नदियाँ मिलती हैं, वहाँ स्नान करने वाले स्वर्ग को उठते हैं।', 'Those who bathe where the white river and the dark river meet rise up to heaven.'), from: b('ऋग्वेद, खिल सूक्त', 'Rigveda, khila hymn') },
+    held: b('ब्रह्मा ने यहाँ सृष्टि का पहला यज्ञ किया, इसलिए प्रयाग: प्रकृष्ट यज्ञ का स्थान। तीर्थों का राजा, तीर्थराज।', 'Brahma performed the first sacrifice of creation here, and so it is Prayaga, the place of the great sacrifice: Tirtharaj, the king of tirthas.'),
+    proof: b('एक ही स्तंभ पर अशोक, समुद्रगुप्त और जहाँगीर, तीनों के लेख हैं: भारत के सत्रह सौ वर्ष एक पत्थर पर।', 'One pillar carries the words of Ashoka, Samudragupta and Jahangir: seventeen hundred years of India on a single stone.'),
+    sources: [up, wiki('प्रयाग प्रशस्ति का स्तंभ', 'The pillar of Prayag', 'Allahabad_Pillar'), src('प्रयागराज जनपद', 'Prayagraj district', 'https://prayagraj.nic.in/')] },
+  { id: 'kumbh', ground: 'raat', name: b('कुंभ कब लगता है', 'When the Kumbh comes'), line: b('नगर चुनिए और आकाश देखिए', 'Choose a city and look at the sky'),
+    verse: { text: 'मकरे च दिवानाथे वृषराशिगते गुरौ । प्रयागे कुम्भयोगो वै माघमासे विधुक्षये', means: b('सूर्य मकर में हो और बृहस्पति वृषभ में, तब माघ की अमावस्या को प्रयाग में कुंभ का योग होता है।', 'When the Sun is in Makara and Jupiter in Vrishabha, on the new moon of Magha, the Kumbh comes to Prayag.'), from: b('परंपरा में प्रचलित श्लोक', 'A verse current in the tradition') },
+    held: b('समुद्र मंथन से निकले अमृत की बूँदें चार स्थानों पर गिरीं: प्रयागराज, हरिद्वार, उज्जैन और नासिक।', 'Drops of the nectar churned from the ocean fell on four places: Prayagraj, Haridwar, Ujjain and Nashik.'),
+    proof: b('बृहस्पति लगभग बारह वर्ष में राशिचक्र पूरा करता है, इसलिए कुंभ बारह वर्ष में लौटता है। 2025 में शासन के अनुसार 45 दिनों में 66 करोड़ से अधिक लोगों ने स्नान किया।', 'Jupiter takes about twelve years to go round the zodiac, and so the Kumbh returns in twelve. In 2025, by the government’s count, more than 66 crore people bathed in 45 days.'),
+    sources: [src('PIB: महाकुंभ 2025', 'PIB: Maha Kumbh 2025', 'https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/feb/doc2025226509201.pdf'), wiki('कुंभ मेला', 'Kumbh Mela', 'Kumbh_Mela')] },
+  { id: 'nagar-aaj', ground: 'ret', name: b('आज का प्रयागराज', 'Prayagraj today'), line: b('क्या बना, क्या बन रहा है', 'What is built, and what is being built'), marks: WHY,
+    verse: { text: 'चरैवेति चरैवेति', means: b('चलते रहो, चलते रहो।', 'Keep moving, keep moving.'), from: b('ऐतरेय ब्राह्मण 7.15', 'Aitareya Brahmana 7.15') },
+    held: b('एक्सप्रेसवे, सेतु, रेल और स्टेशन: तीर्थराज पूरब के मार्गों का मिलन-स्थल भी बन रहा है।', 'Expressways, bridges, rail and a new station: the king of tirthas is also becoming the meeting place of the roads of the east.'),
+    proof: b('ये पंक्तियाँ "आज का भारत" से आती हैं और प्रति रविवार नई होती हैं। प्रतिशत वही है जो स्रोत में छपा है; जहाँ नहीं छपा, वहाँ केवल चरण दिखता है।', 'These lines come from "Aaj Ka Bharat" and are renewed every Sunday. A percentage is shown only where a source has published it; otherwise you see the stage.'),
+    sources: [src('आज का भारत', 'Aaj Ka Bharat', '/today/')] },
+];
+/** Longitude and latitude; `lift` moves the name off its neighbours. */
+export const TOWN: { at: readonly [number, number]; when: { hi: string; en: string }; name: { hi: string; en: string }; what: { hi: string; en: string }; sign: string }[] = ([
+  [81.888, 25.424, 'flame', 'अनादि', 'The beginning', 'प्रजापति का यज्ञ', 'The sacrifice of Prajapati', 'सृष्टि रचकर ब्रह्मा ने यहीं पहला यज्ञ किया। इसी से नाम पड़ा: प्रयाग।', 'Having made the world, Brahma offered the first sacrifice here. From it comes the name Prayag.'],
+  [81.862, 25.456, 'tree-deciduous', 'त्रेता', 'Treta', 'भरद्वाज आश्रम', 'Bharadvaja’s ashram', 'वन जाते हुए राम, सीता और लक्ष्मण एक रात यहाँ रुके। लौटते समय भी यहीं आए।', 'Rama, Sita and Lakshmana stayed a night here on their way to the forest, and came back to it on their way home.'],
+  [81.877, 25.431, 'stambh', 'लगभग 350', 'About 350', 'समुद्रगुप्त की प्रशस्ति', 'The praise of Samudragupta', 'अशोक के स्तंभ पर कवि हरिषेण ने संस्कृत में गुप्त सम्राट की विजय-यात्रा लिखी। स्तंभ अब दुर्ग के भीतर है।', 'On Ashoka’s pillar the poet Harishena wrote, in Sanskrit, the conquests of the Gupta emperor. It now stands inside the fort.'],
+  [81.893, 25.428, 'hand-coins', '643', '643', 'हर्ष का महादान', 'Harsha gives everything away', 'प्रत्येक पाँचवें वर्ष सम्राट हर्ष संगम पर अपना सारा कोष बाँट देते थे, अपने वस्त्र तक। ह्वेनसांग ने स्वयं देखा।', 'Every fifth year the emperor Harsha gave away his whole treasury at the Sangam, down to his own clothes. Xuanzang saw it himself.'],
+  [81.879, 25.430, 'castle', '1583', '1583', 'अकबर का दुर्ग', 'Akbar’s fort', 'यमुना के तट पर विशाल दुर्ग, जिसके भीतर अक्षयवट और पातालपुरी हैं। नगर का नाम पड़ा इलाहाबास।', 'A huge fort on the Yamuna, with the Akshayavat and the Patalpuri temple within. The city was named Ilahabas.'],
+  [81.822, 25.442, 'swords', 'जून 1857', 'June 1857', 'ख़ुसरो बाग़', 'Khusro Bagh', 'मौलवी लियाक़त अली ने यहीं से कुछ दिन स्वतंत्र शासन चलाया।', 'From here Maulvi Liaquat Ali ran a free government for some days.'],
+  [81.853, 25.427, 'scroll', '1 नवंबर 1858', '1 November 1858', 'मिंटो पार्क', 'Minto Park', 'लॉर्ड कैनिंग ने यहीं घोषणा पढ़ी कि भारत अब कंपनी का नहीं, ब्रिटिश राजसत्ता का है।', 'Here Lord Canning read the proclamation that India belonged no longer to the Company but to the Crown.'],
+  [81.819, 25.453, 'gavel', '1869', '1869', 'उच्च न्यायालय', 'The High Court', 'आगरा से यहाँ आया। न्यायाधीशों की स्वीकृत संख्या में आज देश का सबसे बड़ा उच्च न्यायालय।', 'It moved here from Agra. By sanctioned judges it is now the largest high court in the country.'],
+  [81.857, 25.466, 'library', '1887', '1887', 'विश्वविद्यालय', 'The University', 'मेघनाद साहा, फ़िराक़ और महादेवी वर्मा का नगर। लंबे समय तक इसे पूरब का ऑक्सफ़र्ड कहा गया।', 'The city of Meghnad Saha, Firaq and Mahadevi Varma. For long it was called the Oxford of the East.'],
+  [81.861, 25.4595, 'flag', '1888 से', 'From 1888', 'आनंद भवन', 'Anand Bhavan', 'कांग्रेस के अधिवेशन इसी नगर में हुए, और यहीं आंदोलन की योजनाएँ बनीं।', 'The Congress met in this city, and the movement was planned in this house.'],
+  [81.849, 25.4525, 'sword', '27 फ़रवरी 1931', '27 February 1931', 'आज़ाद पार्क', 'Azad Park', 'चंद्रशेखर आज़ाद अकेले लड़े। जिस वृक्ष की ओट ली थी, लोग उसे पूजने लगे, तो अंग्रेज़ों ने उसे कटवा दिया।', 'Chandrashekhar Azad fought alone. People began to worship the tree he had sheltered behind, and so the British cut it down.'],
+  [81.889, 25.434, 'kalash', '2025', '2025', 'महाकुंभ', 'The Maha Kumbh', '45 दिन, 66 करोड़ से अधिक स्नान करने वाले। नगर ने कुछ सप्ताह के लिए अपना एक और नगर बसाया।', '45 days and more than 66 crore bathers. The city built a second city for a few weeks.'],
+  [81.866, 25.508, 'car', '2026', '2026', 'गंगा एक्सप्रेसवे', 'The Ganga Expressway', 'मेरठ से प्रयागराज 594 किलोमीटर। फाफामऊ पर गंगा का नया छह लेन सेतु भी बनकर आया।', 'Meerut to Prayagraj, 594 kilometres. A new six-lane bridge over the Ganga at Phaphamau was built too.'],
+] as const).map(([lon, lat, sign, wh, we, hi, en, h, e]) => ({ at: [lon, lat] as const, sign, when: b(wh, we), name: b(hi, en), what: b(h, e) }));
+/** The twelve signs; the numbers in KUMBH count from Mesha as 0. */
+export const SIGNS = ['मेष|Mesha', 'वृषभ|Vrishabha', 'मिथुन|Mithuna', 'कर्क|Karka', 'सिंह|Simha', 'कन्या|Kanya', 'तुला|Tula', 'वृश्चिक|Vrishchika', 'धनु|Dhanu', 'मकर|Makara', 'कुंभ|Kumbha', 'मीन|Mina'].map((x) => { const [hi, en] = x.split('|') as [string, string]; return b(hi, en); });
+export const KUMBH = [
+  { sun: 9, guru: 1, name: b('प्रयागराज', 'Prayagraj'), river: b('गंगा, यमुना, सरस्वती', 'Ganga, Yamuna, Sarasvati'), next: b('अगला 2037 में', 'Next in 2037'), last: b('पिछला 2025', 'Last in 2025') },
+  { sun: 0, guru: 10, name: b('हरिद्वार', 'Haridwar'), river: b('गंगा', 'Ganga'), next: b('अगला लगभग 2033 में, अर्धकुंभ 2027 में', 'Next about 2033; the half Kumbh in 2027'), last: b('पिछला 2021', 'Last in 2021') },
+  { sun: 4, guru: 4, name: b('नासिक-त्र्यंबक', 'Nashik-Trimbak'), river: b('गोदावरी', 'Godavari'), next: b('अगला 2027 में', 'Next in 2027'), last: b('पिछला 2015', 'Last in 2015') },
+  { sun: 0, guru: 4, name: b('उज्जैन', 'Ujjain'), river: b('शिप्रा', 'Shipra'), next: b('अगला 2028 में', 'Next in 2028'), last: b('पिछला 2016', 'Last in 2016') },
+];
+export const STAGES = [b('प्रस्ताव', 'Proposed'), b('योजना और भूमि', 'Plan and land'), b('ठेका', 'Contract'), b('निर्माण', 'Being built'), b('चालू', 'Open')];

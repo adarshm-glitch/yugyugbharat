@@ -20,6 +20,7 @@
   --e-british: light-dark(#22358a, #7389f0);
   --e-adhunik: light-dark(#1d6b4c, #3fa67b);
   --e-aaj: light-dark(#ee6a1c, #ff8a3d);
+  --e-kal: light-dark(#6a2468, #d98ad6);
   --text: 'Inter Latin', Letters, system-ui, sans-serif;
   --display: 'Display', 'Display Latin', 'Inter Latin', Letters, system-ui, sans-serif;
 }

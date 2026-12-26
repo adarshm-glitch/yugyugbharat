@@ -76,7 +76,11 @@ const pitchOf = (b: AudioBuffer) => {
 const tanpura = () => (loop ??= load(ctx!, TANPURA).then((b) => { const r = round(ctx!, b); sa = pitchOf(r); return r; }).catch((e: unknown) => { loop = undefined; throw e; }));
 const pieces = () => (small ??= Promise.all([...STRINGS.map(([url]) => url), ghanti, guru, laghu].map((u) => load(ctx!, u)))
   .then((b) => ({ strings: STRINGS.map(([, pitch], i) => ({ b: b[i]!, pitch })), bell: b[5]!, heavy: b[6]!, light: b[7]! })).catch((e: unknown) => { small = undefined; throw e; }));
-const play = (b: AudioBuffer, gain: number, when: number, rate = 1) => { const s = ctx!.createBufferSource(), g = ctx!.createGain(); s.buffer = b; s.playbackRate.value = rate; g.gain.value = gain; s.connect(g).connect(all); s.start(ctx!.currentTime + when); };
+/** Notes that sound now or are still to come. */
+const loose = new Map<AudioBufferSourceNode, GainNode>();
+/** Lets go of them all, within a quarter of a second. */
+const still = () => { const t = ctx?.currentTime ?? 0; loose.forEach((g, s) => { g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + 0.2); s.stop(t + 0.25); }); loose.clear(); };
+const play = (b: AudioBuffer, gain: number, when: number, rate = 1) => { const s = ctx!.createBufferSource(), g = ctx!.createGain(); s.buffer = b; s.playbackRate.value = rate; g.gain.value = gain; s.connect(g).connect(all); loose.set(s, g); s.onended = () => loose.delete(s); s.start(ctx!.currentTime + when); };
 
 // ---- who may sound
 /** Goes up with every start and stop; whatever was begun under an older number is given up. */
@@ -130,7 +134,7 @@ export const sound = {
   },
   /** Ends everything, at once. */
   stop: () => {
-    turn++; hush(); tell(false); if (!ctx) return;
+    turn++; hush(); tell(false); if (!ctx) return; still();
     const t = ctx.currentTime, d = drone; drone = undefined;
     all.gain.cancelScheduledValues(t); all.gain.setValueAtTime(all.gain.value, t); all.gain.linearRampToValueAtTime(0, t + 0.25);
     if (d) window.setTimeout(() => { d.source.stop(); d.source.disconnect(); d.level.disconnect(); }, 280);
@@ -144,6 +148,8 @@ export const sound = {
   any: () => sound.on || sound.coming || !!other,
   /** Notes on a string, 0 being सा: [note, seconds from now]. */
   notes: (list: [note: number, when: number][], gain = 0.75) => touch((p) => list.forEach(([n, when]) => pluck(p, n, gain, when)), 4 + Math.max(...list.map((x) => x[1]))),
+  /** Ends the notes and leaves the tanpura. */
+  still,
   /** The bell of a temple, only for someone who walks with sound. */
   bell: () => { if (sound.on) touch((p) => play(p.bell, 0.35, 0), 5); },
   /** Beats of a metre: true for the long syllable. */

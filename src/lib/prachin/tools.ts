@@ -20,7 +20,8 @@ export const press = (name: string, act: () => void) => ({ role: 'button', tabin
 /** The name of the chosen point, beside it and inside the window. */
 export const label = (at: readonly [number, number], text: string, window: [number, number], size: number) => {
   const [x, y] = spotOf(at), right = x > (window[0] + window[1]) / 2;
-  return art('text', { x: x + (right ? -size * 0.8 : size * 0.8), y: y + size * 0.34, 'text-anchor': right ? 'end' : 'start', class: 'tag', 'font-size': size }, text);
+  // Browsers do not draw letters smaller than six units, so the size is a scale and the letters stay large.
+  return art('text', { transform: `translate(${(x + (right ? -size * 0.8 : size * 0.8)).toFixed(2)} ${(y + size * 0.34).toFixed(2)}) scale(${(size / 16).toFixed(4)})`, 'text-anchor': right ? 'end' : 'start', class: 'tag', 'font-size': 16 }, text);
 };
 export const pager = (step: (d: number) => void) => {
   const back = push('‹', () => step(-1), 'sq'), on = push('›', () => step(1), 'sq'); back.setAttribute('aria-label', two('पिछला', 'Previous')); on.setAttribute('aria-label', two('अगला', 'Next'));

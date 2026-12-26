@@ -1,0 +1,13 @@
+---
+import Walk from '../../../components/prachin/Walk.astro';
+import { CHAPTERS } from '../../../data/yatra/veer';
+import { b } from '../../../data/prachin/chapter';
+import { DHARA } from '../../../lib/dhara/page';
+import { to, type Lang } from '../../../lib/i18n';
+export const getStaticPaths = () => DHARA.map((lang) => ({ params: { lang: lang === 'hi' ? undefined : lang }, props: { lang } }));
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Walk lang={lang} path="/adhunik/veer/" picture="adhunik" chapters={CHAPTERS} name={b('वीर गाथा', 'Saga of the Brave')} line={b('जिनके कारण शेष सब कथाएँ लिखी जा सकीं', 'Because of whom all the other stories could be written')}
+  description={b('1947 से 1999 तक के पाँच युद्ध मानचित्र पर, और परम वीर चक्र पाने वाले इक्कीस वीर।', 'The five wars from 1947 to 1999 on the map, and the twenty-one who received the Param Vir Chakra.')}
+  onward={[{ name: b('राष्ट्र का जन्म', 'The Birth of a Nation'), href: to(lang, '/adhunik/nirman/') }, { name: b('आधुनिक भारत के अंक', 'Adhunik Bharat in figures'), href: to(lang, '/adhunik/') }]} />

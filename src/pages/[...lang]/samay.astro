@@ -1,0 +1,13 @@
+---
+import Walk from '../../components/prachin/Walk.astro';
+import { CHAPTERS } from '../../data/yatra/samay';
+import { b } from '../../data/prachin/chapter';
+import { DHARA } from '../../lib/dhara/page';
+import { to, type Lang } from '../../lib/i18n';
+export const getStaticPaths = () => DHARA.map((lang) => ({ params: { lang: lang === 'hi' ? undefined : lang }, props: { lang } }));
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Walk lang={lang} path="/samay/" picture="home" chapters={CHAPTERS} name={b('समय-यात्रा', 'Journey through Time')} line={b('3300 ई.पू. से आज तक, एक ही मानचित्र पर', 'From 3300 BCE to today on a single map')}
+  description={b('एक ही पट्टी से सिंधु-सरस्वती से आज तक भारत का मानचित्र चलाइए और देखिए कि उसी वर्ष मिस्र, यूनान, चीन और अमेरिका में क्या हो रहा था।', 'Move one slider from the Sindhu-Saraswati to today across the map of India, and see what Egypt, Greece, China and the Americas were doing in the same year.')}
+  onward={[{ name: b('एक सूत्र, पाँच युग', 'One Thread, Five Eras'), href: to(lang, '/sutra/') }, { name: b('कल का भारत', 'Kal Ka Bharat'), href: to(lang, '/kal/') }]} />

@@ -1,0 +1,14 @@
+---
+import Walk from '../../components/prachin/Walk.astro';
+import { CHAPTERS } from '../../data/yatra/sutra';
+import { b } from '../../data/prachin/chapter';
+import { DHARA } from '../../lib/dhara/page';
+import { to, type Lang } from '../../lib/i18n';
+import { LIVE } from '../../lib/yatra/live';
+export const getStaticPaths = () => DHARA.map((lang) => ({ params: { lang: lang === 'hi' ? undefined : lang }, props: { lang } }));
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Walk lang={lang} path="/sutra/" picture="home" live={LIVE} chapters={CHAPTERS} name={b('एक सूत्र, पाँच युग', 'One Thread, Five Eras')} line={b('मुद्रा, मार्ग, जल, संदेश, वस्त्र, दीप, समय और नौका: तब से अब तक', 'Money, roads, water, messages, cloth, light, time and ships: from then to now')}
+  description={b('मुद्रा, मार्ग, जल, संदेश, वस्त्र, दीप, समय और नौका को सिंधु-सरस्वती से आज तक आते देखिए, और पाँच युगों में किसान, बुनकर, व्यापारी और रानी का एक दिन।', 'Follow money, roads, water, messages, cloth, light, time and ships from the Sindhu-Saraswati to today, and spend a day in five eras with a farmer, a weaver, a trader and a queen.')}
+  onward={[{ name: b('समय-यात्रा', 'Journey through Time'), href: to(lang, '/samay/') }, { name: b('प्रयागराज युगों में', 'Prayagraj through the Ages'), href: to(lang, '/nagar/prayagraj/') }]} />

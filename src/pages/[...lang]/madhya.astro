@@ -2,6 +2,7 @@
 // "मध्यकालीन भारत", 650 to 1757: the kingdoms first, then the figures of Akbar's time.
 import Layer from '../../components/Layer.astro';
 import Rajya from '../../components/Rajya.astro';
+import Stories from '../../components/Stories.astro';
 import Page from '../../layouts/Page.astro';
 import { allExhibits } from '../../lib/before';
 import { eraLink } from '../../lib/eras';
@@ -19,6 +20,7 @@ const list = (await allExhibits()).filter((x) => x.era === 'mughal');
       <Rajya lang={lang} />
     </div>
   </div>
+  <Stories lang={lang} list={[{ look: 'shaurya', href: '/madhya/shaurya/', name: { hi: 'शौर्य और पुनर्निर्माण', en: 'Valour and Rebuilding' }, line: { hi: 'जो झुके नहीं, और जिन्होंने गिरे हुए को फिर उठाया', en: 'Those who did not bow, and those who raised what had fallen' } }]} />
   <Layer lang={lang} id="mughal" list={list} />
   <section class="after"><p class="sheet"><a href={eraLink(lang, 'prachin').href}>{t.eras.prachin.name}</a> <a href={eraLink(lang, 'british').href}>{t.eras.british.name}</a></p></section>
 </Page>

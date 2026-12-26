@@ -1,0 +1,13 @@
+---
+import Walk from '../../../components/prachin/Walk.astro';
+import { CHAPTERS } from '../../../data/yatra/shaurya';
+import { b } from '../../../data/prachin/chapter';
+import { DHARA } from '../../../lib/dhara/page';
+import { to, type Lang } from '../../../lib/i18n';
+export const getStaticPaths = () => DHARA.map((lang) => ({ params: { lang: lang === 'hi' ? undefined : lang }, props: { lang } }));
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Walk lang={lang} path="/madhya/shaurya/" picture="madhya" chapters={CHAPTERS} name={b('शौर्य और पुनर्निर्माण', 'Valour and Rebuilding')} line={b('जो झुके नहीं, और जिन्होंने गिरे हुए को फिर उठाया', 'Those who did not bow, and those who raised what had fallen')}
+  description={b('बप्पा रावल से महाराजा रणजीत सिंह तक के वीर, शिवाजी के बारह दुर्ग, सोमनाथ और काशी का गिरना और उठना, और अहिल्याबाई का भारत।', 'Heroes from Bappa Rawal to Maharaja Ranjit Singh, the twelve forts of Shivaji, how Somnath and Kashi fell and rose, and the India of Ahilyabai.')}
+  onward={[{ name: b('मध्यकाल के राज्य', 'The kingdoms of the medieval age'), href: to(lang, '/madhya/') }, { name: b('स्वाधीनता संग्राम', 'The Fight for Freedom'), href: to(lang, '/british/sangram/') }]} />

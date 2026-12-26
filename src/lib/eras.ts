@@ -13,4 +13,4 @@ export const eraLink = (lang: Lang, id: Era) => {
 };
 /** The era that a page belongs to. */
 export const eraOf = (path: string): Era | undefined =>
-  /^\/(prachin|dhara)\//.test(path) ? 'prachin' : /^\/(adhunik|topics|since|states|guess)\//.test(path) ? 'adhunik' : ERAS.find((id) => ADDRESS[id] === path);
+  /^\/(prachin|dhara)\//.test(path) ? 'prachin' : /^\/(adhunik|topics|since|states|guess)\//.test(path) ? 'adhunik' : /^\/madhya\//.test(path) ? 'madhya' : /^\/british\//.test(path) ? 'british' : ERAS.find((id) => ADDRESS[id] === path);

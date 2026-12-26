@@ -9,7 +9,7 @@ if (!google || !work) throw new Error('see the first lines of this file');
 const subset = (await import(createRequire(path.join(work, 'package.json')).resolve('subset-font'))).default;
 fs.mkdirSync(out, { recursive: true });
 const read = (p) => fs.readFileSync(path.join(site, p), 'utf8');
-const files = [...fs.globSync('src/data/dhara/*.ts', { cwd: site }), ...fs.globSync('src/lib/dhara/**/*.ts', { cwd: site }), ...fs.globSync('src/components/dhara/*', { cwd: site }), ...fs.globSync('src/data/prachin/*.ts', { cwd: site }), ...fs.globSync('src/lib/prachin/**/*.ts', { cwd: site }), ...fs.globSync('src/components/prachin/*', { cwd: site }), 'src/pages/[...lang]/dhara.astro', 'public/dhara/rigveda.json'];
+const files = [...fs.globSync('src/data/dhara/*.ts', { cwd: site }), ...fs.globSync('src/lib/dhara/**/*.ts', { cwd: site }), ...fs.globSync('src/components/dhara/*', { cwd: site }), ...fs.globSync('src/data/prachin/*.ts', { cwd: site }), ...fs.globSync('src/lib/prachin/**/*.ts', { cwd: site }), ...fs.globSync('src/components/prachin/*', { cwd: site }), ...fs.globSync('src/data/yatra/*.ts', { cwd: site }), ...fs.globSync('src/lib/yatra/**/*.ts', { cwd: site }), 'src/lib/khoj.ts', 'src/data/play/rajya.json', 'src/lib/yatra/lipi.json', 'src/pages/[...lang]/dhara.astro', 'public/dhara/rigveda.json'];
 const used = new Set(files.map(read).join(''));
 const between = (from, a, b) => [...from].filter((c) => c.codePointAt(0) >= a && c.codePointAt(0) <= b).join('');
 const write = async (name, font, text, variationAxes) => {

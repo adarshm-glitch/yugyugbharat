@@ -3,6 +3,7 @@ import DateBox from '../../components/DateBox.astro';
 import Icon from '../../components/Icon.astro';
 import Lane from '../../components/Lane.astro';
 import Ruler from '../../components/Ruler.astro';
+import Stories from '../../components/Stories.astro';
 import Page from '../../layouts/Page.astro';
 import { at, DECADES } from '../../lib/chart';
 import { allTopics, CHAPTERS } from '../../lib/chapters';
@@ -21,6 +22,10 @@ const topics = await allTopics();
     </nav>
     <p class="quiet">{t.pick}</p>
   </div>
+  <Stories lang={lang} list={[
+    { look: 'nirman', href: '/adhunik/nirman/', name: { hi: 'राष्ट्र का जन्म', en: 'The Birth of a Nation' }, line: { hi: 'एक घाव, 565 राज्य और एक संविधान', en: 'A wound, 565 states and one Constitution' } },
+    { look: 'veer', href: '/adhunik/veer/', name: { hi: 'वीर गाथा', en: 'Saga of the Brave' }, line: { hi: 'जिनके कारण शेष सब कथाएँ लिखी जा सकीं', en: 'Because of whom all the other stories could be written' } },
+  ]} />
   <div class="cloth">
     <div class="years"><Ruler up bleed /></div>
     <div class="lanes">

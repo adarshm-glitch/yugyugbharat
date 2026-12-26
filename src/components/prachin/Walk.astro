@@ -1,19 +1,21 @@
 ---
-// One section of "प्राचीन भारत": a name, a few chapters that answer to the touch, and the way onward.
+// A story page: a name, a few chapters that answer to the touch, and the way onward. First made for "प्राचीन भारत"; the stories of the other eras use it too.
+import Icon from '../Icon.astro';
 import Page from '../../layouts/Page.astro';
 import type { Chapter } from '../../data/prachin/chapter';
 import { DHARA, dharaFonts } from '../../lib/dhara/page';
-import { speaker, type Both, type Lang } from '../../lib/i18n';
+import { speaker, to, type Both, type Lang } from '../../lib/i18n';
 import '../../styles/dhara.css';
 import '../../styles/prachin.css';
-interface Props { lang: Lang; path: string; picture: string; name: Both; line: Both; description: Both; chapters: Chapter[]; onward: { name: Both; href: string }[] }
-const { lang, path, picture, name, line, description, chapters, onward } = Astro.props;
+import '../../styles/yatra.css';
+interface Props { lang: Lang; path: string; picture: string; name: Both; line: Both; description: Both; chapters: Chapter[]; onward: { name: Both; href: string }[]; live?: Record<string, unknown> }
+const { lang, path, picture, name, line, description, chapters, onward, live } = Astro.props;
 const say = speaker(lang);
 const two = (hi: string, en: string) => say({ hi, en });
 ---
 <Page lang={lang} path={path} title={say(name)} description={say(description)} picture={picture} langs={DHARA}>
   <style is:inline set:html={dharaFonts}></style>
-  <div class="dhara yatra" data-walk>
+  <div class="dhara yatra" data-walk data-live={live && JSON.stringify(live)}>
     <section class={`start ${chapters[0]!.ground}`}>
       <div>
         <h1 class="era">{say(name)}</h1>
@@ -23,15 +25,15 @@ const two = (hi: string, en: string) => say({ hi, en });
     </section>
     {chapters.map((c) => (
       <section class={`chapter ${c.ground}`} id={c.id} aria-labelledby={`${c.id}-h`}>
-        <header><h2 id={`${c.id}-h`}>{say(c.name)}</h2><p>{say(c.line)}</p></header>
+        <header><div><h2 id={`${c.id}-h`}>{say(c.name)}</h2><p>{say(c.line)}</p></div><button type="button" class="hear" data-voice hidden aria-pressed="false"><Icon name="voice" /><span>{two('सुनिए', 'Listen')}</span></button></header>
         <div class="stage"><noscript>{two('यह चित्र JavaScript से चलता है।', 'This picture needs JavaScript.')}</noscript></div>
         <footer>
-          <blockquote><p class="mantra" lang="sa">{c.verse.text.replaceAll(' ।', '\u00a0।')}</p><p>{say(c.verse.means)}</p><cite>{say(c.verse.from)}</cite></blockquote>
+          <blockquote><p class="mantra" lang={c.verse.lang ?? 'sa'}>{c.verse.text.replaceAll(' ।', '\u00a0।')}</p><p>{say(c.verse.means)}</p><cite>{say(c.verse.from)}</cite></blockquote>
           <dl class="clocks">
-            <div><dt>{two('परंपरा', 'Tradition')}</dt><dd>{say(c.held)}</dd></div>
-            <div><dt>{two('साक्ष्य', 'Evidence')}</dt><dd>{say(c.proof)}</dd></div>
+            <div><dt>{c.marks ? say(c.marks[0]) : two('परंपरा', 'Tradition')}</dt><dd>{say(c.held)}</dd></div>
+            <div><dt>{c.marks ? say(c.marks[1]) : two('साक्ष्य', 'Evidence')}</dt><dd>{say(c.proof)}</dd></div>
           </dl>
-          <details><summary>{two('स्रोत', 'Sources')}</summary><p>{c.sources.map((s, k) => <>{k > 0 && ', '}<a href={s.url}>{say(s.name)}</a></>)}</p></details>
+          <details><summary>{two('स्रोत', 'Sources')}</summary><p>{c.sources.map((s, k) => <>{k > 0 && ', '}<a href={s.url.startsWith('/') ? to(lang, s.url) : s.url}>{say(s.name)}</a></>)}</p></details>
         </footer>
       </section>
     ))}
@@ -40,4 +42,5 @@ const two = (hi: string, en: string) => say({ hi, en });
 </Page>
 <script>
   import '../../lib/prachin/main';
+  import '../../lib/voice';
 </script>

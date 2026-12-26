@@ -2,6 +2,7 @@
 // "ब्रिटिश भारत", 1757 to 1947: two layers, the Raj above and the Company below, each with the figures that its records hold.
 import Layer from '../../components/Layer.astro';
 import Steps from '../../components/Steps.astro';
+import Stories from '../../components/Stories.astro';
 import Page from '../../layouts/Page.astro';
 import { allExhibits, exhibitsOf } from '../../lib/before';
 import { eraLink } from '../../lib/eras';
@@ -27,6 +28,7 @@ const layers = (['raj', 'company'] as const).map((id) => ({ id, list: exhibitsOf
       <li><i class="dia"></i>{w.border}</li>
     </ul>
   </div>
+  <Stories lang={lang} list={[{ look: 'sangram', href: '/british/sangram/', name: { hi: 'स्वाधीनता संग्राम', en: 'The Fight for Freedom' }, line: { hi: 'दो सौ वर्ष, जिनमें कोई पीढ़ी चुप नहीं बैठी', en: 'Two hundred years, and no generation sat still' } }]} />
   {layers.map((x) => <Layer lang={lang} id={x.id} list={x.list} />)}
   <section class="end">
     <div class="sheet">

@@ -1,0 +1,48 @@
+---
+// Search across the whole site, in Hindi and English. The index is /data/khoj.json; nothing that is typed leaves the phone.
+import Icon from '../../components/Icon.astro';
+import Page from '../../layouts/Page.astro';
+import { DHARA, dharaFonts } from '../../lib/dhara/page';
+import type { Lang } from '../../lib/i18n';
+export const getStaticPaths = () => DHARA.map((lang) => ({ params: { lang: lang === 'hi' ? undefined : lang }, props: { lang } }));
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const two = (hi: string, en: string) => (lang === 'hi' ? hi : en);
+const ASK = lang === 'hi' ? ['प्रयागराज', 'चोल', 'दांडी', 'गंगा', 'लक्ष्मीबाई', 'मालकौंस', 'दुर्ग', 'सेतु', 'बुलेट ट्रेन'] : ['Prayagraj', 'Chola', 'Dandi', 'Ganga', 'Lakshmibai', 'Malkauns', 'fort', 'bridge', 'bullet train'];
+---
+<Page lang={lang} path="/khoj/" title={two('खोज', 'Search')} picture="home" langs={DHARA} description={two('युग युग भारत में कुछ भी खोजिए: राजा, नगर, युद्ध, राग, परियोजना अथवा वर्ष। हिंदी में अथवा अंग्रेज़ी अक्षरों में।', 'Search all of Yug Yug Bharat: kings, cities, wars, ragas, projects or years, in Hindi or English letters.')}>
+  <style is:inline set:html={dharaFonts}></style>
+  <div class="ask-all">
+    <div class="sheet">
+      <h1 class="era">{two('खोज', 'Search')}</h1>
+      <form role="search" action="#"><Icon name="search" /><input id="khoj" type="search" autocomplete="off" enterkeyhint="search" aria-label={two('क्या खोजना है', 'What to look for')} placeholder={two('राजा, नगर, युद्ध, राग…', 'A king, a city, a war, a raga…')} /></form>
+      <p id="kitne" role="status"></p>
+      <div id="pehle"><p>{two('जैसे:', 'For example:')}</p>{ASK.map((q) => <button type="button" data-q={q}>{q}</button>)}</div>
+      <ul id="mile"></ul>
+      <noscript>{two('खोज JavaScript से चलती है।', 'Search needs JavaScript.')}</noscript>
+    </div>
+  </div>
+</Page>
+<script>
+  import '../../lib/khoj';
+</script>
+<style>
+  .ask-all { background: #1a0c1c; color: #fff1ea; padding: 1.25rem 0 5rem; min-height: 70svh; margin-bottom: -4rem; }
+  form { display: flex; align-items: center; gap: 0.7rem; margin-top: 0.8rem; padding: 0 1rem; background: #fff6e8; color: #2a0d1c; border-radius: 4px; }
+  form:focus-within { outline: 4px solid #ff9a45; }
+  form :global(.icon) { width: 1.6rem; height: 1.6rem; }
+  input { flex: 1; min-width: 0; min-height: 3.75rem; border: 0; background: none; color: inherit; font: 500 1.25rem/1.4 var(--text); }
+  input:focus { outline: none; }
+  input::placeholder { color: #7a5866; opacity: 1; }
+  #kitne { min-height: 1.6rem; margin-top: 0.9rem; color: #ffcb70; font-weight: 600; }
+  #pehle { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; } #pehle[hidden] { display: none; }
+  #pehle p { flex: 1 0 100%; color: #dcbcc6; }
+  button { font: 600 1rem/1.3 var(--text); min-height: 2.75rem; padding: 0.35rem 0.95rem; border: 0; border-radius: 3px; background: #30162f; color: inherit; box-shadow: inset 0 0 0 1.5px #7d4a72; cursor: pointer; }
+  ul { list-style: none; display: grid; gap: 3px; margin-top: 0.6rem; }
+  ul :global(a) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 1rem; align-items: baseline; padding: 0.8rem 1rem 0.9rem; background: #30162f; border-radius: 3px; text-decoration: none; }
+  ul :global(b) { font: 650 1.1875rem/1.4 var(--text); color: #ffcb70; }
+  ul :global(small) { font-size: 0.875rem; color: #dcbcc6; }
+  ul :global(span) { grid-column: 1 / -1; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  ul :global(a:hover b) { text-decoration: underline; }
+  @media (max-width: 30rem) { ul :global(a) { grid-template-columns: minmax(0, 1fr); } ul :global(small) { grid-row: 1; } }
+</style>

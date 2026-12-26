@@ -1,0 +1,13 @@
+---
+import Walk from '../../../components/prachin/Walk.astro';
+import { CHAPTERS } from '../../../data/yatra/vidya';
+import { b } from '../../../data/prachin/chapter';
+import { DHARA } from '../../../lib/dhara/page';
+import { to, type Lang } from '../../../lib/i18n';
+export const getStaticPaths = () => DHARA.map((lang) => ({ params: { lang: lang === 'hi' ? undefined : lang }, props: { lang } }));
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Walk lang={lang} path="/prachin/vidya/" picture="prachin" chapters={CHAPTERS} name={b('विद्या और विज्ञान', 'Learning and Science')} line={b('शल्य, व्याकरण, धातु, पोत और विद्या के पीठ', 'Surgery, grammar, metal, ships and the seats of learning')}
+  description={b('सुश्रुत के आठ शल्यकर्म, पाणिनि के चौदह सूत्र, दिल्ली का लौह स्तंभ और ज़ावर का जस्ता, वायु पर चलते पोत, और तक्षशिला से नवद्वीप तक विद्या के पीठ।', 'The eight operations of Sushruta, the fourteen lines of Panini, the iron pillar of Delhi and the zinc of Zawar, ships on the monsoon wind, and seats of learning from Takshashila to Navadvipa.')}
+  onward={[{ name: b('शून्य से अनंत: गणित', 'From zero to infinity: mathematics'), href: to(lang, '/dhara/#ganit') }, { name: b('कला और भाषा', 'Art and Language'), href: to(lang, '/kala/') }]} />

@@ -1,10 +1,14 @@
 ---
+import { DHARA } from '../lib/dhara/page';
 import { eraLink, ERAS } from '../lib/eras';
 import { language, words, to, type Lang } from '../lib/i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = words(lang);
-const links = [...ERAS.map((id) => [eraLink(lang, id).href, t.eras[id].name]), ...([['/since/', t.since], ['/states/', t.states], ['/guess/', t.guess], ['/sources/', t.sources]] as const).map(([href, label]) => [to(lang, href), label])];
+const two = (hi: string, en: string) => (lang === 'hi' ? hi : en);
+/** Pages written in Hindi and English only. */
+const own = DHARA.includes(lang) ? ([['/kal/', two('कल का भारत', 'Kal Ka Bharat')], ['/samay/', two('समय-यात्रा', 'Journey through Time')], ['/sutra/', two('एक सूत्र, पाँच युग', 'One Thread, Five Eras')], ['/kala/', two('कला और भाषा', 'Art and Language')], ['/nagar/prayagraj/', two('प्रयागराज', 'Prayagraj')], ['/khoj/', two('खोज', 'Search')]] as const).map(([href, label]) => [to(lang, href), label]) : [];
+const links = [...ERAS.map((id) => [eraLink(lang, id).href, t.eras[id].name]), ...own, ...([['/since/', t.since], ['/states/', t.states], ['/guess/', t.guess], ['/sources/', t.sources]] as const).map(([href, label]) => [to(lang, href), label])];
 ---
 <footer class="yy-foot">
   <nav aria-label={t.site}>{links.map(([href, label]) => <a href={href}>{label}</a>)}</nav>

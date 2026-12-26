@@ -1,0 +1,25 @@
+import { CLOTHS } from '../../../data/yatra/kala';
+import { awake, card, choose, el, plate, push, say, still, two } from '../../dhara/kit';
+const W = 72, H = 60; type Cloth = (x: number, y: number) => string;
+const dia = (x: number, y: number, a: number, c: number) => Math.abs(((x % a) + a) % a - a / 2) + Math.abs(((y % c) + c) % c - c / 2);
+/** What colour each crossing of the threads has. The last rows are the border. */
+const LOOK: Record<string, Cloth> = {
+  banaras: (x, y) => { if (y > 47) { const u = Math.abs((x % 12) - 6), v = y - 48; return v < 1 || v > 10 ? '#f2c75a' : u + Math.abs(v - 5) < 5 && u + Math.abs(v - 5) !== 3 ? '#f2c75a' : '#6d0f1e'; } const u = (x + (Math.floor(y / 12) % 2) * 9) % 18 - 9, v = (y % 12) - 5, d = Math.hypot(u, v); return d < 1 || (d > 1.8 && d < 3.3 && (u + v) % 2 === 0) || (u === 0 && v > 2 && v < 6) ? '#f2c75a' : '#a3182c'; },
+  kanchi: (x, y) => { if (y > 40) { const u = Math.abs((x % 8) - 4), v = y - 41; return v < 9 ? (v >= u * 2 ? '#f4c04a' : '#5a1040') : v % 3 === 0 ? '#f4c04a' : '#5a1040'; } return x % 9 === 0 || y % 9 === 0 ? '#f4c04a' : (x % 9 > 4) === (y % 9 > 4) ? '#0f7a5c' : '#0c6b51'; },
+  patola: (x, y) => { const d = dia(x, y, 18, 16), n = ((x * 7 + y * 13) % 5) / 5; if (y > 51) return y % 4 < 2 ? '#f3e3bd' : '#20603a'; return d < 2.5 + n ? '#f3e3bd' : d < 5 + n ? '#1f5f3c' : d < 7.4 + n ? '#e9b43c' : d < 9 + n ? '#f3e3bd' : '#b01f2a'; },
+  sambalpur: (x, y) => { const n = ((x * 5 + y * 11) % 7) / 7; if (y > 49) return Math.floor((x + (y % 2)) / 3) % 2 ? '#d9412c' : '#1a1a24'; const u = (x % 24) - 12, v = (y % 24) - 12, d = Math.hypot(u, v) + n * 1.2; return d < 2 ? '#e8b12f' : d < 6 && Math.abs(Math.atan2(v, u) * 4 / Math.PI % 1) < 0.5 ? '#f5ead2' : d > 7 && d < 8.7 ? '#f5ead2' : Math.abs(Math.abs(u) - Math.abs(v)) < 1 && d > 10 ? '#d9412c' : '#243b7c'; },
+  phulkari: (x, y) => { const d = dia(x, y, 14, 14), e = dia(x + 7, y + 7, 14, 14); return d < 1.5 ? '#f7f0dc' : d < 5.6 ? (x + y) % 2 ? '#f59a1b' : '#ffb93c' : e < 3 ? '#d8246c' : e < 4.2 ? '#f7f0dc' : '#8c1c22'; },
+  paithani: (x, y) => { if (y > 34) { const u = (x % 24) - 12, v = y - 47, d = Math.hypot(u, v * 1.1); if (y < 37 || y > 57) return '#8c1f5a'; if (d < 2) return '#8c1f5a'; if (d < 7.5) return Math.floor((Math.atan2(v, u) + 4) * 2.55) % 2 ? '#1c8a5a' : '#b3245f'; return (x + y) % 2 ? '#efbf45' : '#f6d26d'; } return (x % 10 === 5 && y % 10 === 5) || (Math.abs((x % 10) - 5) + Math.abs((y % 10) - 5) === 1) ? '#f1c14b' : '#5d2a84'; },
+  muga: (x, y) => { if (y > 46) { const u = Math.abs((x % 12) - 6), v = y - 53; return Math.abs(v) + u < 6 ? (u + Math.abs(v)) % 2 ? '#a3211f' : '#1e1a16' : '#d29a3a'; } const u = Math.abs((x + (Math.floor(y / 14) % 2) * 9) % 18 - 9), v = (y % 14) - 7; return u + Math.abs(v) < 4 && u + Math.abs(v) !== 2 ? '#a3211f' : (x + y) % 2 ? '#d8a344' : '#dfae54'; },
+  chanderi: (x, y) => { if (y > 51) return y % 3 === 0 ? '#e7b84a' : '#efc65f'; const u = (x + (Math.floor(y / 11) % 2) * 6) % 12 - 6, v = (y % 11) - 5; return Math.hypot(u, v) < 1.9 ? '#d9a531' : (x + y) % 3 ? '#e6f0ea' : '#cfe3da'; },
+};
+export default (host: HTMLElement) => {
+  const place = el('div', { class: 'loom-cloth' }), told = card(); let which = 0, row = still ? H : 0, last = -1;
+  const p = plate(place, two('करघे पर बनता वस्त्र', 'Cloth growing on the loom'), (w) => Math.round((w * H) / W), () => { last = -1; draw(); });
+  const line = (y: number) => { const s = p.w / W, f = LOOK[CLOTHS[which]!.id]!; for (let x = 0; x < W; x++) { p.g.fillStyle = f(x, y); p.g.fillRect(x * s, y * s, s + 0.6, s + 0.6); p.g.fillStyle = (x + y) % 2 ? 'rgb(255 255 255 / 0.13)' : 'rgb(0 0 0 / 0.14)'; p.g.fillRect(x * s, y * s, s, s); if ((x + y) % 2) { p.g.fillStyle = 'rgb(0 0 0 / 0.16)'; p.g.fillRect(x * s, y * s + s * 0.8, s, s * 0.2); } } };
+  const draw = () => { if (!p.w) return; const s = p.w / W, y1 = Math.floor(row); if (last < 0) { p.g.fillStyle = '#efe0bf'; p.g.fillRect(0, 0, p.w, p.h); p.g.fillStyle = 'rgb(120 84 40 / 0.5)'; for (let x = 0; x < W; x++) p.g.fillRect(x * s + s * 0.38, 0, Math.max(0.7, s * 0.2), p.h); last = 0; } while (last < y1 && last < H) line(last++); };
+  const open = (i: number) => { which = i; row = still ? H : 0; last = -1; const c = CLOTHS[i]!; told.replaceChildren(el('p', { class: 'where' }, say(c.place)), el('h3', {}, say(c.name)), el('p', {}, say(c.what))); draw(); };
+  const shuttle = el('i', { class: 'shuttle' }); place.append(shuttle);
+  const pick = choose(two('वस्त्र चुनिए', 'Choose a cloth'), CLOTHS.map((c) => say(c.name)), open, 0, 'chips'); host.append(el('div', { class: 'pair' }, place, el('div', {}, pick.row, told, el('div', { class: 'row' }, push(two('फिर से बुनिए', 'Weave again'), () => open(which), 'lead'))))); open(0);
+  if (!still) awake(place, (t, step) => { if (row >= H) { shuttle.hidden = true; return; } row = Math.min(H, row + step * 11); draw(); shuttle.hidden = false; shuttle.style.top = `${(row / H) * 100}%`; shuttle.style.left = `${50 + 46 * Math.sin(t * 9)}%`; });
+};

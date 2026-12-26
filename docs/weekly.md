@@ -32,6 +32,10 @@ Everything sits in exactly one tab and one group. Before adding a row, search th
 
 `g` of a stat: स्पंदन `econ trade prod power health soc`; पूँजी `inv` (India), `up`; राजकाज `digi welf cour`; आविष्कार `tele` electronics, `tnrg` energy, `tdef` defence; निर्माण `net`.
 
+## Rows that other pages read
+
+`/sutra/`, `/kal/` and `/nagar/prayagraj/` take their figures of today from this file at every build. Keep the ids `upi-month`, `tap`, `solar`, `nuclear`, `nonfossil` and `mahsr`; a work shows on Prayagraj's page when its `place` has प्रयागराज. The search reads every row.
+
 ## Fields of a row
 
 `id` (small letters, digits, hyphens), `o` (order), `name` (Hindi, short), `en` (English search words), `phase` (`pre` not begun, `on`, `done`), `place` (cities and states, comma between, state names as in other rows, or देश भर), `as_of` (date of the information), `seen` (day checked), `src`/`url` up to `src4`/`url4`. Shown on tap, one or two short sentences each: `stage latest work dpr target next size cost agency`.

@@ -1,0 +1,13 @@
+---
+import Walk from '../../../components/prachin/Walk.astro';
+import { CHAPTERS } from '../../../data/yatra/nirman';
+import { b } from '../../../data/prachin/chapter';
+import { DHARA } from '../../../lib/dhara/page';
+import { to, type Lang } from '../../../lib/i18n';
+export const getStaticPaths = () => DHARA.map((lang) => ({ params: { lang: lang === 'hi' ? undefined : lang }, props: { lang } }));
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Walk lang={lang} path="/adhunik/nirman/" picture="adhunik" chapters={CHAPTERS} name={b('राष्ट्र का जन्म', 'The Birth of a Nation')} line={b('एक घाव, 565 राज्य और एक संविधान', 'A wound, 565 states and one Constitution')}
+  description={b('विभाजन की पीड़ा, 565 देशी राज्यों का एकीकरण और संविधान की मूल प्रति के 22 चित्र।', 'The pain of Partition, the joining of 565 princely states, and the 22 pictures in the original Constitution.')}
+  onward={[{ name: b('वीर गाथा', 'Saga of the Brave'), href: to(lang, '/adhunik/veer/') }, { name: b('आधुनिक भारत के अंक', 'Adhunik Bharat in figures'), href: to(lang, '/adhunik/') }]} />

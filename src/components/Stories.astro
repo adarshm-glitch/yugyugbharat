@@ -1,0 +1,26 @@
+---
+// Wide doors on the page of an era to its stories. They are written in Hindi and English, so only those two languages show them.
+import Door from './Door.astro';
+import { DHARA } from '../lib/dhara/page';
+import { speaker, to, type Both, type Lang } from '../lib/i18n';
+import { STAMPS } from '../lib/stamps';
+interface Props { lang: Lang; list: { look: string; href: string; name: Both; line: Both; since?: Both }[] }
+const { lang, list } = Astro.props;
+const say = speaker(lang);
+---
+{DHARA.includes(lang) && <div class:list={['stories', { two: list.length > 1 }]}>{list.map((d) => <Door look={d.look} href={to(lang, d.href)} name={say(d.name)} since={d.since && say(d.since)} line={say(d.line)} stamp={STAMPS[d.look]} />)}</div>}
+<style>
+  .stories { display: grid; }
+  /* The stepped edge of the layer below rises over this band by a rem and three quarters. */
+  .stories:has(+ :global(.layer)) :global(.door) { padding-bottom: 1.9rem; }
+  @media (min-width: 48rem) {
+    .stories :global(.door) { grid-template-columns: minmax(0, 1fr) 19rem; padding-inline: max(1rem, (100vw - 72rem) / 2); }
+    .stories :global(.door .say) { padding-left: 0; }
+    .stories :global(.door b) { font-size: clamp(2rem, 3.6vw, 3.4rem); }
+    .stories :global(.door b span) { display: inline; }
+    .stories :global(.door small) { max-width: 32rem; font-size: 1.0625rem; }
+    .two { grid-template-columns: 1fr 1fr; }
+    .two :global(.door) { grid-template-columns: minmax(0, 1fr) 15rem; padding-inline: 2rem 1rem; }
+    .two :global(.door b) { font-size: clamp(1.7rem, 2.9vw, 3rem); }
+  }
+</style>

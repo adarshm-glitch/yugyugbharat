@@ -1,7 +1,10 @@
 ---
 // A door to an era or a section: its name, one line, and a stamp standing on the ground.
+import names from '../fonts/names.json';
 interface Props { href: string; look: string; name: string; since?: string; line: string; stamp?: string; size?: number; note?: string; hreflang?: string }
-const { href, look, name, since, line, stamp, size = 4.4, note, hreflang } = Astro.props;
+/** The widest word of each name, in letter heights, as tools/name.mjs measured it. */
+const WIDE = Object.assign({}, ...Object.values(names as unknown as Record<string, { wide?: Record<string, number> }>).map((x) => x.wide)) as Record<string, number>;
+const { href, look, name, since, line, stamp, size = WIDE[Astro.props.name] ?? 4.4, note, hreflang } = Astro.props;
 // "प्राचीन भारत" stands in two lines; the last word is the second.
 const cut = name.lastIndexOf(' ');
 const parts = cut > 0 ? [name.slice(0, cut), name.slice(cut + 1)] : [name];
@@ -43,6 +46,13 @@ const parts = cut > 0 ? [name.slice(0, cut), name.slice(cut + 1)] : [name];
   .dharma { --b: #2a0f1a; --i: #ffc861; }
   .rajdharma { --b: #f0b32f; --i: #35110a; }
   .uttar { --b: #17503a; --i: #f1ffe6; }
+  .itihas { --b: #7a1021; --i: #ffe6cf; }
+  .vidya { --b: #2f4a8c; --i: #eaf1ff; }
+  .shaurya { --b: #8a2c10; --i: #ffe9c9; }
+  .sangram { --b: #2a0f1a; --i: #ffbf5e; }
+  .nirman { --b: #ffc98f; --i: #331026; }
+  .veer { --b: #39461f; --i: #f8f7e2; }
+  .kal { --b: #6a2468; --i: #ffe6f2; }
   @media (prefers-reduced-motion: no-preference) {
     /* The wheel turns, the train crosses and the fire leans as the page is moved. */
     @supports (animation-timeline: view()) {

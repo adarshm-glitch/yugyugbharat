@@ -1,0 +1,13 @@
+---
+import Walk from '../../components/prachin/Walk.astro';
+import { CHAPTERS } from '../../data/yatra/kala';
+import { b } from '../../data/prachin/chapter';
+import { DHARA } from '../../lib/dhara/page';
+import { to, type Lang } from '../../lib/i18n';
+export const getStaticPaths = () => DHARA.map((lang) => ({ params: { lang: lang === 'hi' ? undefined : lang }, props: { lang } }));
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Walk lang={lang} path="/kala/" picture="home" chapters={CHAPTERS} name={b('कला और भाषा', 'Art and Language')} line={b('अक्षर, नृत्य, राग, वस्त्र और कविता', 'Letters, dance, raga, cloth and poetry')}
+  description={b('ब्राह्मी से निकली सोलह लिपियाँ, आठ शास्त्रीय नृत्य, आठ प्रहर के राग, करघे पर बनते आठ वस्त्र, कालिदास का मेघदूत और तमिल की पाँच भूमियाँ।', 'Sixteen scripts from one Brahmi, eight classical dances, ragas for the eight watches of the day, eight cloths on the loom, the Meghaduta of Kalidasa and the five landscapes of Tamil poetry.')}
+  onward={[{ name: b('एक सूत्र, पाँच युग', 'One Thread, Five Eras'), href: to(lang, '/sutra/') }, { name: b('सनातन धारा', 'Sanatana Dhara'), href: to(lang, '/dhara/') }]} />
