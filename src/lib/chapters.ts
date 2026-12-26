@@ -1,13 +1,13 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-/** The six chapters of the history half, each with its own dye (see tokens.css). */
+/** The six chapters of the history half, each with its own dye (see tokens.css) and a face: the story that stands for it. Their names are in src/data/words.json. */
 export const CHAPTERS = [
-  { id: 'people', face: 'people', name: { hi: 'जन', en: 'People' }, plain: { hi: 'परिवार, स्वास्थ्य, शिक्षा और महिलाएँ', en: 'Families, health, schools and women' } },
-  { id: 'purse', face: 'economy', name: { hi: 'धन', en: 'Purse' }, plain: { hi: 'आय, महँगाई, व्यापार और उद्योग', en: 'Income, prices, trade and industry' } },
-  { id: 'earth', face: 'farming', name: { hi: 'धरा', en: 'Earth' }, plain: { hi: 'खेती, जल और प्रकृति', en: 'Farms, water and nature' } },
-  { id: 'wires', face: 'power', name: { hi: 'तरंग', en: 'Waves' }, plain: { hi: 'बिजली और फ़ोन', en: 'Electricity and phones' } },
-  { id: 'motion', face: 'railways', name: { hi: 'गति', en: 'Motion' }, plain: { hi: 'रेल, सड़क और उड़ान', en: 'Rail, road and air' } },
-  { id: 'pride', face: 'democracy', name: { hi: 'गौरव', en: 'Pride' }, plain: { hi: 'चुनाव, विज्ञान, खेल और सेना', en: 'Elections, science, sport and defence' } },
+  { id: 'people', face: 'people' },
+  { id: 'purse', face: 'economy' },
+  { id: 'earth', face: 'farming' },
+  { id: 'wires', face: 'power' },
+  { id: 'motion', face: 'railways' },
+  { id: 'pride', face: 'democracy' },
 ] as const;
 
 export type Topic = CollectionEntry<'topics'>['data'];

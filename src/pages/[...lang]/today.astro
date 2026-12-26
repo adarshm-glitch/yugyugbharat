@@ -6,10 +6,10 @@ import Head from '../../components/Head.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { dashboard } from '../../dashboard';
-import { bothLanguages, text } from '../../lib/i18n';
-export const getStaticPaths = bothLanguages;
+import { everyLanguage, language, words } from '../../lib/i18n';
+export const getStaticPaths = everyLanguage;
 const { lang } = Astro.props;
-const t = text[lang];
+const t = words(lang);
 const { css, body, script, data } = dashboard(lang);
 ---
 <!doctype html>
@@ -21,10 +21,12 @@ const { css, body, script, data } = dashboard(lang);
   <body data-src={data}>
     <div class="wide"><Header lang={lang} path="/today/" /></div>
     <main id="main" set:html={body} />
+    {language(lang).details && <div class="wide"><p class="yy-note">{t.detailsIn}</p></div>}
     <div class="wide"><Footer lang={lang} /></div>
     <script is:inline set:html={script}></script>
   </body>
 </html>
 <style>
+  .yy-note { font: 0.875rem/1.5 var(--text); color: var(--mut); margin-top: 1rem; }
   .wide { max-width: 1160px; margin-inline: auto; }
 </style>

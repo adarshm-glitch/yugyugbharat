@@ -9,7 +9,10 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "languages": "node tools/languages.mjs",
+    "fonts": "node tools/fonts.mjs",
+    "pictures": "python3 tools/pictures.py"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

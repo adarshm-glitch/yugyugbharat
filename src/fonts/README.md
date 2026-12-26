@@ -1,12 +1,13 @@
 # Fonts
 
-All four are open fonts under the SIL Open Font License 1.1 (https://openfontlicense.org), served from this site.
+All are open fonts under the SIL Open Font License 1.1 (https://openfontlicense.org), served from this site.
 
 | File | Font | Used for |
 |---|---|---|
-| `noto-devanagari.woff2` | Noto Sans Devanagari | Hindi text |
-| `inter-latin.woff2` | Inter | English text and numbers |
-| `display-devanagari.woff2`, `display-latin.woff2` | Anek Devanagari, by Ek Type | Page titles |
-| `mark-devanagari.woff2` | Anek Devanagari, by Ek Type | The name of the site |
+| `text-<script>.woff2` | Noto Sans | Reading text in one Indian script |
+| `title-<script>.woff2` | Anek, by Ek Type | Page titles in that script |
+| `mark-<script>.woff2` | Anek, by Ek Type | The name of the site |
+| `inter-latin.woff2` | Inter | English text, and numbers in every language |
+| `display-latin.woff2` | Anek Devanagari's Latin letters | English titles |
 
-The `display` and `mark` files hold only the letters used in titles. A new page title needs a new file: put the title in `tools/title-fonts.mjs` and run it.
+`scripts.json` names the fonts of each script, and where a script needs it, more room between title lines (`lines`) or smaller titles (`size`). `npm run fonts` makes the files for every script a language uses and `names.json`, the width of the site's name in each language.

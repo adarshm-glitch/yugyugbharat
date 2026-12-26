@@ -4,13 +4,14 @@ import Ruler from '../../components/Ruler.astro';
 import Page from '../../layouts/Page.astro';
 import { at, type Point } from '../../lib/chart';
 import { allTopics, dye } from '../../lib/chapters';
-import { bothLanguages, text, to } from '../../lib/i18n';
+import { everyLanguage, fill, sayDate, words, to, speaker } from '../../lib/i18n';
 import today from '../../../public/data/today.json';
-export const getStaticPaths = bothLanguages;
+export const getStaticPaths = everyLanguage;
 const { lang } = Astro.props;
-const t = text[lang];
+const tr = speaker(lang);
+const t = words(lang);
 const topics = await allTopics();
-const checked = new Date(`${today.board[0]!.checked_on}T00:00:00Z`).toLocaleDateString(lang === 'hi' ? 'hi-IN-u-nu-latn' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const checked = sayDate(lang, today.board[0]!.checked_on);
 const strip = (pts: Point[]) => pts.map((p) => `M${at(p[0])} 0V10`).join('');
 ---
 <Page lang={lang} path="/sources/" title={t.sources} description={t.sourcesDescription} picture="sources">
@@ -22,15 +23,15 @@ const strip = (pts: Point[]) => pts.map((p) => `M${at(p[0])} 0V10`).join('');
     {topics.map((topic) => (
       <section style={dye(topic)}>
         <header>
-          <h2><Icon name={topic.icon} /><span>{topic.name[lang]} <small>{topic.plain[lang]}</small></span></h2>
+          <h2><Icon name={topic.icon} /><span>{tr(topic.name)} <small>{tr(topic.plain)}</small></span></h2>
           <a href={`/data/${topic.id}.csv`} download>{t.csv}</a>
         </header>
         <ul>
           {topic.series.map((s) => (
             <li>
-              <p><a class="s" href={`${to(lang, `/topics/${topic.id}/`)}#${s.id}`}>{s.name[lang]}</a> <span class="quiet num">{t.points(s.points.length)}</span></p>
+              <p><a class="s" href={`${to(lang, `/topics/${topic.id}/`)}#${s.id}`}>{tr(s.name)}</a> <span class="quiet num">{fill(t.points, { n: s.points.length })}</span></p>
               <svg viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label={`${s.points[0]![1]} – ${s.points.at(-1)![1]}`}><path d={strip(s.points as Point[])} /></svg>
-              <p class="from">{s.sources.map((q, i) => <>{i > 0 && <br />}<a href={q.url}>{q.name[lang]}</a></>)}</p>
+              <p class="from">{s.sources.map((q, i) => <>{i > 0 && <br />}<a href={q.url}>{tr(q.name)}</a></>)}</p>
             </li>
           ))}
         </ul>
@@ -55,7 +56,7 @@ const strip = (pts: Point[]) => pts.map((p) => `M${at(p[0])} 0V10`).join('');
   .lead { margin: 0.3rem 0 0.6rem; }
   .tick { display: inline-block; width: 3px; height: 0.9em; background: currentColor; margin-inline: 0.2rem 0.55rem; vertical-align: -0.1em; }
   section { margin-top: 2.75rem; }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.25rem; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; margin-bottom: 0.25rem; }
   header a { font-size: 0.9375rem; padding: 0.6rem 0; }
   h2 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.375rem; line-height: 1.3; }
   h2 :global(.icon) { color: var(--dye); }

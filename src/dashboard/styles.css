@@ -265,3 +265,5 @@ body{margin:0;background:var(--color-bg);padding:0 16px 40px;-webkit-text-size-a
 @container (min-width:700px){.bi-r>summary{grid-template-columns:minmax(0,15em) minmax(0,1fr) 8.5em}.bi-r .v{flex-wrap:wrap;white-space:normal;text-align:end}.bi-r .v.w{display:block}}
 @container (max-width:350px){.bi-nm b{font-size:1.125rem}}
 .bb[data-sp]>*+*{margin-top:22px}
+.bi-tabs b{display:block;font-weight:inherit;margin-bottom:2px}
+.bi .brk{white-space:normal;overflow-wrap:anywhere;hyphens:auto;min-width:0}

@@ -1,31 +1,10 @@
-@font-face {
-  font-family: Noto Devanagari;
-  src: url('../fonts/noto-devanagari.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF;
-}
+/* Latin letters and figures, used by every language. The letters of each script are in src/lib/fonts.ts. */
 @font-face {
   font-family: Inter Latin;
   src: url('../fonts/inter-latin.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
   unicode-range: U+0000-00FF, U+2000-206F, U+2122, U+2190-2193, U+2212;
-}
-@font-face {
-  font-family: Mark;
-  src: url('../fonts/mark-devanagari.woff2') format('woff2');
-  font-weight: 300 800;
-  font-stretch: 75% 125%;
-  font-display: swap;
-  unicode-range: U+0900-097F;
-}
-@font-face {
-  font-family: Display;
-  src: url('../fonts/display-devanagari.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
-  unicode-range: U+0900-097F;
 }
 @font-face {
   font-family: Display Latin;

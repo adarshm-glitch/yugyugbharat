@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """Makes the preview pictures that WhatsApp and search show, one per page and language, plus the phone icon.
 
-Usage: npm run build, then python3 tools/pictures.py   (needs Playwright for Python and Google Chrome)
-Run it again when a title, a tagline or a topic's main line changes.
+Usage, after npm run build:
+  npm run pictures              every language
+  npm run pictures -- kn ta     only these languages
+Needs Playwright and Pillow for Python, and Google Chrome. Run it again when a title, a tagline or a topic's main line changes.
 """
-import functools, http.server, json, pathlib, threading
+import functools, http.server, io, json, pathlib, sys, threading
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'public' / 'og'
+LANGS = sorted(f.stem for f in (ROOT / 'src/languages').glob('*.json'))
 PAGES = [t['id'] for t in sorted((json.loads(f.read_text(encoding='utf-8')) for f in (ROOT / 'src/data/topics').glob('*.json')), key=lambda t: t['order'])]
 
 
@@ -23,7 +27,7 @@ body{margin:0!important;padding:0!important;overflow:hidden}
 .shot .n{font-size:112px;line-height:1.05}
 .shot .n.s{font-size:44px;line-height:1.2}
 .shot h1{font-family:var(--display);font-size:120px;line-height:1.15;margin:14px 0 0;font-weight:700;color:var(--dye);white-space:nowrap;align-self:flex-start}
-.shot h1:lang(hi){line-height:1.36;margin:0}
+.shot h1:not(:lang(en)){line-height:calc(var(--lh) + .02);margin:0}
 .shot p{font-size:38px;line-height:1.35;margin:12px 0 0;max-width:27em}
 .shot .g{position:absolute;left:0;right:0;bottom:0;height:180px}
 .shot .g svg{width:100%;height:100%;display:block}
@@ -48,7 +52,15 @@ JS = '''([page, title, line]) => {
 }'''
 
 
+def small(picture):
+    """Few flat colours need no more than a palette: a tenth of the weight, the same picture."""
+    return Image.open(io.BytesIO(picture)).convert('RGB').quantize(96, dither=Image.Dither.NONE)
+
+
 def main():
+    langs = sys.argv[1:] or LANGS
+    if unknown := set(langs) - set(LANGS):
+        sys.exit(f'no src/languages/{unknown.pop()}.json')
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=ROOT / 'dist'))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{server.server_port}'
@@ -56,7 +68,8 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(channel='chrome', args=['--no-sandbox'])
         page = browser.new_page(viewport={'width': 1200, 'height': 630}, color_scheme='light', reduced_motion='reduce')
-        for lang, root in (('hi', '/'), ('en', '/en/')):
+        for lang in langs:
+            root = '/' if lang == 'hi' else f'/{lang}/'
             jobs = [('home', '', '', f'{root}')] + [(t, t, None, f'{root}topics/{t}/') for t in PAGES] + [(p, '', None, f'{root}{p}/') for p in ('today', 'since', 'states', 'guess', 'sources')] + [('yug', '', '', f'{root}yug/')]
             for name, topic, title, path in jobs:
                 page.goto(base + path)
@@ -68,7 +81,7 @@ def main():
                 page.evaluate(JS, [topic, title, line])
                 page.evaluate('document.fonts.ready')
                 page.wait_for_timeout(250)
-                page.screenshot(path=str(OUT / f'{lang}-{name}.png'))
+                small(page.screenshot()).save(OUT / f'{lang}-{name}.png', optimize=True)
         icon = browser.new_page(viewport={'width': 180, 'height': 180})
         svg = (ROOT / 'public' / 'favicon.svg').read_text().replace('rx="12"', 'rx="0"')
         icon.set_content(f'<body style="margin:0">{svg}</body>')

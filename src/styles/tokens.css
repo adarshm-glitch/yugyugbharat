@@ -14,6 +14,6 @@
   --wires: light-dark(#008a99, #35afc0);
   --motion: light-dark(#3248ac, #7187ee);
   --pride: light-dark(#9a43b3, #ca78c6);
-  --text: 'Inter Latin', 'Noto Devanagari', system-ui, 'Kohinoor Devanagari', sans-serif;
-  --display: 'Display', 'Display Latin', 'Inter Latin', 'Noto Devanagari', system-ui, sans-serif;
+  --text: 'Inter Latin', Letters, system-ui, sans-serif;
+  --display: 'Display', 'Display Latin', 'Inter Latin', Letters, system-ui, sans-serif;
 }

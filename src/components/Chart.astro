@@ -2,24 +2,25 @@
 import type { CollectionEntry } from 'astro:content';
 import Ruler from './Ruler.astro';
 import { at, DECADES, number, say, scale, shapes, type Point } from '../lib/chart';
-import { text, type Lang } from '../lib/i18n';
+import { fill, speaker, words, type Lang } from '../lib/i18n';
 interface Props { series: CollectionEntry<'topics'>['data']['series'][number]; topic: string; lang: Lang }
 const { series: s, topic, lang } = Astro.props;
-const t = text[lang];
+const tr = speaker(lang);
+const t = words(lang);
 const pts = s.points as Point[];
 const also = (s.also?.points ?? []) as Point[];
 const { top, bottom, y } = scale([...pts, ...also], s.max);
 const main = shapes(pts, y);
 const second = shapes(also, y);
-const unit = s.unit[lang];
+const unit = tr(s.unit);
 const first = pts[0]!;
 const last = pts[pts.length - 1]!;
 const fmt = (v: number) => say(v, s.decimals, unit);
 const ratio = last[2] / first[2];
 const change =
   s.change === 'times'
-    ? ratio >= 1 ? t.times(number(ratio, ratio < 10 ? 1 : 0)) : t.less(number((1 - ratio) * 100, 0))
-    : s.change === 'diff' ? t.more(number(last[2] - first[2], 0), unit) : '';
+    ? ratio >= 1 ? fill(t.times, { n: number(ratio, ratio < 10 ? 1 : 0) }) : fill(t.less, { n: number((1 - ratio) * 100, 0) })
+    : s.change === 'diff' ? fill(t.more, { n: number(last[2] - first[2], 0), u: unit }) : '';
 const lines = (bottom < 0 ? [top, top / 2, 0, bottom / 2] : [top, top / 2]).map((v) => {
   const py = y(v);
   // The figure on a grid line moves to the right edge when the first years would run through it.
@@ -41,7 +42,7 @@ const rows = [...new Set([...pts, ...also].map((p) => p[0]))].sort((a, b) => a -
 ---
 <figure class="chart" id={s.id} data-top={top} data-bottom={bottom}>
   <figcaption>
-    <h2>{s.name[lang]} {!/^[%₹]/.test(unit) && <small>{unit}</small>}{unit.startsWith('₹') && <small>{unit}</small>}</h2>
+    <h2>{tr(s.name)} {!/^[%₹]/.test(unit) && <small>{unit}</small>}{unit.startsWith('₹') && <small>{unit}</small>}</h2>
     {s.shape !== 'bar' && (
       <p class="tn num">
         <span><small>{first[1]}</small><b>{number(first[2], s.decimals)}{unit.startsWith('%') && '%'}</b></span>
@@ -51,10 +52,10 @@ const rows = [...new Set([...pts, ...also].map((p) => p[0]))].sort((a, b) => a -
       </p>
     )}
     {s.also && (
-      <p class="key"><span><i class="a"></i>{s.name[lang]}</span><span><i class="b"></i>{s.also.name[lang]}</span></p>
+      <p class="key"><span><i class="a"></i>{tr(s.name)}</span><span><i class="b"></i>{tr(s.also.name)}</span></p>
     )}
   </figcaption>
-  <div class="plot" tabindex="0" role="img" aria-label={t.chart(s.name[lang], first[1], fmt(first[2]), last[1], fmt(last[2]))}>
+  <div class="plot" tabindex="0" role="img" aria-label={fill(t.chart, { name: tr(s.name), a: first[1], av: fmt(first[2]), z: last[1], zv: fmt(last[2]) })}>
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       {DECADES.filter((_, i) => i % 2 === 0).map((d) => <rect class="band" x={at(d)} y="0" width={at(Math.min(d + 10, 2027)) - at(d)} height="100" />)}
       {lines.map(({ v, py }) => <path class:list={['grid', { zero: v === 0 }]} d={`M0 ${py}H100`} />)}
@@ -78,22 +79,22 @@ const rows = [...new Set([...pts, ...also].map((p) => p[0]))].sort((a, b) => a -
     </svg>
     {lines.map(({ v, py, right }) => v !== 0 && <span class:list={['ax num', { right }]} style={`top:${py}%`}>{short(v)}</span>)}
     {s.marks?.map((m) => (
-      <span class:list={['ev', { below: m.below, end: m.x > 2005, side: !m.below && y(beside(m.x)) < 16 }]} style={`left:${at(m.x)}%;top:${y(beside(m.x, m.below))}%`}>{m[lang]}</span>
+      <span class:list={['ev', { below: m.below, end: m.x > 2005, side: !m.below && y(beside(m.x)) < 16 }]} style={`--lean:${-Math.round(Math.min(50, 6 + at(m.x)))}%;left:${at(m.x)}%;top:${y(beside(m.x, m.below))}%`}>{tr(m)}</span>
     ))}
     <div class="cur" hidden><i></i><i class="b"></i><output class="num"></output></div>
   </div>
   <Ruler marks={s.breaks} />
   <div class="under">
-    {s.breaks?.map((b) => <p><i class="dia"></i><span><b class="num">{b.x}</b> {b[lang]}</span></p>)}
+    {s.breaks?.map((b) => <p><i class="dia"></i><span><b class="num">{b.x}</b> {tr(b)}</span></p>)}
     {s.gaps && <p class="pair"><span><i class="spot"></i>{t.known}</span><span><i class="dash"></i>{t.between}</span></p>}
-    {s.note && <p>{s.note[lang]}</p>}
-    <p class="src">{t.source}: {s.sources.map((q, i) => <>{i > 0 && ', '}<a href={q.url}>{q.name[lang]}</a></>)}</p>
+    {s.note && <p>{tr(s.note)}</p>}
+    <p class="src">{t.source}: {s.sources.map((q, i) => <>{i > 0 && ', '}<a href={q.url}>{tr(q.name)}</a></>)}</p>
   </div>
   <details>
     <summary>{t.all}</summary>
     <div class="scroll" tabindex="0">
       <table class="num">
-        <thead><tr><th scope="col">{t.year}</th><th scope="col">{s.name[lang]}</th>{s.also && <th scope="col">{s.also.name[lang]}</th>}</tr></thead>
+        <thead><tr><th scope="col">{t.year}</th><th scope="col">{tr(s.name)}</th>{s.also && <th scope="col">{tr(s.also.name)}</th>}</tr></thead>
         <tbody>{rows.map((r) => (
           <tr data-x={r.x} data-a={r.a?.[2]} data-b={r.b?.[2]}><th scope="row">{r.label}</th><td>{r.a ? fmt(r.a[2]) : ''}</td>{s.also && <td>{r.b ? fmt(r.b[2]) : ''}</td>}</tr>
         ))}</tbody>
@@ -138,8 +139,8 @@ const rows = [...new Set([...pts, ...also].map((p) => p[0]))].sort((a, b) => a -
   .break { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 4; opacity: 0.65; }
   .ax { position: absolute; left: 0; font-size: 0.75rem; line-height: 1; padding: 0.15rem 0.3rem 0 0; color: var(--mut); }
   .ax.right { left: auto; right: 0; padding: 0.15rem 0 0; }
-  .ev { position: absolute; transform: translate(-50%, calc(-100% - 0.6rem)); font-size: 0.8125rem; line-height: 1.2; font-weight: 600; white-space: nowrap; }
-  .ev.below { transform: translate(-50%, 0.35rem); }
+  .ev { position: absolute; transform: translate(var(--lean), calc(-100% - 0.6rem)); font-size: 0.8125rem; line-height: 1.2; font-weight: 600; white-space: nowrap; }
+  .ev.below { transform: translate(var(--lean), 0.35rem); }
   .ev.end { transform: translate(-78%, calc(-100% - 0.6rem)); }
   .ev.end.below { transform: translate(-78%, 0.35rem); }
   /* A name at the very top of the plot stands beside its year, so it never runs into the heading. */

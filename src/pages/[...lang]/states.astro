@@ -1,27 +1,17 @@
 ---
 import Icon from '../../components/Icon.astro';
 import Page from '../../layouts/Page.astro';
-import { bothLanguages, text } from '../../lib/i18n';
+import { everyLanguage, words, speaker } from '../../lib/i18n';
 import data from '../../data/play/states.json';
-export const getStaticPaths = bothLanguages;
+export const getStaticPaths = everyLanguage;
 const { lang } = Astro.props;
-const t = text[lang];
-const w = {
-  hi: { literacy: 'साक्षरता', population: 'जनसंख्या', lit: '100 में से इतने साक्षर', pop: 'करोड़ लोग', tiny: '< 0.01', year: 'जनगणना का वर्ष', play: 'दौड़ आरंभ करें', stop: 'रोकें', tap: 'किसी राज्य को छुइए, वह पूरी दौड़ में अलग रंग में दिखेगा।',
-    key: 'धारीदार पट्टी: उस वर्ष यह इस रूप में अलग राज्य नहीं था', guess: 'अनुमान, जनगणना नहीं हुई', borders: 'पुराने वर्ष और नए राज्य',
-    notes: ['1951 में झारखंड, छत्तीसगढ़ अथवा हरियाणा नहीं थे। जनगणना विभाग ने पुराने वर्षों की जनसंख्या 2011 की सीमाओं के अनुसार फिर से जोड़ी है। इसलिए 1951 का झारखंड वही भूभाग है जो 2011 में झारखंड था, और उस वर्ष के बिहार में वह नहीं गिना गया।',
-      'साक्षरता के अंक भी 2011 वाले राज्यों के नाम से छपे हैं, पर वह तालिका यह नहीं बताती कि पुराने वर्षों की सीमाएँ कैसे मिलाई गईं। 1971 तक 5 वर्ष और उससे बड़े लोग गिने गए, 1981 से 7 वर्ष और उससे बड़े।',
-      'तेलंगाना 2014 में और लद्दाख 2019 में बना, इसलिए यहाँ वे आंध्र प्रदेश और जम्मू-कश्मीर के साथ हैं। जिस वर्ष का अंक नहीं मिला, उस वर्ष वह राज्य दौड़ में नहीं है। 2011 के पश्चात की जनगणना अभी पूरी नहीं हुई।'], source: 'स्रोत' },
-  en: { literacy: 'Literacy', population: 'Population', lit: 'in 100 can read and write', pop: 'crore people', tiny: '< 0.01', year: 'Census year', play: 'Run the race', stop: 'Stop', tap: 'Tap a state to keep it coloured through the race.',
-    key: 'Striped bar: not yet a state of its own in this form', guess: 'an estimate, no census held', borders: 'Old years, new states',
-    notes: ['In 1951 there was no Jharkhand, Chhattisgarh or Haryana. The Census office has added up the population of earlier years again within the borders of 2011. So Jharkhand in 1951 is the same land that was Jharkhand in 2011, and it is not counted in Bihar for that year.',
-      'Literacy is also printed under the states of 2011, but that table does not say how it matched the old borders. Up to 1971 it covers people aged 5 and over, from 1981 people aged 7 and over.',
-      'Telangana was formed in 2014 and Ladakh in 2019, so here they are part of Andhra Pradesh and of Jammu and Kashmir. A state with no figure for a year is left out of that year. The census after 2011 is not finished yet.'], source: 'Sources' },
-}[lang];
+const tr = speaker(lang);
+const t = words(lang);
+const w = t.statesPage;
 type State = { then?: { from: number; to: number; hi: string; en: string; own?: boolean }[]; estimated?: number[] };
 // What the land was at each census: [words, 1 when it was not yet a state of its own].
-const past = (s: State) => data.years.map((y) => { const t = s.then?.find((t) => t.from <= y && y <= t.to); return t ? [t[lang], t.own ? 0 : 1] : null; });
-const rows = data.states.map((s, i) => ({ past: past(s as State), guess: data.years.map((y) => +!!(s as State).estimated?.includes(y)), n: s[lang], india: i === data.states.length - 1, literacy: s.literacy, population: s.population, me: s.en === 'Uttar Pradesh' }));
+const past = (s: State) => data.years.map((y) => { const t = s.then?.find((t) => t.from <= y && y <= t.to); return t ? [tr(t), t.own ? 0 : 1] : null; });
+const rows = data.states.map((s, i) => ({ past: past(s as State), guess: data.years.map((y) => +!!(s as State).estimated?.includes(y)), n: tr(s), india: i === data.states.length - 1, literacy: s.literacy, population: s.population, me: s.en === 'Uttar Pradesh' }));
 // Every row is in its place before the script runs: the last census, literacy, highest first.
 const last = data.years.length - 1;
 let tall = 0;
@@ -57,7 +47,7 @@ const first = new Map(rows.filter((r) => r.literacy[last] !== null).sort((a, b) 
     <p class="quiet">{w.tap}</p>
     <h2>{w.borders}</h2>
     {w.notes.map((n) => <p class="quiet">{n}</p>)}
-    <p class="quiet">{w.source}: {data.sources.map((s, i) => <>{i > 0 && ', '}<a href={s.url}>{s[lang]}</a></>)}</p>
+    <p class="quiet">{w.source}: {data.sources.map((s, i) => <>{i > 0 && ', '}<a href={s.url}>{tr(s)}</a></>)}</p>
   </div>
 </Page>
 <style>
@@ -81,7 +71,7 @@ const first = new Map(rows.filter((r) => r.literacy[last] !== null).sort((a, b) 
   li { position: absolute; inset: 0 0 auto 0; background: var(--bg); height: calc(var(--h, 2) * 1rem); transform: translateY(calc(var(--at, 0) * 1rem)); }
   li:has([aria-pressed='true']) { z-index: 1; }
   li[hidden] { display: block; visibility: hidden; opacity: 0; }
-  li button { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: 100%; height: calc(100% - 3px); padding: 0 0.6rem; border: 0; background: none; color: inherit; font: inherit; font-size: 0.9375rem; line-height: 1.1; text-align: start; cursor: pointer; }
+  li button { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: 100%; height: calc(100% - 3px); padding: 0 0.6rem; border: 0; background: none; color: inherit; font: inherit; font-size: 0.9375rem; line-height: 1.22; text-align: start; cursor: pointer; }
   li i { position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); background-color: color-mix(in oklab, var(--wires) 30%, var(--bg)); border-radius: 0 4px 4px 0; }
   li .n, li b { position: relative; }
   li b { font-weight: 650; }
@@ -89,7 +79,7 @@ const first = new Map(rows.filter((r) => r.literacy[last] !== null).sort((a, b) 
   li button[aria-pressed='true'] .n, .india .n { font-weight: 750; }
   li.india i { background-color: color-mix(in oklab, var(--ink) 26%, var(--bg)); }
   li.past i, .key i { background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in oklab, var(--bg) 70%, transparent) 5px 8px); }
-  small { display: block; font-size: 0.75rem; line-height: 1.25; font-weight: 450; color: color-mix(in oklab, var(--ink) 78%, var(--bg)); }
+  small { display: block; font-size: 0.75rem; line-height: 1.32; font-weight: 450; color: color-mix(in oklab, var(--ink) 78%, var(--bg)); }
   small:empty { display: none; }
   .key { display: flex; align-items: center; gap: 0.5rem; margin: 0.9rem 0 0; font-size: 0.875rem; line-height: 1.35; }
   .key i { flex: none; width: 1.75rem; height: 1rem; border-radius: 3px; background-color: color-mix(in oklab, var(--wires) 45%, var(--bg)); }

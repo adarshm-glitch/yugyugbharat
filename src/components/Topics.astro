@@ -2,17 +2,18 @@
 // The other stories of the same chapter.
 import Icon from './Icon.astro';
 import { allTopics, CHAPTERS } from '../lib/chapters';
-import { text, to, type Lang } from '../lib/i18n';
+import { words, to, type Lang, speaker } from '../lib/i18n';
 interface Props { lang: Lang; current: string }
 const { lang, current } = Astro.props;
+const tr = speaker(lang);
 const all = await allTopics();
 const me = all.find((x) => x.id === current)!;
 const chapter = CHAPTERS.find((c) => c.id === me.chapter)!;
 const topics = all.filter((x) => x.chapter === me.chapter);
 ---
-<nav class="topics" aria-label={text[lang].chapter} style={`--dye:var(--${chapter.id})`}>
-  <a class="up" href={`${to(lang, '/yug/')}#${chapter.id}`}>{chapter.name[lang]}</a>
-  {topics.map((x) => <a href={to(lang, `/topics/${x.id}/`)} aria-current={x.id === current ? 'page' : undefined}><Icon name={x.icon} />{x.name[lang]}</a>)}
+<nav class="topics" aria-label={words(lang).chapter} style={`--dye:var(--${chapter.id})`}>
+  <a class="up" href={`${to(lang, '/yug/')}#${chapter.id}`}>{words(lang).chapters[chapter.id].name}</a>
+  {topics.map((x) => <a href={to(lang, `/topics/${x.id}/`)} aria-current={x.id === current ? 'page' : undefined}><Icon name={x.icon} />{tr(x.name)}</a>)}
 </nav>
 <style>
   .topics { display: flex; flex-wrap: wrap; gap: 3px; }

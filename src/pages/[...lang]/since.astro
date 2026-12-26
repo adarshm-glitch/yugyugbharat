@@ -3,24 +3,13 @@ import DateBox from '../../components/DateBox.astro';
 import Ruler from '../../components/Ruler.astro';
 import Weave from '../../components/Weave.astro';
 import Page from '../../layouts/Page.astro';
-import { bothLanguages, text, to } from '../../lib/i18n';
+import { everyLanguage, language, words, to } from '../../lib/i18n';
 import { counts, eventList, sinceData } from '../../lib/play';
-export const getStaticPaths = bothLanguages;
+export const getStaticPaths = everyLanguage;
 const { lang } = Astro.props;
-const t = text[lang];
-const data = JSON.stringify({ series: await sinceData(lang), events: eventList(lang), counts: await counts() }).replaceAll('<', '\\u003c');
-const w = {
-  hi: {
-    kinds: ['जन्म', 'विवाह', 'पहला कार्य-दिवस', 'कोई और दिन'], what: 'यह तिथि किस दिन की है?', private: 'यह तिथि आपके फ़ोन में ही रहती है, कहीं भेजी नहीं जाती।',
-    example: 'कोई तिथि लिखिए, अथवा इनमें से किसी वर्ष को देखिए', changed: 'तब और अब', saw: 'इस बीच देश में', events: 'स्मरणीय दिन', share: 'चित्र भेजें',
-    note: '“तब” के साथ वह वर्ष लिखा है, जिसका सबसे निकट का अंक मिला। गिनती आपकी तिथि के पश्चात के वर्षों की है।',
-  },
-  en: {
-    kinds: ['Birth', 'Wedding', 'First day at work', 'Another day'], what: 'What is this date?', private: 'The date stays on your phone. It is not sent anywhere.',
-    example: 'Enter a date, or look at one of these years', changed: 'Then and now', saw: 'In the years between', events: 'The big days', share: 'Share as a picture',
-    note: 'The year beside each “then” is the nearest one with a figure. Counts cover the years after your date.',
-  },
-}[lang];
+const t = words(lang);
+const data = JSON.stringify({ series: await sinceData(lang), events: eventList(lang), counts: await counts(), w: t.sincePage, months: language(lang).months, weekdays: language(lang).weekdays }).replaceAll('<', '\\u003c');
+const w = t.sincePage;
 ---
 <Page lang={lang} path="/since/" title={t.since} description={t.sinceDescription} picture="since">
   <div class="sheet" data-story data-lang={lang} data-topics={to(lang, '/topics/')} data-site={t.site}>
@@ -110,18 +99,19 @@ const w = {
 </style>
 <script>
   import { at, number, say } from '../../lib/chart';
+  import type words from '../../data/words.json';
   interface Line { t: string; id: string; c: string; name: string; unit: string; d: number; p: [number, string, number][] }
   const root = document.querySelector<HTMLElement>('[data-story]')!;
-  const hi = root.dataset.lang === 'hi';
-  const { series, events, counts } = JSON.parse(document.getElementById('play')!.textContent!) as {
-    series: Line[]; events: [string, string][];
+  type Said<T> = T extends { hi: string } ? string : T extends (infer U)[] ? Said<U>[] : { [K in keyof T]: Said<T[K]> };
+  const { series, events, counts, w, months, weekdays } = JSON.parse(document.getElementById('play')!.textContent!) as {
+    series: Line[]; events: [string, string][]; w: Said<(typeof words)['sincePage']>; months: string[]; weekdays: string[];
     counts: { elections: number[]; states: string[]; satellites: [number, number][]; medals: [number, number][]; heritage: [number, number][]; hundred: [number, number][] };
   };
   const $ = <T extends HTMLElement>(q: string) => root.querySelector<T>(q)!;
   const DAY = 86400000;
   const utc = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
   const today = new Date().toLocaleDateString('en-CA');
-  const locale = hi ? 'hi-IN-u-nu-latn' : 'en-IN';
+  const fill = (sentence: string, values: Record<string, string | number>) => sentence.replace(/\{(\w+)\}/g, (s, k: string) => String(values[k] ?? s));
   const kind = () => +root.querySelector<HTMLInputElement>('[name=kind]:checked')!.value;
   const near = (p: Line['p'], y: number) => p.reduce((a, b) => (Math.abs(b[0] - y) < Math.abs(a[0] - y) ? b : a));
   const plain = (l: Line, v: number) => say(v, l.d, /^[%₹]/.test(l.unit) ? l.unit : '').trim();
@@ -146,20 +136,17 @@ const w = {
     const gone = Math.round((utc(today) - utc(iso)) / DAY);
     const d = new Date(utc(iso));
     root.querySelector<HTMLInputElement>('#day')!.value = iso;
-    $('.weekday').textContent = d.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-    $('.big').textContent = hi ? `${number(gone, 0)} दिन` : `${number(gone, 0)} days`;
+    $('.weekday').textContent = `${weekdays[d.getUTCDay()]}, ${d.getUTCDate()} ${months[d.getUTCMonth()]} ${y}`;
+    $('.big').textContent = fill(w.days, { n: number(gone, 0) });
     const republic = utc('1950-01-26');
     const part = Math.min(100, ((utc(today) - utc(iso)) / (utc(today) - republic)) * 100);
     const p = number(part, part < 10 ? 1 : 0);
-    $('.part').textContent =
-      iso <= '1950-01-26'
-        ? hi ? 'यह तिथि हमारे गणतंत्र से भी पुरानी है। पूरी यात्रा इसके पश्चात की है।' : 'This date is older than the republic itself. The whole journey came after it.'
-        : hi ? `गणतंत्र की ${p}% यात्रा ${['आपने देखी है', 'आपके विवाह के पश्चात की है', 'आपके कार्यारंभ के पश्चात की है', 'इस दिन के पश्चात की है'][k]}।` : `${p}% of the republic’s journey has happened ${['in your lifetime', 'since your wedding', 'since your first day at work', 'since this day'][k]}.`;
+    $('.part').textContent = iso <= '1950-01-26' ? w.older : fill(w.part[k]!, { p });
     $('.pair').style.setProperty('--at', `${Math.max(0, at(y + (d.getUTCMonth() + 0.5) / 12))}%`);
 
     const h = counts.hundred.reduce((a, b) => (Math.abs(b[0] - y) < Math.abs(a[0] - y) ? b : a));
     const h1 = counts.hundred.at(-1)!;
-    $('.hy').textContent = hi ? `जो ${h[0]} में ₹100 में आता था, आज` : `What cost ₹100 in ${h[0]} now costs`;
+    $('.hy').textContent = fill(w.hundred, { y: h[0] });
     $('.hundred strong').textContent = `₹${number((100 * h1[1]) / h[1], 0)}`;
     $('.hundred').title = `${h1[0]}`;
 
@@ -171,24 +158,24 @@ const w = {
     }).join('');
 
     const after = (list: [number, number][]) => list.reduce((n, [x, v]) => n + (x > y ? v : 0), 0);
-    const tally: [number, string, string][] = [
-      [counts.elections.filter((x) => x > y).length, 'लोकसभा चुनाव', 'Lok Sabha elections'],
-      [counts.states.filter((x) => x > iso).length, 'नए राज्य बने', 'new states formed'],
-      [after(counts.satellites), 'भारतीय उपग्रह छोड़े गए', 'Indian satellites launched'],
-      [after(counts.medals), 'ओलंपिक और एशियाई पदक', 'Olympic and Asian Games medals'],
-      [after(counts.heritage), 'स्थल विश्व धरोहर बने', 'sites joined World Heritage'],
-      [Math.max(0, +today.slice(0, 4) - y - (today.slice(5) < '01-26' ? 1 : 0)), 'गणतंत्र दिवस', 'Republic Days'],
+    const tally: [number, string][] = [
+      [counts.elections.filter((x) => x > y).length, w.tally[0]!],
+      [counts.states.filter((x) => x > iso).length, w.tally[1]!],
+      [after(counts.satellites), w.tally[2]!],
+      [after(counts.medals), w.tally[3]!],
+      [after(counts.heritage), w.tally[4]!],
+      [Math.max(0, +today.slice(0, 4) - y - (today.slice(5) < '01-26' ? 1 : 0)), w.tally[5]!],
     ];
-    $('.counts').innerHTML = tally.filter(([n]) => n > 0).map(([n, a, b]) => `<li><b>${n}</b><span>${hi ? a : b}</span></li>`).join('');
+    $('.counts').innerHTML = tally.filter(([n]) => n > 0).map(([n, what]) => `<li><b>${n}</b><span>${what}</span></li>`).join('');
 
     const age = (when: string) => {
       const n = years(iso, when);
-      if (when.slice(0, 4) === iso.slice(0, 4)) return hi ? 'उसी वर्ष' : 'that same year';
-      if (k === 0) return n < 1 ? (hi ? 'आप एक वर्ष के भी नहीं थे' : 'you were not yet one') : hi ? `आप ${n} वर्ष के थे` : `you were ${n}`;
-      return n < 1 ? (hi ? 'एक वर्ष के भीतर' : 'within a year') : hi ? `${n} वर्ष पश्चात` : `${n} ${n === 1 ? 'year' : 'years'} later`;
+      if (when.slice(0, 4) === iso.slice(0, 4)) return w.sameYear;
+      if (k === 0) return n < 1 ? w.notOne : fill(w.you, { n });
+      return n < 1 ? w.within : fill(w.later, { n });
     };
     $('.events').innerHTML = events.filter(([when]) => when.slice(0, 4) >= iso.slice(0, 4)).map(([when, what]) => {
-      const before = when < iso ? (hi ? 'उसी वर्ष' : 'that same year') : age(when);
+      const before = when < iso ? w.sameYear : age(when);
       return `<li><b>${when.slice(0, 4)}</b> ${what} <small>${before}</small></li>`;
     }).join('');
     $('.story').hidden = false;

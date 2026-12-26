@@ -1,6 +1,6 @@
 # The Sunday refresh
 
-`public/data/today.json` is the only home of the page "आज का भारत / Aaj Ka Bharat". Read it with `python3 tools/today.py show <table>`, change it with `python3 tools/today.py apply edits.json` (keep edits.json outside the repository), then add the English, build, and push once.
+`public/data/today.json` is the only home of the page "आज का भारत / Aaj Ka Bharat". Read it with `python3 tools/today.py show <table>`, change it with `python3 tools/today.py apply edits.json` (keep edits.json outside the repository), then add the new phrases in every language, build, and push once.
 
 ## Language
 
@@ -62,7 +62,7 @@ Stats: `s` is "year|value;…" from old to new; a year is 2025, 2025-26, 2026M11
 ## Finish
 
 1. `python3 tools/shuddh.py` ends at 0.
-2. `python3 tools/english.py` lists phrases without English; write them as {"हिन्दी": "English"} in a file outside the repository and run `python3 tools/english.py add <file>` until it ends at 0. Numbers and the signs | and ; stay as they are.
+2. `npm run languages -- missing all <file>` writes the new phrases of every language into one file outside the repository. Fill in each language (`docs/languages.md` says how phrases and words are written), then `npm run languages -- add all <file>`, until `npm run languages` shows 100% for all. A phrase left out shows in English, never as an error. Sanskrit needs none: its project details stay in Hindi.
 3. `npm ci && npm run build` finishes without errors.
-4. `git diff --stat` shows only `public/data/today.json` and `src/dashboard/english.json` (and a topic file, if a new yearly figure was added to its `points`). One commit, one push to `main`, never forced: each push uses Netlify credits.
+4. `git diff --stat` shows only `public/data/today.json` and `src/languages/*.json` (and a topic file, if a new yearly figure was added to its `points`). One commit, one push to `main`, never forced: each push uses Netlify credits.
 5. The owner's Claude dashboard shows a copy of the same rows: `python3 tools/today.py split <folder>` writes its eight files.

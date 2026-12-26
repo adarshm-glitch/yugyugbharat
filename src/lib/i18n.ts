@@ -1,141 +1,84 @@
-export type Lang = 'hi' | 'en';
-export const LANGS: Lang[] = ['hi', 'en'];
+import all from '../data/words.json';
+import names from '../fonts/names.json';
+import { finder } from './phrases.js';
 
-/** The address of a page in one language: Hindi at the root, English under /en. */
-export const to = (lang: Lang, path = '/') => (lang === 'en' ? `/en${path}` : path);
+/** One file of src/languages. A new file there is a new language on every page; docs/languages.md says how. */
+export interface LanguageFile {
+  language: {
+    /** Its own name, and its name in English. */
+    name: string; english: string;
+    /** Its place in the language menu. */
+    order: number;
+    /** One of the scripts in src/fonts/scripts.json. */
+    script: string;
+    locale: string;
+    /** Shown where a phrase is missing: "en" or "hi". */
+    fallback?: 'en' | 'hi';
+    /** The language of the project details on "Aaj Ka Bharat", if they are not translated. */
+    details?: string;
+    /** True until a fluent reader has checked it: the foot of every page says so. */
+    review?: boolean;
+    months: string[]; weekdays: string[];
+    /** Short names for any of the five tabs of "Aaj Ka Bharat", where the usual word is too long for a phone. */
+    tabs?: Record<string, { name: string; short: string }>;
+  };
+  places: Record<string, string>;
+  /** Words of the dashboard itself that differ from the same Hindi phrase elsewhere. */
+  page?: Record<string, string>;
+  phrases: Record<string, string>;
+}
+export type Lang = string;
+export interface Both { hi: string; en: string }
 
-/** getStaticPaths for a page that exists in both languages. */
-export const bothLanguages = () => LANGS.map((lang) => ({ params: { lang: lang === 'hi' ? undefined : lang }, props: { lang } }));
+const files = import.meta.glob<LanguageFile>('../languages/*.json', { eager: true, import: 'default' });
+export const LANGUAGES = Object.entries(files)
+  .map(([path, file]) => ({ code: path.match(/([\w-]+)\.json$/)![1]!, ...file.language, places: file.places, page: file.page, find: finder({ ...file, months: file.language.months }) }))
+  .sort((a, b) => a.order - b.order);
+export const LANGS: Lang[] = LANGUAGES.map((l) => l.code);
+export const language = (lang: Lang) => {
+  const found = LANGUAGES.find((l) => l.code === lang);
+  if (!found) throw new Error(`no src/languages/${lang}.json`);
+  return found;
+};
 
-export const text = {
-  hi: {
-    site: 'युग युग भारत',
-    tagline: 'गणतंत्र की यात्रा और आज का भारत',
-    description: '1950 से अब तक भारत कहाँ से कहाँ पहुँचा और आज क्या बन रहा है: जीवन, आय, खेती, बिजली, रेल, विज्ञान और खेल, एक ही स्थान पर।',
-    history: 'युग युग भारत',
-    historyPlain: '1950 से अब तक',
-    historyLine: 'गणतंत्र बनने से आज तक की यात्रा',
-    historyDescription: 'गणतंत्र बनने से आज तक की यात्रा: जनसंख्या, स्वास्थ्य, शिक्षा, आय, महँगाई, खेती, जल, बिजली, रेल, सड़क, चुनाव, विज्ञान और खेल।',
-    homeLink: 'पहला पन्ना',
-    open: 'देखिए',
-    since: 'मेरे समय से',
-    sinceNav: 'मेरा समय',
-    sincePlain: 'अपनी जन्मतिथि लिखिए और देखिए, तब से देश कितना आगे बढ़ा',
-    sinceDescription: 'जन्म, विवाह अथवा पहले कार्य-दिवस की तिथि लिखिए और देखिए, उस दिन से आज तक देश कितना आगे बढ़ा।',
-    date: 'तिथि',
-    go: 'देखें',
-    guess: 'बूझो तो जानें',
-    guessPlain: 'अपने देश को कितना जानते हैं आप? सात प्रश्नों में परखिए',
-    guessDescription: 'अपने देश को कितना जानते हैं आप? भारत के वास्तविक अंकों से बने सात प्रश्नों का खेल।',
-    states: 'राज्यों की दौड़',
-    statesPlain: 'साक्षरता और जनसंख्या में कौन सा राज्य कब आगे रहा',
-    statesDescription: 'साक्षरता और जनसंख्या में कौन सा राज्य कब आगे रहा: 1951 से 2011 तक की सात जनगणनाएँ, एक दौड़ के रूप में।',
-    chapter: 'इसी अध्याय से',
-    nextTopic: 'अगली कहानी',
-    skip: 'सीधे मुख्य भाग पर जाएँ',
-    menu: 'मुख्य मेन्यू',
-    today: 'आज का भारत',
-    todayTitle: 'आज का भारत',
-    todayPlain: 'देश में अभी क्या बन रहा है',
-    todayLine: 'सड़क से अंतरिक्ष तक, कौन सा काम कहाँ पहुँचा',
-    todayDescription: 'देश में अभी क्या बन रहा है और कौन सा काम कहाँ तक पहुँचा: सड़क, रेल, उद्योग, राजकाज और विज्ञान, स्रोत सहित।',
-    sources: 'प्रमाण',
-    otherLang: 'English',
-    topics: 'विषय चुनें',
-    pick: 'किसी भी पट्टी को छुइए, पूरी कहानी खुल जाएगी',
-    times: (n: string) => `${n} गुना`,
-    less: (n: string) => `${n}% घटा`,
-    more: (n: string, u: string) => `+${n} ${u}`,
-    touch: 'रेखा पर उँगली फेरिए, उस वर्ष का अंक दिखेगा',
-    known: 'इस वर्ष का अंक है',
-    between: 'बीच के वर्षों का अंक नहीं मिला',
-    all: 'सभी अंक देखें',
-    year: 'वर्ष',
-    source: 'स्रोत',
-    csv: 'CSV डाउनलोड करें',
-    chart: (name: string, a: string, av: string, z: string, zv: string) => `${name}: ${a} में ${av}, ${z} में ${zv}`,
-    sourcesLine: 'कौन सा अंक कहाँ से लिया गया और किन वर्षों का है',
-    sourcesDescription: 'युग युग भारत का कौन सा अंक कहाँ से लिया गया, किन वर्षों का है और उसे कैसे डाउनलोड करें।',
-    coverage: 'खड़ी रेखा: उस वर्ष का अंक मिला है',
-    points: (n: number) => `${n} वर्ष`,
-    method: 'अंक कैसे दिखाए गए हैं',
-    rules: [
-      ['पहले शासकीय स्रोत', 'जहाँ लंबे समय के शासकीय अंक नहीं मिले, वहाँ World Bank के अंक लिए हैं।'],
-      ['वित्त वर्ष', '1950-51 जैसा वर्ष 1951 पर रखा है, क्योंकि वह उसी वर्ष पूरा हुआ।'],
-      ['जो नहीं मिला, वह नहीं भरा', 'जिन वर्षों का अंक नहीं मिला, वहाँ रेखा टूटी हुई है।'],
-      ['परिभाषा बदली तो चिह्न', 'नए आधार वर्ष अथवा नई परिभाषा पर ◇ लगा है।'],
-      ['महँगाई', 'प्रति व्यक्ति आय 2011-12 के मूल्यों पर है, जिससे सभी वर्षों की तुलना ठीक हो।'],
-      ['स्मरणीय दिन', '“मेरे समय से” में दी गई घटनाएँ सर्वविदित तिथियाँ हैं, उनके साथ अलग स्रोत नहीं जोड़ा गया।'],
-    ],
-    todaySources: 'यहाँ की प्रत्येक पंक्ति खोलने पर उसका स्रोत दिखता है।',
-    checked: 'पिछली जाँच',
-    footer: 'यह एक निजी प्रयास है, शासकीय वेबसाइट नहीं। भारत शासन अथवा किसी मंत्रालय से इसका कोई संबंध नहीं है।',
-    lost: 'यह पन्ना नहीं मिला',
-    home: 'पहले पन्ने पर जाएँ',
-  },
-  en: {
-    site: 'Yug Yug Bharat',
-    tagline: 'The journey of a republic, and India today',
-    description: 'How far India has come since 1950, and what it is building today: lives, incomes, farms, electricity, railways, science and sport in one place.',
-    history: 'Yug Yug Bharat',
-    historyPlain: 'India since 1950',
-    historyLine: 'The journey since we became a republic',
-    historyDescription: 'The journey since we became a republic: population, health, schools, income, prices, farms, water, electricity, railways, roads, elections, science and sport.',
-    homeLink: 'First page',
-    open: 'Open',
-    since: 'In My Time',
-    sinceNav: 'My Time',
-    sincePlain: 'Enter your date of birth and see how far the country has come since',
-    sinceDescription: 'Enter the date you were born, married or started work, and see how India has changed from that day to this.',
-    date: 'Date',
-    go: 'Show me',
-    guess: 'Guess India',
-    guessPlain: 'How well do you know your country? Find out in seven questions',
-    guessDescription: 'How well do you know your country? A game of seven questions made from real figures about India.',
-    states: 'Race of the States',
-    statesPlain: 'Which state led in literacy and population, and when',
-    statesDescription: 'Which state led in literacy and population, and when: seven censuses from 1951 to 2011, run as a race.',
-    chapter: 'In this chapter',
-    nextTopic: 'Next story',
-    skip: 'Skip to the page',
-    menu: 'Main menu',
-    today: 'Aaj Ka Bharat',
-    todayTitle: 'Aaj Ka Bharat',
-    todayPlain: 'India today: what the country is building',
-    todayLine: 'From roads to space, how far each work has come',
-    todayDescription: 'What the country is building now and how far each work has come: roads, rail, industry, governance and science, with sources.',
-    sources: 'Proof',
-    otherLang: 'हिन्दी',
-    topics: 'Choose a topic',
-    pick: 'Touch any band and its full story opens',
-    times: (n: string) => `${n} times`,
-    less: (n: string) => `${n}% lower`,
-    more: (n: string, u: string) => `+${n} ${u}`,
-    touch: 'Slide a finger along a line to read any year',
-    known: 'Figure for this year',
-    between: 'No figures in between',
-    all: 'All figures',
-    year: 'Year',
-    source: 'Source',
-    csv: 'Download CSV',
-    chart: (name: string, a: string, av: string, z: string, zv: string) => `${name}: ${av} in ${a}, ${zv} in ${z}`,
-    sourcesLine: 'Where every figure comes from, and which years it covers',
-    sourcesDescription: 'The source, years and download of every figure on Yug Yug Bharat.',
-    coverage: 'Upright line: a figure was found for that year',
-    points: (n: number) => `${n} years`,
-    method: 'How the figures are shown',
-    rules: [
-      ['Official sources first', 'Where no long official series was found, the figure is from the World Bank.'],
-      ['Financial years', 'A year such as 1950-51 sits at 1951 on the timeline, when it ended.'],
-      ['Missing years stay missing', 'The line is broken wherever no figure exists.'],
-      ['Changed definitions are marked', 'A new base year or a new definition carries a ◇.'],
-      ['Inflation', 'Income per person is at 2011-12 prices, so years can be compared fairly.'],
-      ['The big days', 'The events in “In My Time” are well-known dates; no separate source is given for each.'],
-    ],
-    todaySources: 'Open any row there to see where it came from.',
-    checked: 'Last checked',
-    footer: 'A personal, unofficial project. It is not connected with the Government of India or any ministry.',
-    lost: 'Page not found',
-    home: 'Go to the first page',
-  },
-} as const;
+/** The address of a page in one language: Hindi at the root, the others under their code. */
+export const to = (lang: Lang, path = '/') => (lang === 'hi' ? path : `/${lang}${path}`);
+
+/** getStaticPaths for a page that exists in every language. */
+export const everyLanguage = () => LANGS.map((lang) => ({ params: { lang: lang === 'hi' ? undefined : lang }, props: { lang } }));
+
+/** Says a text that exists in Hindi and English in any language. */
+export const speaker = (lang: Lang) => {
+  const { find, fallback = 'en' } = language(lang);
+  return (both: Both): string => (lang === 'hi' ? both.hi : lang === 'en' ? both.en : find(both.hi) ?? both[fallback]);
+};
+
+type Said<T> = T extends Both ? string : T extends readonly (infer U)[] ? Said<U>[] : { [K in keyof T]: Said<T[K]> };
+const said = (value: unknown, say: (b: Both) => string): unknown => {
+  if (Array.isArray(value)) return value.map((v) => said(v, say));
+  const o = value as Record<string, unknown>;
+  return typeof o.hi === 'string' ? say(o as unknown as Both) : Object.fromEntries(Object.entries(o).map(([k, v]) => [k, said(v, say)]));
+};
+const made = new Map<Lang, Said<typeof all>>();
+/** Every word of src/data/words.json in one language. */
+export const words = (lang: Lang) => {
+  if (!made.has(lang)) {
+    const own = said(all, speaker(lang)) as Said<typeof all>;
+    for (const [id, tab] of Object.entries(language(lang).tabs ?? {})) own.tabs[id as keyof typeof own.tabs].name = tab.name;
+    made.set(lang, own);
+  }
+  return made.get(lang)!;
+};
+
+/** Puts values into a sentence: fill('{n} days', { n: 3 }). */
+export const fill = (sentence: string, values: Record<string, string | number>) => sentence.replace(/\{(\w+)\}/g, (s, k: string) => String(values[k] ?? s));
+
+/** 2026-12-25 → 25 December 2026, with the language's own month. */
+export const sayDate = (lang: Lang, iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d} ${language(lang).months[m! - 1]} ${y}`;
+};
+
+/** The site's name is set in one line, so a longer name is set smaller. tools/fonts.mjs measures it in its own letters;
+ *  5.9 letter heights is what the narrowest phone has room for. */
+export const nameSize = (lang: Lang) => +Math.min(1, 5.9 / ((names as Record<string, number>)[lang] ?? 8.5)).toFixed(3);

@@ -1,6 +1,6 @@
 import events from '../data/play/events.json';
 import { allTopics } from './chapters';
-import type { Lang } from './i18n';
+import { speaker, type Lang } from './i18n';
 
 /** What the date page compares, in this order: topic/series, and a shorter name where the chart's own is long. */
 const SINCE: [string, string][] = [
@@ -23,16 +23,17 @@ const GUESS: [string, string][] = [
 
 const pick = async (list: [string, string][], lang: Lang) => {
   const topics = await allTopics();
+  const tr = speaker(lang);
   return list.map(([topicId, id]) => {
     const topic = topics.find((x) => x.id === topicId);
     const s = topic?.series.find((q) => q.id === id);
     if (!topic || !s) throw new Error(`play: ${topicId}/${id} is not in src/data/topics`);
-    return { t: topicId, id, c: topic.chapter, name: s.name[lang], unit: s.unit[lang], d: s.decimals, max: s.max ?? 0, p: s.points as [number, string, number][] };
+    return { t: topicId, id, c: topic.chapter, name: tr(s.name), unit: tr(s.unit), d: s.decimals, max: s.max ?? 0, p: s.points as [number, string, number][] };
   });
 };
 export const sinceData = (lang: Lang) => pick(SINCE, lang);
 export const guessData = (lang: Lang) => pick(GUESS, lang);
-export const eventList = (lang: Lang) => events.map(([day, hi, en]) => [day!, (lang === 'hi' ? hi : en)!] as const);
+export const eventList = (lang: Lang) => events.map(([day, hi, en]) => [day!, speaker(lang)({ hi: hi!, en: en! })] as const);
 
 /** Counted between the date and today. States: each new one since 1960, by the day it was formed. */
 export const counts = async () => {

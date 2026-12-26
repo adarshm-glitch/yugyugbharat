@@ -1,0 +1,208 @@
+{
+  "site": {"hi": "युग युग भारत", "en": "Yug Yug Bharat"},
+  "tagline": {"hi": "गणतंत्र की यात्रा और आज का भारत", "en": "The journey of a republic, and India today"},
+  "description": {"hi": "1950 से अब तक भारत कहाँ से कहाँ पहुँचा और आज क्या बन रहा है: जीवन, आय, खेती, बिजली, रेल, विज्ञान और खेल, एक ही स्थान पर।", "en": "How far India has come since 1950, and what it is building today: lives, incomes, farms, electricity, railways, science and sport in one place."},
+  "history": {"hi": "युग युग भारत", "en": "Yug Yug Bharat"},
+  "historyPlain": {"hi": "1950 से अब तक", "en": "India since 1950"},
+  "historyLine": {"hi": "गणतंत्र बनने से आज तक की यात्रा", "en": "The journey since we became a republic"},
+  "historyDescription": {"hi": "गणतंत्र बनने से आज तक की यात्रा: जनसंख्या, स्वास्थ्य, शिक्षा, आय, महँगाई, खेती, जल, बिजली, रेल, सड़क, चुनाव, विज्ञान और खेल।", "en": "The journey since we became a republic: population, health, schools, income, prices, farms, water, electricity, railways, roads, elections, science and sport."},
+  "homeLink": {"hi": "पहला पन्ना", "en": "First page"},
+  "open": {"hi": "देखिए", "en": "Open"},
+  "since": {"hi": "मेरे समय से", "en": "In My Time"},
+  "sinceNav": {"hi": "मेरा समय", "en": "My Time"},
+  "sincePlain": {"hi": "अपनी जन्मतिथि लिखिए और देखिए, तब से देश कितना आगे बढ़ा", "en": "Enter your date of birth and see how far the country has come since"},
+  "sinceDescription": {"hi": "जन्म, विवाह अथवा पहले कार्य-दिवस की तिथि लिखिए और देखिए, उस दिन से आज तक देश कितना आगे बढ़ा।", "en": "Enter the date you were born, married or started work, and see how India has changed from that day to this."},
+  "date": {"hi": "तिथि", "en": "Date"},
+  "go": {"hi": "देखें", "en": "Show me"},
+  "guess": {"hi": "बूझो तो जानें", "en": "Guess India"},
+  "guessPlain": {"hi": "अपने देश को कितना जानते हैं आप? सात प्रश्नों में परखिए", "en": "How well do you know your country? Find out in seven questions"},
+  "guessDescription": {"hi": "अपने देश को कितना जानते हैं आप? भारत के वास्तविक अंकों से बने सात प्रश्नों का खेल।", "en": "How well do you know your country? A game of seven questions made from real figures about India."},
+  "states": {"hi": "राज्यों की दौड़", "en": "Race of the States"},
+  "statesPlain": {"hi": "साक्षरता और जनसंख्या में कौन सा राज्य कब आगे रहा", "en": "Which state led in literacy and population, and when"},
+  "statesDescription": {"hi": "साक्षरता और जनसंख्या में कौन सा राज्य कब आगे रहा: 1951 से 2011 तक की सात जनगणनाएँ, एक दौड़ के रूप में।", "en": "Which state led in literacy and population, and when: seven censuses from 1951 to 2011, run as a race."},
+  "chapter": {"hi": "इसी अध्याय से", "en": "In this chapter"},
+  "nextTopic": {"hi": "अगली कहानी", "en": "Next story"},
+  "skip": {"hi": "सीधे मुख्य भाग पर जाएँ", "en": "Skip to the page"},
+  "menu": {"hi": "मुख्य मेन्यू", "en": "Main menu"},
+  "today": {"hi": "आज का भारत", "en": "Aaj Ka Bharat"},
+  "todayTitle": {"hi": "आज का भारत", "en": "Aaj Ka Bharat"},
+  "todayPlain": {"hi": "देश में अभी क्या बन रहा है", "en": "India today: what the country is building"},
+  "todayLine": {"hi": "सड़क से अंतरिक्ष तक, कौन सा काम कहाँ पहुँचा", "en": "From roads to space, how far each work has come"},
+  "todayDescription": {"hi": "देश में अभी क्या बन रहा है और कौन सा काम कहाँ तक पहुँचा: सड़क, रेल, उद्योग, राजकाज और विज्ञान, स्रोत सहित।", "en": "What the country is building now and how far each work has come: roads, rail, industry, governance and science, with sources."},
+  "sources": {"hi": "प्रमाण", "en": "Proof"},
+  "topics": {"hi": "विषय चुनें", "en": "Choose a topic"},
+  "pick": {"hi": "किसी भी पट्टी को छुइए, पूरी कहानी खुल जाएगी", "en": "Touch any band and its full story opens"},
+  "times": {"hi": "{n} गुना", "en": "{n} times"},
+  "less": {"hi": "{n}% घटा", "en": "{n}% lower"},
+  "more": {"hi": "+{n} {u}", "en": "+{n} {u}"},
+  "touch": {"hi": "रेखा पर उँगली फेरिए, उस वर्ष का अंक दिखेगा", "en": "Slide a finger along a line to read any year"},
+  "known": {"hi": "इस वर्ष का अंक है", "en": "Figure for this year"},
+  "between": {"hi": "बीच के वर्षों का अंक नहीं मिला", "en": "No figures in between"},
+  "all": {"hi": "सभी अंक देखें", "en": "All figures"},
+  "year": {"hi": "वर्ष", "en": "Year"},
+  "source": {"hi": "स्रोत", "en": "Source"},
+  "csv": {"hi": "CSV डाउनलोड करें", "en": "Download CSV"},
+  "chart": {"hi": "{name}: {a} में {av}, {z} में {zv}", "en": "{name}: {av} in {a}, {zv} in {z}"},
+  "sourcesLine": {"hi": "कौन सा अंक कहाँ से लिया गया और किन वर्षों का है", "en": "Where every figure comes from, and which years it covers"},
+  "sourcesDescription": {"hi": "युग युग भारत का कौन सा अंक कहाँ से लिया गया, किन वर्षों का है और उसे कैसे डाउनलोड करें।", "en": "The source, years and download of every figure on Yug Yug Bharat."},
+  "coverage": {"hi": "खड़ी रेखा: उस वर्ष का अंक मिला है", "en": "Upright line: a figure was found for that year"},
+  "points": {"hi": "{n} वर्ष", "en": "{n} years"},
+  "method": {"hi": "अंक कैसे दिखाए गए हैं", "en": "How the figures are shown"},
+  "rules": [
+    [
+      {"hi": "पहले शासकीय स्रोत", "en": "Official sources first"},
+      {"hi": "जहाँ लंबे समय के शासकीय अंक नहीं मिले, वहाँ World Bank के अंक लिए हैं।", "en": "Where no long official series was found, the figure is from the World Bank."}
+    ],
+    [
+      {"hi": "वित्त वर्ष", "en": "Financial years"},
+      {"hi": "1950-51 जैसा वर्ष 1951 पर रखा है, क्योंकि वह उसी वर्ष पूरा हुआ।", "en": "A year such as 1950-51 sits at 1951 on the timeline, when it ended."}
+    ],
+    [
+      {"hi": "जो नहीं मिला, वह नहीं भरा", "en": "Missing years stay missing"},
+      {"hi": "जिन वर्षों का अंक नहीं मिला, वहाँ रेखा टूटी हुई है।", "en": "The line is broken wherever no figure exists."}
+    ],
+    [
+      {"hi": "परिभाषा बदली तो चिह्न", "en": "Changed definitions are marked"},
+      {"hi": "नए आधार वर्ष अथवा नई परिभाषा पर ◇ लगा है।", "en": "A new base year or a new definition carries a ◇."}
+    ],
+    [
+      {"hi": "महँगाई", "en": "Inflation"},
+      {"hi": "प्रति व्यक्ति आय 2011-12 के मूल्यों पर है, जिससे सभी वर्षों की तुलना ठीक हो।", "en": "Income per person is at 2011-12 prices, so years can be compared fairly."}
+    ],
+    [
+      {"hi": "स्मरणीय दिन", "en": "The big days"},
+      {"hi": "“मेरे समय से” में दी गई घटनाएँ सर्वविदित तिथियाँ हैं, उनके साथ अलग स्रोत नहीं जोड़ा गया।", "en": "The events in “In My Time” are well-known dates; no separate source is given for each."}
+    ]
+  ],
+  "todaySources": {"hi": "यहाँ की प्रत्येक पंक्ति खोलने पर उसका स्रोत दिखता है।", "en": "Open any row there to see where it came from."},
+  "checked": {"hi": "पिछली जाँच", "en": "Last checked"},
+  "footer": {"hi": "यह एक निजी प्रयास है, शासकीय वेबसाइट नहीं। भारत शासन अथवा किसी मंत्रालय से इसका कोई संबंध नहीं है।", "en": "A personal, unofficial project. It is not connected with the Government of India or any ministry."},
+  "lost": {"hi": "यह पन्ना नहीं मिला", "en": "Page not found"},
+  "home": {"hi": "पहले पन्ने पर जाएँ", "en": "Go to the first page"},
+  "languages": {"hi": "भाषा चुनें", "en": "Choose a language"},
+  "review": {"hi": "यह अनुवाद नया है और अभी किसी जानकार पाठक ने नहीं जाँचा।", "en": "This translation is new and no fluent reader has checked it yet."},
+  "detailsIn": {"hi": "परियोजनाओं का विवरण अभी हिन्दी में है।", "en": "Project details are in Hindi for now."},
+  "sincePage": {
+    "kinds": [
+      {"hi": "जन्म", "en": "Birth"},
+      {"hi": "विवाह", "en": "Wedding"},
+      {"hi": "पहला कार्य-दिवस", "en": "First day at work"},
+      {"hi": "कोई और दिन", "en": "Another day"}
+    ],
+    "what": {"hi": "यह तिथि किस दिन की है?", "en": "What is this date?"},
+    "private": {"hi": "यह तिथि आपके फ़ोन में ही रहती है, कहीं भेजी नहीं जाती।", "en": "The date stays on your phone. It is not sent anywhere."},
+    "example": {"hi": "कोई तिथि लिखिए, अथवा इनमें से किसी वर्ष को देखिए", "en": "Enter a date, or look at one of these years"},
+    "changed": {"hi": "तब और अब", "en": "Then and now"},
+    "saw": {"hi": "इस बीच देश में", "en": "In the years between"},
+    "events": {"hi": "स्मरणीय दिन", "en": "The big days"},
+    "share": {"hi": "चित्र भेजें", "en": "Share as a picture"},
+    "note": {"hi": "“तब” के साथ वह वर्ष लिखा है, जिसका सबसे निकट का अंक मिला। गिनती आपकी तिथि के पश्चात के वर्षों की है।", "en": "The year beside each “then” is the nearest one with a figure. Counts cover the years after your date."},
+    "days": {"hi": "{n} दिन", "en": "{n} days"},
+    "older": {"hi": "यह तिथि हमारे गणतंत्र से भी पुरानी है। पूरी यात्रा इसके पश्चात की है।", "en": "This date is older than the republic itself. The whole journey came after it."},
+    "part": [
+      {"hi": "गणतंत्र की {p}% यात्रा आपने देखी है।", "en": "{p}% of the republic’s journey has happened in your lifetime."},
+      {"hi": "गणतंत्र की {p}% यात्रा आपके विवाह के पश्चात की है।", "en": "{p}% of the republic’s journey has happened since your wedding."},
+      {"hi": "गणतंत्र की {p}% यात्रा आपके कार्यारंभ के पश्चात की है।", "en": "{p}% of the republic’s journey has happened since your first day at work."},
+      {"hi": "गणतंत्र की {p}% यात्रा इस दिन के पश्चात की है।", "en": "{p}% of the republic’s journey has happened since this day."}
+    ],
+    "hundred": {"hi": "जो {y} में ₹100 में आता था, आज", "en": "What cost ₹100 in {y} now costs"},
+    "tally": [
+      {"hi": "लोकसभा चुनाव", "en": "Lok Sabha elections"},
+      {"hi": "नए राज्य बने", "en": "new states formed"},
+      {"hi": "भारतीय उपग्रह छोड़े गए", "en": "Indian satellites launched"},
+      {"hi": "ओलंपिक और एशियाई पदक", "en": "Olympic and Asian Games medals"},
+      {"hi": "स्थल विश्व धरोहर बने", "en": "sites joined World Heritage"},
+      {"hi": "गणतंत्र दिवस", "en": "Republic Days"}
+    ],
+    "sameYear": {"hi": "उसी वर्ष", "en": "that same year"},
+    "notOne": {"hi": "आप एक वर्ष के भी नहीं थे", "en": "you were not yet one"},
+    "you": {"hi": "आप {n} वर्ष के थे", "en": "you were {n}"},
+    "within": {"hi": "एक वर्ष के भीतर", "en": "within a year"},
+    "later": {"hi": "{n} वर्ष पश्चात", "en": "{n} years later"}
+  },
+  "guessPage": {
+    "slide": {"hi": "पट्टी सरकाइए", "en": "Move the slider"},
+    "tell": {"hi": "यही मेरा उत्तर है", "en": "That is my answer"},
+    "next": {"hi": "अगला प्रश्न", "en": "Next question"},
+    "again": {"hi": "फिर खेलें", "en": "Play again"},
+    "what": {"hi": "{y} में यह अंक क्या था?", "en": "What was it in {y}?"},
+    "answer": {"hi": "ठीक उत्तर {v}", "en": "The answer is {v}"},
+    "story": {"hi": "पूरी कहानी", "en": "The full story"},
+    "which": {"hi": "यह किस वर्ष की बात है?", "en": "Which year was this?"},
+    "got": {"hi": "आपको 100 में से {n} अंक मिले", "en": "You score {n} out of 100"},
+    "words": [
+      {"hi": "एक बार “युग युग भारत” की परिक्रमा कीजिए, फिर लौटिए।", "en": "Take a walk through Yug Yug Bharat, then come back."},
+      {"hi": "अच्छा अनुमान। अगली बार और निकट पहुँचेंगे।", "en": "Good guessing. Even closer next time."},
+      {"hi": "बहुत बढ़िया, देश को आप भली-भाँति जानते हैं।", "en": "Very good, you know the country’s pulse."},
+      {"hi": "अद्भुत! आपको तो पढ़ाना चाहिए।", "en": "Superb! You could teach this."}
+    ]
+  },
+  "statesPage": {
+    "literacy": {"hi": "साक्षरता", "en": "Literacy"},
+    "population": {"hi": "जनसंख्या", "en": "Population"},
+    "lit": {"hi": "100 में से इतने साक्षर", "en": "in 100 can read and write"},
+    "pop": {"hi": "करोड़ लोग", "en": "crore people"},
+    "tiny": {"hi": "< 0.01", "en": "< 0.01"},
+    "year": {"hi": "जनगणना का वर्ष", "en": "Census year"},
+    "play": {"hi": "दौड़ आरंभ करें", "en": "Run the race"},
+    "stop": {"hi": "रोकें", "en": "Stop"},
+    "tap": {"hi": "किसी राज्य को छुइए, वह पूरी दौड़ में अलग रंग में दिखेगा।", "en": "Tap a state to keep it coloured through the race."},
+    "key": {"hi": "धारीदार पट्टी: उस वर्ष यह इस रूप में अलग राज्य नहीं था", "en": "Striped bar: not yet a state of its own in this form"},
+    "guess": {"hi": "अनुमान, जनगणना नहीं हुई", "en": "an estimate, no census held"},
+    "borders": {"hi": "पुराने वर्ष और नए राज्य", "en": "Old years, new states"},
+    "notes": [
+      {"hi": "1951 में झारखंड, छत्तीसगढ़ अथवा हरियाणा नहीं थे। जनगणना विभाग ने पुराने वर्षों की जनसंख्या 2011 की सीमाओं के अनुसार फिर से जोड़ी है। इसलिए 1951 का झारखंड वही भूभाग है जो 2011 में झारखंड था, और उस वर्ष के बिहार में वह नहीं गिना गया।", "en": "In 1951 there was no Jharkhand, Chhattisgarh or Haryana. The Census office has added up the population of earlier years again within the borders of 2011. So Jharkhand in 1951 is the same land that was Jharkhand in 2011, and it is not counted in Bihar for that year."},
+      {"hi": "साक्षरता के अंक भी 2011 वाले राज्यों के नाम से छपे हैं, पर वह तालिका यह नहीं बताती कि पुराने वर्षों की सीमाएँ कैसे मिलाई गईं। 1971 तक 5 वर्ष और उससे बड़े लोग गिने गए, 1981 से 7 वर्ष और उससे बड़े।", "en": "Literacy is also printed under the states of 2011, but that table does not say how it matched the old borders. Up to 1971 it covers people aged 5 and over, from 1981 people aged 7 and over."},
+      {"hi": "तेलंगाना 2014 में और लद्दाख 2019 में बना, इसलिए यहाँ वे आंध्र प्रदेश और जम्मू-कश्मीर के साथ हैं। जिस वर्ष का अंक नहीं मिला, उस वर्ष वह राज्य दौड़ में नहीं है। 2011 के पश्चात की जनगणना अभी पूरी नहीं हुई।", "en": "Telangana was formed in 2014 and Ladakh in 2019, so here they are part of Andhra Pradesh and of Jammu and Kashmir. A state with no figure for a year is left out of that year. The census after 2011 is not finished yet."}
+    ],
+    "source": {"hi": "स्रोत", "en": "Sources"}
+  },
+  "chapters": {
+    "people": {
+      "name": {"hi": "जन", "en": "People"},
+      "plain": {"hi": "परिवार, स्वास्थ्य, शिक्षा और महिलाएँ", "en": "Families, health, schools and women"}
+    },
+    "purse": {
+      "name": {"hi": "धन", "en": "Purse"},
+      "plain": {"hi": "आय, महँगाई, व्यापार और उद्योग", "en": "Income, prices, trade and industry"}
+    },
+    "earth": {
+      "name": {"hi": "धरा", "en": "Earth"},
+      "plain": {"hi": "खेती, जल और प्रकृति", "en": "Farms, water and nature"}
+    },
+    "wires": {
+      "name": {"hi": "तरंग", "en": "Waves"},
+      "plain": {"hi": "बिजली और फ़ोन", "en": "Electricity and phones"}
+    },
+    "motion": {
+      "name": {"hi": "गति", "en": "Motion"},
+      "plain": {"hi": "रेल, सड़क और उड़ान", "en": "Rail, road and air"}
+    },
+    "pride": {
+      "name": {"hi": "गौरव", "en": "Pride"},
+      "plain": {"hi": "चुनाव, विज्ञान, खेल और सेना", "en": "Elections, science, sport and defence"}
+    }
+  },
+  "tabs": {
+    "bharat": {
+      "name": {"hi": "स्पंदन", "en": "Pulse"},
+      "plain": {"hi": "देश के प्रमुख आँकड़े", "en": "Key figures"}
+    },
+    "inv": {
+      "name": {"hi": "पूँजी", "en": "Capital"},
+      "plain": {"hi": "निवेश और उद्योग", "en": "Investment, industry"}
+    },
+    "gov": {
+      "name": {"hi": "राजकाज", "en": "Govern"},
+      "plain": {"hi": "सेवा, न्याय और कर", "en": "Services, justice, tax"}
+    },
+    "infra": {
+      "name": {"hi": "निर्माण", "en": "Building"},
+      "plain": {"hi": "सड़क, रेल और मेट्रो", "en": "Roads, rail, metro"}
+    },
+    "tech": {
+      "name": {"hi": "आविष्कार", "en": "Invent"},
+      "plain": {"hi": "विज्ञान और तकनीक", "en": "Science, technology"}
+    }
+  }
+}

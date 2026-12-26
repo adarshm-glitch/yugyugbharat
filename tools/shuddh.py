@@ -2,7 +2,7 @@
 """शुद्ध हिन्दी: the site uses Sanskrit-based words, never Persian or Arabic ones.
 
   python3 tools/shuddh.py              lists every such word left anywhere on the site, with its replacement
-  python3 tools/shuddh.py fix          replaces them in public/data/today.json and src/dashboard/english.json
+  python3 tools/shuddh.py fix          replaces them in public/data/today.json and in the keys of src/languages/*.json
 
 PH holds phrases where the grammar changes with the word (they are tried first), WD single words.
 "fix" is a first draft: read each changed sentence, because gender can change (ज़मीन f → भूमि f, but अदालत f → न्यायालय m).
@@ -82,7 +82,8 @@ def T(s):
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TODAY = ROOT / 'public' / 'data' / 'today.json'
-BOOK = ROOT / 'src' / 'dashboard' / 'english.json'
+# Translations are listed under the Hindi they translate. Their own words are not Hindi, so they are not read here.
+BOOKS = ROOT / 'src' / 'languages'
 # Codes, links, places and search words are not sentences.
 CODES = re.compile(r'^(id|cat|url\d?|en|place|pid|city|kind|phase|g|in|k|s|y0|date|seen|as_of|checked_on|next_on)$')
 WORD = re.compile(f'(?<![{D}])[{D}]+')
@@ -102,7 +103,7 @@ def texts():
                 if isinstance(value, str) and not CODES.match(key):
                     yield f'today.json {table}/{row["id"]} {key}', value
     for path in sorted((ROOT / 'src').rglob('*')):
-        if path.suffix in ('.astro', '.ts', '.html', '.js') or path.suffix == '.json' and path != BOOK:
+        if path.suffix in ('.astro', '.ts', '.html', '.js') or path.suffix == '.json' and path.parent != BOOKS:
             for n, line in enumerate(path.read_text(encoding='utf-8').split('\n'), 1):
                 yield f'{path.relative_to(ROOT)}:{n}', line
 
@@ -113,13 +114,11 @@ def fix():
         data[table] = [{k: T(v) if isinstance(v, str) and not CODES.match(k) else v for k, v in row.items()} for row in rows]
     dump = lambda r: json.dumps(r, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
     TODAY.write_text('{\n' + ',\n'.join(f'"{t}":[\n' + ',\n'.join(map(dump, rows)) + '\n]' for t, rows in data.items()) + '\n}\n', encoding='utf-8')
-    book = json.loads(BOOK.read_text(encoding='utf-8'))
-    phrases = {}
-    for hindi, english in book['phrases'].items():
-        phrases.setdefault(T(hindi), english)
-    j = lambda o: json.dumps(o, ensure_ascii=False)
-    part = lambda d: ',\n'.join(f'{j(k)}: {j(v)}' for k, v in d)
-    BOOK.write_text('{\n"places": {\n' + part(book['places'].items()) + '\n},\n"phrases": {\n' + part(sorted(phrases.items())) + '\n}\n}\n', encoding='utf-8')
+    line = lambda o: json.dumps(o, ensure_ascii=False)
+    for path in BOOKS.glob('*.json'):
+        text = path.read_text(encoding='utf-8')
+        # Only the Hindi before the colon changes, one phrase to a line.
+        path.write_text(re.sub(r'^("(?:[^"\\]|\\.)*")(?=: ")', lambda m: line(T(json.loads(m[1]))), text, flags=re.M), encoding='utf-8')
 
 
 if __name__ == '__main__':

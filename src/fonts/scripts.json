@@ -1,0 +1,11 @@
+{
+  "devanagari": { "text": "noto-sans-devanagari", "title": "anek-devanagari", "part": "devanagari", "range": "U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF" },
+  "bangla": { "text": "noto-sans-bengali", "title": "anek-bangla", "part": "bengali", "range": "U+0964-0965,U+0980-09FF,U+200C-200D,U+20B9,U+25CC" },
+  "kannada": { "text": "noto-sans-kannada", "title": "anek-kannada", "part": "kannada", "range": "U+0964-0965,U+0C80-0CFF,U+200C-200D,U+20B9,U+25CC" },
+  "tamil": { "text": "noto-sans-tamil", "title": "anek-tamil", "part": "tamil", "range": "U+0964-0965,U+0B80-0BFF,U+200C-200D,U+20B9,U+25CC", "size": 0.9 },
+  "telugu": { "text": "noto-sans-telugu", "title": "anek-telugu", "part": "telugu", "range": "U+0964-0965,U+0C00-0C7F,U+200C-200D,U+20B9,U+25CC", "lines": 1.6, "size": 0.96 },
+  "malayalam": { "text": "noto-sans-malayalam", "title": "anek-malayalam", "part": "malayalam", "range": "U+0964-0965,U+0D00-0D7F,U+200C-200D,U+20B9,U+25CC", "size": 0.84 },
+  "odia": { "text": "noto-sans-oriya", "title": "anek-odia", "part": "oriya", "range": "U+0964-0965,U+0B00-0B7F,U+200C-200D,U+20B9,U+25CC", "lines": 1.72 },
+  "gujarati": { "text": "noto-sans-gujarati", "title": "anek-gujarati", "part": "gujarati", "range": "U+0964-0965,U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC" },
+  "gurmukhi": { "text": "noto-sans-gurmukhi", "title": "anek-gurmukhi", "part": "gurmukhi", "range": "U+0964-0965,U+0A00-0A7F,U+200C-200D,U+20B9,U+25CC" }
+}

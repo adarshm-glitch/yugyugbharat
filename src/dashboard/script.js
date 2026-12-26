@@ -1,3 +1,19 @@
+// Narrow labels in every language: a word too long for its column is set smaller, and past the smallest size it breaks. Words never run into each other.
+(()=>{const SETS=['.bi-tabs b','.bi-tabs small','.bb-nav button','.bi-pipe button>span:last-child','.bi-ph>*','.bi-pt>span','.bb-x>span','.bb-nw>span','.bb-n small','.bb-t','.bb-k small','.bi-nm span','.bi-nm small','.bi-st span','.bi-cards b','.bs .ln2>span','.bb-b small','.bb-lg span','.bb-m button'],TOGETHER='.bb-m,.bi-tabs,.bb-nav,.bi-pipe,.bi-ph,.bi-pt,.bb-x,.bb-nw',LEAST=10;
+ let done=new WeakMap();
+ const run=()=>{const width=innerWidth,todo=SETS.flatMap(set=>[...document.querySelectorAll(set)].filter(e=>done.get(e)!==width&&e.offsetParent).map(e=>({e,set,group:e.closest(TOGETHER)||e})));if(!todo.length)return;
+  for(const t of todo){t.e.classList.remove('brk');t.e.style.fontSize='';t.e.style.width='100%'}
+  for(const t of todo){const c=getComputedStyle(t.e);t.size=parseFloat(c.fontSize);t.room=t.e.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)}
+  for(const t of todo){t.e.style.width='min-content';t.e.style.maxWidth='none'}
+  for(const t of todo)t.word=t.e.getBoundingClientRect().width;
+  const least=new Map();
+  for(const t of todo){t.e.style.width=t.e.style.maxWidth='';const by=least.get(t.group)||{};by[t.set]=Math.min(by[t.set]??1,t.word>0&&t.room>0?t.room/t.word:1);least.set(t.group,by)}
+  for(const t of todo){const k=least.get(t.group)[t.set];done.set(t.e,width);if(k<.998){const size=t.size*k*.99;t.e.style.fontSize=Math.max(LEAST,size)+'px';if(size<LEAST)t.e.classList.add('brk')}}};
+ // A figure written on a bar is left out when the bar is too short for it: a tap on the row shows it.
+ const onBars=()=>{const width=innerWidth,todo=[...document.querySelectorAll('.bs .br i')].filter(e=>done.get(e)!==width&&e.offsetParent);for(const e of todo)e.style.fontSize='';const k=todo.map(e=>(e.clientWidth-12)/Math.max(1,e.scrollWidth-6));todo.forEach((e,i)=>{done.set(e,width);if(k[i]<1)e.style.fontSize=k[i]>.8?12*k[i]*.98+'px':0})};
+ const all=()=>{run();onBars()},again=()=>{done=new WeakMap();all()};
+ new MutationObserver(all).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open']});
+ addEventListener('resize',all);document.fonts?.addEventListener('loadingdone',again);document.fonts?.ready.then(again);all()})();
 const start=DATA=>{
 const dash=(()=>{const calcs={},memo={},draws={},queue=[];let live=false;
  const seen=e=>!e.closest('[hidden]'),paint=n=>document.querySelectorAll('[data-draw="'+n+'"]').forEach(e=>{if(seen(e))draws[n](e)});
@@ -12,7 +28,8 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==u
 const icon=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=ICON[n]||'';return s};
 const has=v=>v!==null&&v!==undefined&&v!=='';
 const rows=id=>{const g=dash.data(id);return g.status==='ok'?g.data:null};
-const when=s=>{if(!has(s))return '';const p=String(s).split('-').map(Number);return new Date(Date.UTC(p[0],(p[1]||1)-1,p[2]||1)).toLocaleDateString('hi-IN',p[2]?{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}:{month:'long',year:'numeric',timeZone:'UTC'})};
+const MONTH=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+const when=s=>{if(!has(s))return '';const p=String(s).split('-').map(Number);return (p[2]?p[2]+' ':'')+MONTH[(p[1]||1)-1]+' '+p[0]};
 const norm=s=>String(s??'').normalize('NFD').replace(/\u093c/g,'').replace(/\u0901/g,'\u0902').replace(/[–—-]/g,' ').toLowerCase();
 const rnd=n=>{const r=n>=10?Math.round(n):Math.round(n*10)/10;return n<100&&r===100?99:r};
 const pctOf=v=>{const m=String(v??'').match(/(\d+(?:\.\d+)?)\s*%/);return m?Math.min(100,+m[1]):null};
