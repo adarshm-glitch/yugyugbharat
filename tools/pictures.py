@@ -6,7 +6,7 @@ Usage, after npm run build:
   npm run pictures -- kn ta     only these languages
 Needs Playwright and Pillow for Python, and Google Chrome. Run it again when a title, a tagline or a topic's main line changes.
 """
-import functools, http.server, io, json, pathlib, sys, threading
+import functools, http.server, io, json, pathlib, re, sys, threading
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
@@ -36,7 +36,7 @@ body{margin:0!important;padding:0!important;overflow:hidden}
 .shot .g rect{fill:var(--dye);opacity:.85}
 '''
 # Rebuilds the picture out of what is already on the page of all stories, so the lines are always the real ones.
-JS = '''([page, title, line]) => {
+JS = '''([page, title, line, years]) => {
   const lanes = [...document.querySelectorAll('a.lane')], faces = ['people', 'economy', 'farming', 'power', 'railways', 'democracy'], box = document.createElement('div'); box.className = 'shot';
   const mark = document.querySelector('h1 .mark').cloneNode(true), n = document.createElement('div'); n.className = 'n' + (title ? ' s' : ''); n.append(mark); box.append(n);
   if (title) { const h = document.createElement('h1'); h.textContent = title; box.append(h); }
@@ -44,6 +44,8 @@ JS = '''([page, title, line]) => {
   const g = document.createElement('div'); g.className = 'g';
   const pick = page ? lanes.filter(a => a.href.includes('/' + page + '/')) : faces.map(f => lanes.find(a => a.href.includes('/' + f + '/')));
   pick.forEach((a, i) => { const s = a.querySelector(':scope > svg').cloneNode(true); s.style.cssText = page ? '' : `position:absolute;left:${i * 16.667}%;width:16%;height:100%;bottom:0`; s.style.setProperty('--dye', getComputedStyle(a).getPropertyValue('--dye')); g.append(s); });
+  // "पूर्वकथा" shows a staircase: one step up for each kind of figure, in the year its record begins.
+  if (years.length) { const x = y => (y - 1590) / 360 * 100, t = years.length; g.innerHTML = `<svg viewBox="0 0 100 ${t}" preserveAspectRatio="none"><path class="fill" d="M0 ${t}${years.map((y, i) => `H${x(y)}V${t - i - 1}`).join('')}H100V${t}Z"/></svg>`; }
   box.style.setProperty('--dye', page ? getComputedStyle(pick[0]).getPropertyValue('--dye') : 'var(--ink)');
   box.append(g); document.body.append(box);
   // One line for the title and room between the words and the lines, whatever the text.
@@ -76,9 +78,10 @@ def main():
                 if title is None:
                     title = page.title().rsplit(' | ', 1)[0]
                 line = page.locator('.lead').first.inner_text() if page.locator('.lead').count() else page.locator('meta[name=description]').get_attribute('content')
+                years = sorted(int(re.search(r'\d{4}', x)[0]) for x in page.locator('.well li small').all_inner_texts())
                 page.goto(f'{base}{root}yug/')
                 page.add_style_tag(content=CSS)
-                page.evaluate(JS, [topic, title, line])
+                page.evaluate(JS, [topic, title, line, years])
                 page.evaluate('document.fonts.ready')
                 page.wait_for_timeout(250)
                 small(page.screenshot()).save(OUT / f'{lang}-{name}.png', optimize=True)

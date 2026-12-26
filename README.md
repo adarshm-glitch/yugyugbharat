@@ -10,10 +10,11 @@ A personal, unofficial project. It is not connected with the Government of India
 |---|---|
 | `/` | Two doors: युग युग भारत (since 1950) and आज का भारत (now) |
 | `/yug/` | Nineteen stories in six chapters on one timeline |
-| `/topics/<topic>/` | Every line of one story, with its source, notes and all figures |
+| `/before/` | पूर्वकथा: twenty figures from 1595 to 1950, in three layers going down (British Raj, Company Rule, Mughals and Marathas) |
+| `/topics/<topic>/` | Every line of one story, with its source, notes and all figures. Fourteen of them have an "इससे पहले" button that draws the older years |
 | `/today/` | What the country is building now: figures, capital, governance, construction, invention |
 | `/since/` | Enter a date and see how far the country has come since. The date never leaves the phone |
-| `/states/` | Literacy and population of the states, 1951 to 2011, as a race |
+| `/states/` | The states at every census as a race: population from 1901, literacy from 1951 |
 | `/guess/` | Seven questions made from the site's own figures |
 | `/sources/` | Where each figure comes from, the years it covers, and downloads |
 
@@ -24,6 +25,8 @@ Hindi is at these addresses; every other language has the same pages under its c
 | Path | What it is |
 |---|---|
 | `src/data/topics/*.json` | The figures from 1950, one file per story, one line per year |
+| `src/data/before/*.json` | The figures before 1950, one file per figure |
+| `src/data/play/eras.json` | The three layers, their big days, and the archives |
 | `src/lib/chapters.ts` | The six chapters and their colours |
 | `src/data/play/` | The big days, and the states at every census |
 | `public/data/today.json` | The dashboard's data, one row per line |
@@ -60,3 +63,11 @@ This happens every Sunday morning, Japan time. `docs/weekly.md` has the whole pr
 ## Adding a figure
 
 Open the topic's file and add a line to `points`: `[1951, "1950-51", 5.08]`. The first number places it on the timeline (a financial year sits at the year it ended), the text is the year as the source writes it, and the last number is the value. Update `sources` if the figure comes from somewhere new.
+
+## Figures before 1950
+
+One file in `src/data/before/` is one figure on `/before/`. `topic` and `line` join it to a line of our own time, which then gets the "इससे पहले" button. Three rules keep it honest:
+
+- `area` says which land the figure covers: today's borders, undivided India, British India without the princely states, or Akbar's empire. Where the land or the way of counting changes inside a line, a year in `cuts` breaks it and `breaks` says why.
+- `kind` is `counted` (full line) or `estimated` (dotted line). Where scholars disagree, `ranges` shows the lowest and the highest.
+- Old money is never turned into today's rupees.

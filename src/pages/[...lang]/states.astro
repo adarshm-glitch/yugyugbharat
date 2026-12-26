@@ -57,7 +57,7 @@ const first = new Map(rows.filter((r) => r.literacy[last] !== null).sort((a, b) 
   .title { margin-top: 1rem; color: var(--wires); }
   .lead { margin: 0.2rem 0 1.25rem; }
   .set { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between; }
-  fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 0.4rem; }
+  fieldset { flex-wrap: wrap; min-width: 0; border: 0; margin: 0; padding: 0; display: flex; gap: 0.4rem; }
   label { position: relative; }
   label input { position: absolute; inset: 0; opacity: 0; }
   label span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--line); border-radius: 6px; background: var(--panel); font-weight: 600; }
@@ -70,7 +70,10 @@ const first = new Map(rows.filter((r) => r.literacy[last] !== null).sort((a, b) 
   #year { width: 100%; height: 2.5rem; margin: 0.25rem 0 0; accent-color: var(--wires); }
   .ticks { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--mut); }
   .ticks[hidden] { display: none; }
-  @media (max-width: 30rem) { [data-for='population'] span:nth-child(even) { visibility: hidden; } [data-for='population'] { font-size: 0.6875rem; } }
+  .ticks span { width: 0; display: flex; justify-content: center; }
+  .ticks span:first-child { justify-content: flex-start; }
+  .ticks span:last-child { justify-content: flex-end; }
+  @media (max-width: 30rem) { [data-for='population'] span:nth-child(even) { visibility: hidden; } }
   ol { list-style: none; position: relative; height: calc(var(--tall, 72) * 1rem); margin: 1rem 0; }
   /* Opaque, so that a row passing another hides it: two lines of words never mix. */
   li { position: absolute; inset: 0 0 auto 0; background: var(--bg); height: calc(var(--h, 2) * 1rem); transform: translateY(calc(var(--at, 0) * 1rem)); }
