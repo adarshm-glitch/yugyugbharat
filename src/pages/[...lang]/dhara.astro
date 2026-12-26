@@ -1,0 +1,75 @@
+---
+// "सनातन धारा": the culture of Bharat as a single day, from the stars before dawn to the lamp at night.
+// This page is made for Hindi and English only.
+import Altar from '../../components/dhara/Altar.astro';
+import Sandhya from '../../components/dhara/Sandhya.astro';
+import Page from '../../layouts/Page.astro';
+import { CHAPTERS, b } from '../../data/dhara/chapters';
+import { DHARA, dharaFonts } from '../../lib/dhara/page';
+import { speaker, to, type Lang } from '../../lib/i18n';
+import '../../styles/dhara.css';
+export const getStaticPaths = () => DHARA.map((lang) => ({ params: { lang: lang === 'hi' ? undefined : lang }, props: { lang } }));
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const say = speaker(lang);
+const two = (hi: string, en: string) => say(b(hi, en));
+const SVARA = ['सा', 'रे॒', 'रे', 'ग॒', 'ग', 'म', 'म॑', 'प', 'ध॒', 'ध', 'नि॒', 'नि'];
+const JOINT = { rig: 'dawn', vriksha: 'noon', sanskar: 'low', mandir: 'dusk', bhakti: 'moon' } as const;
+---
+<Page lang={lang} path="/dhara/" title={two('सनातन धारा', 'The Eternal Stream')} picture="dhara" langs={DHARA} night description={two('वेदों से आज तक भारत की संस्कृति, एक दिन की यात्रा के रूप में: बारह अध्याय, बारह स्वर, और छूते ही बोलने वाले चित्र।', 'The culture of Bharat from the Vedas to today, told as a single day: twelve chapters, twelve notes, and pictures that answer your touch.')}>
+  <style is:inline set:html={dharaFonts}></style>
+  <div class="dhara">
+    <section class="opening night">
+      <div class="stars" aria-hidden="true"></div>
+      <h1>{two('सनातन धारा', 'The Eternal Stream')}</h1>
+      <p class="lead">{two('वेदों से आज तक, एक दिन की यात्रा', 'From the Vedas to today, in the course of one day')}</p>
+      <div class="bird"><Altar lang={lang} id="a" label={two('श्येनचिति: बारह अध्याय', 'The falcon altar: twelve chapters')} /><p class="said" aria-live="polite">{two('कोई भी ईंट छुइए', 'Touch any brick')}</p></div>
+      <p class="about">{two('यह श्येनचिति है, श्येन पक्षी के रूप में बनी वैदिक यज्ञवेदी। प्रत्येक ईंट एक अध्याय और एक स्वर है। जो अध्याय देखेंगे, उसकी ईंट जल उठेगी।', 'This is the Shyenachiti, a Vedic fire altar built as a falcon. Each brick is a chapter and a musical note. Visit a chapter and its brick takes fire.')}</p>
+      <div class="row mid"><a class="brick go lead with" href="#kaal">{two('ध्वनि के साथ चलिए', 'Walk with sound')}</a><a class="brick go" href="#kaal">{two('मौन चलिए', 'Walk in silence')}</a></div>
+    </section>
+    <div class="dock">
+      <button type="button" class="see" aria-label={two('अध्यायों का मानचित्र', 'Map of the chapters')}><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M20 12V7a4 4 0 0 1 8 0v5l6-5 6 2 6 9-4 8-3-4-4 5-7-6v8l3 9H17l3-9v-8l-7 6-4-5-3 4-4-8 6-9 6-2Z" /></svg><span class="done num">0/12</span></button>
+      <p class="now">{say(CHAPTERS[0]!.name)}</p>
+      <button type="button" class="sound" aria-pressed="false" aria-label={two('ध्वनि', 'Sound')}><svg viewBox="0 0 48 40" aria-hidden="true"><path class="bellbody" d="M24 5a3 3 0 0 1 3 3c6 2 8 7 8 13 0 5 2 7 4 9H9c2-2 4-4 4-9 0-6 2-11 8-13a3 3 0 0 1 3-3Z" /><path d="M20 33a4 4 0 0 0 8 0Z" /><path class="off" d="M8 4L40 37" /></svg></button>
+      <span class="course" aria-hidden="true">{CHAPTERS.map(() => <i></i>)}</span>
+    </div>
+    {CHAPTERS.map((c, i) => (
+      <>
+        <section class={`chapter ${c.hour}`} id={c.id} data-hour={c.hour} data-air={c.air} aria-labelledby={`${c.id}-h`}>
+          <header>
+            <button type="button" class="svara" aria-label={two(`स्वर ${SVARA[i]} सुनिए`, `Hear this chapter’s note, ${i + 1} of 12`)}>{SVARA[i]}</button>
+            <div><h2 id={`${c.id}-h`}>{say(c.name)}</h2><p>{say(c.line)}</p></div>
+          </header>
+          <div class="stage"><noscript>{two('यह चित्र JavaScript से चलता है।', 'This picture needs JavaScript.')}</noscript></div>
+          <footer>
+            <blockquote><p class="mantra" lang="sa">{c.verse.text.replaceAll(' ।', '\u00a0।')}</p><p>{say(c.verse.means)}</p><cite>{say(c.verse.from)}</cite></blockquote>
+            <dl class="clocks">
+              <div><dt>{two('परंपरा', 'Tradition')}</dt><dd>{say(c.held)}</dd></div>
+              <div><dt>{two('शोध', 'Research')}</dt><dd>{say(c.dated)}</dd></div>
+            </dl>
+            <details><summary>{two('स्रोत', 'Sources')}</summary><p>{c.sources.map((s, k) => <>{k > 0 && ', '}<a href={s.url}>{say(s.name)}</a></>)}</p></details>
+          </footer>
+        </section>
+        {c.id in JOINT && <Sandhya kind={JOINT[c.id as keyof typeof JOINT]} />}
+      </>
+    ))}
+    <Sandhya kind="again" />
+    <section class="finish dawn" id="purna" data-name={two('पूर्णता', 'The whole')}>
+      <p class="mantra" lang="sa">पूर्णमदः पूर्णमिदं पूर्णात् पूर्णमुदच्यते&nbsp;।<br />पूर्णस्य पूर्णमादाय पूर्णमेवावशिष्यते&nbsp;॥</p>
+      <p class="means">{two('वह पूर्ण है, यह पूर्ण है, पूर्ण से पूर्ण निकलता है। पूर्ण से पूर्ण ले लो, तब भी पूर्ण ही बचता है।', 'That is whole, this is whole, from the whole the whole arises. Take the whole from the whole, and the whole remains.')} <cite>{two('बृहदारण्यक उपनिषद् 5.1.1', 'Brihadaranyaka Upanishad 5.1.1')}</cite></p>
+      <div class="bird"><Altar lang={lang} id="z" label={two('श्येनचिति: बारह अध्याय', 'The falcon altar: twelve chapters')} /></div>
+      <p class="left" aria-live="polite"></p>
+      <div class="row mid"><button type="button" class="brick go lead fly">{two('श्येन को उड़ाइए', 'Let the falcon fly')}</button><a class="brick go" href="#kaal">{two('फिर से आरंभ', 'Begin again')}</a></div>
+      <p class="onward"><a href={to(lang, '/before/')}>{two('पूर्वकथा: 1595 से 1950', 'The Story Before: 1595 to 1950')}</a> <a href={to(lang, '/yug/')}>{two('युग युग भारत: 1950 से आज', 'Yug Yug Bharat: 1950 to today')}</a></p>
+    </section>
+
+    <dialog class="plan" aria-label={two('बारह अध्याय', 'Twelve chapters')}>
+      <button type="button" class="close brick sq" aria-label={two('हटाइए', 'Close')}>×</button>
+      <Altar lang={lang} id="p" label={two('श्येनचिति: बारह अध्याय', 'The falcon altar: twelve chapters')} />
+      <ol>{CHAPTERS.map((c) => <li><a href={`#${c.id}`}>{say(c.name)}</a></li>)}</ol>
+    </dialog>
+  </div>
+</Page>
+<script>
+  import '../../lib/dhara/main';
+</script>

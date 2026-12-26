@@ -1,0 +1,108 @@
+import { DAY, UNITS } from '../../../data/dhara/lists';
+import { awake, choose, count, el, glide, plate, push, say, slide, still, two } from '../kit';
+import { julian, panchang, sunrise } from '../panchang';
+import { sound } from '../sound';
+
+const length = (s: number) => {
+  const year = 86400 * 365.25, n = (v: number, d = 0) => count(+v.toFixed(d));
+  if (s < 60) return two(`${n(s, 2)} सेकंड`, `${n(s, 2)} seconds`);
+  if (s < 3600) return two(`${n(s / 60, 1)} मिनट`, `${n(s / 60, 1)} minutes`);
+  if (s < 86400 * 2) return two('24 घंटे', '24 hours');
+  if (s < year) return two(`लगभग ${n(s / 86400)} दिन`, `about ${n(s / 86400)} days`);
+  const y = s / year;
+  if (y >= 1e7) return two(`${n(y / 1e7, 3)} करोड़ वर्ष`, `${n(y / 1e6, 2)} million years`);
+  if (y >= 1e5) return two(`${n(y / 1e5, 1)} लाख वर्ष`, `${n(y / 1e6, 2)} million years`);
+  return y < 1.5 ? two('365 दिन और एक चौथाई', '365 days and a quarter') : two(`${n(y)} वर्ष`, `${n(y)} years`);
+};
+
+export default (host: HTMLElement) => {
+  const wheelSide = el('div', { class: 'side' }), daySide = el('div', { class: 'side', hidden: true });
+  const tabs = choose(two('क्या देखें', 'What to see'), [two('निमेष से कल्प', 'Blink to aeon'), two('मेरा दिन', 'My day')], (i) => { wheelSide.hidden = i > 0; daySide.hidden = i < 1; sound.note(i * 7); });
+  host.append(tabs.row, wheelSide, daySide);
+
+  // ---- wheels within wheels
+  const stage = el('div', { class: 'round' }), said = el('div', { class: 'card mid', 'aria-live': 'polite' });
+  let at = 0, z = 0, stop = () => {}, spin = 0;
+  const p = plate(stage, two('चक्र के भीतर चक्र', 'Wheels within wheels'), (w) => w, () => {});
+  const GROW = 3.4;
+  const paint = (t: number) => {
+    const { g, w } = p, R = w * 0.47;
+    if (!w) return;
+    g.clearRect(0, 0, w, w); g.save(); g.translate(w / 2, w / 2);
+    for (let j = Math.max(0, Math.floor(z) - 3); j <= Math.min(UNITS.length - 1, Math.ceil(z) + 1); j++) {
+      const r = R * GROW ** (j - z), n = UNITS[j]!.n, near = Math.max(0, 1 - Math.abs(j - z));
+      if (r < 3 || r > R * GROW) continue;
+      const fade = r > R * 1.02 ? Math.max(0, 1 - (r - R) / (R * 1.2)) : Math.min(1, r / 14);
+      g.save(); g.rotate((j % 2 ? -1 : 1) * t * (0.05 + near * 0.05) + spin);
+      const hub = j ? r / GROW : r * 0.12, many = Math.min(n, n > 400 ? 180 : n);
+      g.strokeStyle = `rgba(255, ${190 + near * 30}, ${97 + near * 60}, ${fade * (0.35 + near * 0.6)})`;
+      g.lineWidth = Math.max(0.6, Math.min(5, (r / R) * (n > 40 ? 1.2 : 3.4)));
+      if (n === 1) {
+        // A nimesha is a blink: the innermost wheel is an eye.
+        g.rotate(-((j % 2 ? -1 : 1) * t * (0.05 + near * 0.05) + spin)); const shut = still ? 1 : Math.min(1, Math.abs(Math.sin(t * 0.9)) * 6), e = r * 0.62, lid = e * 0.62 * shut;
+        g.beginPath(); g.moveTo(-e, 0); g.quadraticCurveTo(0, -lid * 1.7, e, 0); g.quadraticCurveTo(0, lid * 1.7, -e, 0); g.stroke(); g.save(); g.clip(); g.fillStyle = `rgba(255, 200, 97, ${fade * 0.9})`; g.beginPath(); g.arc(0, 0, e * 0.34, 0, 7); g.fill(); g.fillStyle = '#0b0f33'; g.beginPath(); g.arc(0, 0, e * 0.15, 0, 7); g.fill(); g.restore();
+      } else { g.beginPath(); for (let i = 0; i < many; i++) { const a = (i / many) * Math.PI * 2, from = n > 40 ? r * 0.86 : hub * 1.04; g.moveTo(Math.cos(a) * from, Math.sin(a) * from); g.lineTo(Math.cos(a) * r * 0.97, Math.sin(a) * r * 0.97); } g.stroke(); }
+      g.lineWidth = Math.max(0.8, (r / R) * 6); g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.stroke();
+      g.lineWidth = Math.max(0.4, (r / R) * 1.4); g.beginPath(); g.arc(0, 0, r * 0.945, 0, Math.PI * 2); g.stroke();
+      g.restore();
+    }
+    g.restore();
+  };
+  const go = (k: number) => {
+    at = Math.max(0, Math.min(UNITS.length - 1, k)); bar.value = String(at);
+    const u = UNITS[at]!, before = UNITS[at - 1];
+    said.replaceChildren(el('h3', {}, say(u.name)), el('p', { class: 'big num' }, length(u.s)), el('p', {}, before ? `${count(u.n)} ${say(before.name)}${at === 12 ? two(' और उनकी संधियाँ', ' and the twilights between') : ''}` : say(u.like)), before ? el('p', { class: 'soft' }, say(u.like)) : '');
+    stop(); stop = glide(z, at, 0.9, (v) => { z = v; if (still) paint(0); }); sound.note(at);
+  };
+  const bar = slide(two('काल की इकाई', 'Unit of time'), UNITS.length - 1, 0, go);
+  wheelSide.append(stage, said, el('div', { class: 'steps' }, push('−', () => go(at - 1), 'sq'), bar, push('+', () => go(at + 1), 'sq')));
+  bar.previousElementSibling!.setAttribute('aria-label', two('छोटी इकाई', 'Smaller')); bar.nextElementSibling!.setAttribute('aria-label', two('बड़ी इकाई', 'Larger'));
+  let x0 = 0; stage.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType === 'mouse') spin += (e.clientX - x0) * 0.0015; x0 = e.clientX; }); stage.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+  if (still) setTimeout(() => paint(0), 80); else awake(stage, (t) => paint(t));
+  z = 3; go(4);
+
+  // ---- the five limbs of a day
+  const sky = el('div', { class: 'round small' }), told = el('div', { class: 'card', 'aria-live': 'polite' });
+  let day = panchang(2026, 1, 1), shown = 0;
+  const m = plate(sky, two('चंद्र और सत्ताईस नक्षत्र', 'The moon and the 27 nakshatras'), (w) => w, () => moon());
+  const moon = () => {
+    const { g, w } = m, R = w / 2; if (!w) return;
+    g.clearRect(0, 0, w, w); g.save(); g.translate(R, R);
+    for (let i = 0; i < 27; i++) {
+      const a = (i / 27) * Math.PI * 2 - Math.PI / 2, on = i === day.nakshatra;
+      g.fillStyle = on ? '#ffc861' : 'rgba(222, 219, 255, .5)'; g.beginPath(); g.arc(Math.cos(a) * R * 0.9, Math.sin(a) * R * 0.9, on ? R * 0.055 : R * 0.02, 0, 7); g.fill();
+      if (on) { g.strokeStyle = 'rgba(255, 200, 97, .55)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(Math.cos(a) * R * 0.66, Math.sin(a) * R * 0.66); g.lineTo(Math.cos(a) * R * 0.82, Math.sin(a) * R * 0.82); g.stroke(); }
+    }
+    const r = R * 0.58, f = shown * Math.PI / 180;
+    g.fillStyle = '#262b58'; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
+    // The lit side is on the right while the moon grows, as it is seen from Bharat.
+    const grow = shown < 180, c = Math.cos(f);
+    g.fillStyle = '#fbf3dc'; g.beginPath(); g.arc(0, 0, r, -Math.PI / 2, Math.PI / 2, !grow); g.ellipse(0, 0, Math.abs(c) * r, r, 0, Math.PI / 2, -Math.PI / 2, grow ? c > 0 : c < 0); g.fill();
+    g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(150, 140, 170, .22)';
+    for (const [x, y, q] of [[-0.3, -0.25, 0.22], [0.15, -0.4, 0.15], [0.3, 0.1, 0.2], [-0.15, 0.3, 0.16], [-0.45, 0.12, 0.1]] as const) { g.beginPath(); g.arc(x * r, y * r, q * r, 0, 7); g.fill(); }
+    g.restore();
+  };
+  let halt = () => {};
+  const ask = (iso: string) => {
+    const [y, mo, d] = iso.split('-').map(Number) as [number, number, number];
+    if (!y || y < 1900 || y > 2100) return;
+    input.value = iso; day = panchang(y, mo, d);
+    const bright = day.tithi < 15, k = day.tithi % 15, name = day.tithi === 29 ? DAY.tithi[15]! : DAY.tithi[k]!;
+    const half = bright ? two('शुक्ल', 'Shukla') : two('कृष्ण', 'Krishna');
+    const rise = new Date((sunrise(julian(y, mo, d)) - 2440587.5) * 864e5 + 5.5 * 36e5).toISOString().slice(11, 16);
+    const limb = (a: string, v: string) => el('div', {}, el('dt', {}, a), el('dd', {}, v));
+    told.replaceChildren(
+      el('h3', {}, `${day.extra ? two('अधिक ', 'Adhika ') : ''}${say(DAY.month[day.monthNorth]!)} ${half} ${say(name)}`),
+      el('p', {}, `${say(DAY.season[day.season]!)}. ${two('विक्रम संवत्', 'Vikram Samvat')} ${day.vikram}, ${two('शक संवत्', 'Shaka')} ${day.shaka}, ${two(`${say(DAY.samvatsara[day.samvatsara]!)} संवत्सर`, `the year ${say(DAY.samvatsara[day.samvatsara]!)}`)}`),
+      el('dl', { class: 'limbs' }, limb(two('वार', 'Vara'), say(DAY.weekday[day.weekday]!)), limb(two('तिथि', 'Tithi'), say(name)), limb(two('नक्षत्र', 'Nakshatra'), say(DAY.nakshatra[day.nakshatra]!)), limb(two('योग', 'Yoga'), say(DAY.yoga[day.yoga]!)), limb(two('करण', 'Karana'), say(DAY.karana[day.karana]!))),
+      iso === '1949-11-26' ? el('p', {}, two('संविधान की उद्देशिका में यही मिति लिखी है: मार्गशीर्ष शुक्ला सप्तमी, संवत् 2006 विक्रमी।', 'The Hindi preamble of the Constitution gives this very date: Margashirsha Shukla Saptami, Samvat 2006.')) : '',
+      el('p', { class: 'soft' }, two(`उज्जैन के सूर्योदय (${rise}) पर।${!bright && !day.extra ? ` दक्षिण और पश्चिम भारत में मास ${say(DAY.month[day.month]!)} कहलाता है।` : ''}`, `At sunrise in Ujjain (${rise}).${!bright && !day.extra ? ` In the south and west the month is called ${say(DAY.month[day.month]!)}.` : ''}`)),
+    );
+    halt(); const from = shown, to = day.phase + (day.phase < from - 180 ? 360 : 0); halt = glide(from, to, 1.1, (v) => { shown = ((v % 360) + 360) % 360; moon(); });
+    sound.note(day.nakshatra % 12); sound.bell(0.18, 0.2);
+  };
+  const input = el('input', { type: 'date', min: '1900-01-01', max: '2100-12-31', 'aria-label': two('दिनांक', 'Date'), change: () => ask(input.value) });
+  const n = new Date(), today = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+  daySide.append(el('div', { class: 'row' }, input, push(two('आज', 'Today'), () => ask(today)), push(two('संविधान का दिन', 'Constitution day'), () => ask('1949-11-26'))), sky, told);
+  ask(today);
+};

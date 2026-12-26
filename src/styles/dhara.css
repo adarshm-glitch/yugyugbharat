@@ -1,0 +1,217 @@
+/* "सनातन धारा": one day of sky, and an altar of bricks. The colours are the hours; fire is the only accent. */
+body.night { color-scheme: dark; --bg: #080b24; --ink: #f4efff; --mut: #b7b1da; --line: #353b70; --panel: #12163c; --band: #161b45; background: #080b24; }
+.dhara { --verse: Tiro, Letters, serif; --page: min(100% - 2rem, 66rem); position: relative; overflow-x: clip; font-size: 1.0625rem; line-height: 1.5; }
+.dhara :is(.night, .late, .dusk) { color-scheme: dark; }
+.dhara :is(.morning, .day, .gold, .dawn) { color-scheme: light; }
+.night { --bg: #0b0f33; --ink: #f4efff; --mut: #bdb7e0; --line: #3b4180; --clay: #1d2356; --edge: #4d549b; --hot: #ff9a45; --gold: #ffc861; --lit-ink: #2a0d02; }
+.morning { --bg: #ffe6dd; --ink: #2b1136; --mut: #6d4a66; --line: #e5b6ab; --clay: #ffd2c4; --edge: #d58f80; --hot: #c8321f; --gold: #a85a00; --lit-ink: #fff6ea; }
+.day { --bg: #dcf0fb; --ink: #0f2540; --mut: #44607c; --line: #a4cbe2; --clay: #bfe0f3; --edge: #6fa6c8; --hot: #c5390f; --gold: #8a5a00; --lit-ink: #fff6ea; }
+.gold { --bg: #ffe7a6; --ink: #33190a; --mut: #6f4c22; --line: #dcb760; --clay: #fbd57c; --edge: #c0913a; --hot: #b42d0c; --gold: #7c4d00; --lit-ink: #fff6ea; }
+.dusk { --bg: #2f1347; --ink: #fff0f6; --mut: #d9b6d3; --line: #67407c; --clay: #45205f; --edge: #80529a; --hot: #ff9450; --gold: #ffcf6b; --lit-ink: #2a0d02; }
+.late { --bg: #060b22; --ink: #eef2ff; --mut: #a9b5dc; --line: #2c3a6c; --clay: #121c46; --edge: #435596; --hot: #ff9450; --gold: #ffcf6b; --lit-ink: #2a0d02; }
+.dawn { --bg: #ffd9a8; --ink: #2f1220; --mut: #704150; --line: #e0a06a; --clay: #ffc58a; --edge: #cf8547; --hot: #c8321f; --gold: #9a4e00; --lit-ink: #fff6ea; }
+.dhara section { background: var(--bg); color: var(--ink); }
+.dhara h1, .dhara h2, .dhara h3, .dhara .mantra { font-family: var(--verse); font-weight: 400; }
+.dhara h1 { font-size: clamp(3.2rem, 1.6rem + 8vw, 6.5rem); line-height: 1.3; }
+.dhara h2 { font-size: clamp(2.1rem, 1.5rem + 2.8vw, 3.5rem); line-height: 1.3; text-wrap: balance; }
+.dhara h3 { font-size: 1.625rem; line-height: 1.35; }
+.dhara:lang(en) h1, .dhara:lang(en) h2 { line-height: 1.12; }
+.dhara .mantra { font-size: clamp(1.45rem, 1.2rem + 1.1vw, 2rem); line-height: 1.75; text-wrap: balance; overflow-wrap: anywhere; }
+.dhara .soft { color: var(--mut); font-size: 0.9375rem; }
+.dhara .big { font-size: 1.25rem; line-height: 1.4; font-weight: 600; }
+.dhara .mid { text-align: center; justify-content: center; margin-inline: auto; }
+.dhara [hidden] { display: none !important; }
+
+/* ---- bricks: every control is one */
+.brick { font: 600 1rem/1.25 var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 2.75rem; padding: 0.45rem 0.95rem; border: 0; border-radius: 3px; background: var(--clay); color: var(--ink); text-decoration: none; cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--edge), inset 0 4px 0 -1px color-mix(in oklab, var(--edge) 45%, transparent); touch-action: manipulation; }
+.brick:hover { background: color-mix(in oklab, var(--clay) 78%, var(--hot)); }
+.brick:active { translate: 0 1px; }
+.brick[aria-pressed='true'], .brick.lead { background: linear-gradient(0deg, color-mix(in oklab, var(--hot) 88%, #a11c00), var(--hot) 55%, color-mix(in oklab, var(--hot) 70%, var(--gold))); color: var(--lit-ink); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--hot) 70%, #5a1000), 0 0 18px -6px var(--hot); }
+.brick.sq { width: 2.75rem; padding: 0; font-size: 1.4rem; flex: none; }
+.brick:disabled { opacity: 0.55; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 3px; }
+.row.mid { gap: 0.6rem; }
+.row.mid > .row { justify-content: center; }
+.chips .brick { font-size: 0.9375rem; font-weight: 550; min-height: 2.5rem; padding: 0.3rem 0.7rem; }
+.chips i { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 1px; margin-inline-end: 0.15em; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25); }
+.chips small { opacity: 0.75; font-size: 0.8125rem; }
+.even { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 34rem; }
+.even .brick { padding-inline: 0.2rem; }
+.steps { display: flex; align-items: center; gap: 0.6rem; max-width: 34rem; }
+.dhara input[type='range'] { appearance: none; -webkit-appearance: none; flex: 1; width: 100%; min-width: 0; height: 2.75rem; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+.dhara input[type='range']::-webkit-slider-runnable-track { height: 6px; border-radius: 1px; background: repeating-linear-gradient(90deg, var(--edge) 0 14px, transparent 14px 16px); }
+.dhara input[type='range']::-moz-range-track { height: 6px; border-radius: 1px; background: repeating-linear-gradient(90deg, var(--edge) 0 14px, transparent 14px 16px); }
+.dhara input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 1.5rem; height: 1.5rem; margin-top: -9px; border: 0; border-radius: 50% 50% 50% 0; rotate: 135deg; background: var(--hot); box-shadow: 0 0 14px var(--hot), inset -5px 5px 7px -3px var(--gold); }
+.dhara input[type='range']::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border: 0; border-radius: 50% 50% 50% 0; rotate: 135deg; background: var(--hot); box-shadow: 0 0 14px var(--hot); }
+.dhara input[type='date'] { font: 600 1rem/1.25 var(--text); min-height: 2.75rem; padding: 0.4rem 0.75rem; border: 0; border-radius: 3px; background: var(--clay); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--edge); }
+
+/* ---- the opening */
+.opening { position: relative; display: grid; justify-items: center; align-content: start; text-align: center; padding: 0.5rem 1rem 3.5rem; background: linear-gradient(#080b24, #0b0f33) !important; }
+.opening > * { position: relative; }
+.opening .stars { position: absolute; inset: 0; background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 78% 9%, #ffe9c4, transparent), radial-gradient(1.4px 1.4px at 62% 31%, #fff, transparent), radial-gradient(1px 1px at 31% 44%, #cfd6ff, transparent), radial-gradient(1.2px 1.2px at 88% 52%, #fff, transparent), radial-gradient(1px 1px at 47% 72%, #fff, transparent), radial-gradient(1.3px 1.3px at 19% 83%, #ffe9c4, transparent); background-size: 260px 240px, 310px 280px, 230px 330px, 290px 210px, 350px 300px, 270px 260px, 330px 310px; opacity: 0.85; }
+.opening .lead { font-size: 1.25rem; max-width: none; }
+.opening .about { max-width: 34rem; margin: 0.5rem 0 1.4rem; line-height: 1.6; text-wrap: pretty; }
+.bird { width: min(100%, 33rem); }
+.said { min-height: 1.6em; font-family: var(--verse); font-size: 1.375rem; color: var(--gold); }
+.altar { width: 100%; height: auto; overflow: visible; }
+.altar a { cursor: pointer; outline-offset: 4px; }
+.altar .clay { fill: color-mix(in oklab, var(--clay) 88%, var(--hot)); stroke: var(--edge); stroke-width: 1.4; }
+.altar .mortar { color: color-mix(in oklab, var(--edge) 34%, transparent); pointer-events: none; }
+.altar .fire { opacity: 0; transition: opacity 0.9s; }
+.altar text { font: 400 21px var(--verse); fill: var(--ink); paint-order: stroke; stroke: var(--clay); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
+.altar a:is(:hover, :focus-visible) .clay { fill: color-mix(in oklab, var(--clay) 45%, var(--hot)); }
+.altar .lit .fire { opacity: 1; }
+.altar .lit .mortar { color: #8d1f0588; }
+.altar .lit text { fill: #2a0d02; stroke: #ff9a45; }
+@media (prefers-reduced-motion: no-preference) {
+  .altar .lit .fire { animation: ember 3.4s ease-in-out calc(var(--n) * -0.7s) infinite; }
+  @keyframes ember { 50% { filter: brightness(1.22) saturate(1.1); } }
+  .opening .altar a { animation: lay 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) calc(0.15s + var(--n) * 0.09s) backwards; }
+  @keyframes lay { from { opacity: 0; transform: translateY(-14px); } }
+}
+
+/* ---- a chapter */
+.chapter { padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(3rem, 7vw, 5rem); scroll-margin-top: 0; }
+.chapter > * { width: var(--page); margin-inline: auto; }
+.chapter > header { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; margin-bottom: 1.5rem; }
+.chapter > header p { font-size: 1.125rem; line-height: 1.45; color: var(--mut); text-wrap: balance; }
+.svara { position: relative; width: 4.1rem; height: 3.1rem; border: 0; border-radius: 3px; cursor: pointer; font: 400 1.6rem/1 var(--verse); color: var(--lit-ink); background: linear-gradient(0deg, color-mix(in oklab, var(--hot) 88%, #a11c00), var(--hot) 55%, color-mix(in oklab, var(--hot) 70%, var(--gold))); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--hot) 70%, #5a1000); padding: 0.2rem 0 0; }
+.svara::after { content: ''; position: absolute; inset: 0; border-radius: 3px; border: 2px solid var(--hot); opacity: 0; }
+.svara.rung::after { animation: ring 0.9s ease-out; }
+@keyframes ring { from { opacity: 0.9; } to { opacity: 0; transform: scale(1.7, 1.9); } }
+.stage { min-height: 24rem; display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.stage .side, .stage .pair > *, .ganit > div { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.stage canvas { display: block; width: 100%; }
+.card { min-height: 7.5rem; }
+.card > p + h3, .card > h3 + p { margin-top: 0.15rem; }
+.card .where { display: flex; flex-wrap: wrap; gap: 0 0.9rem; color: var(--gold); font-weight: 650; }
+.card .where span { color: var(--mut); font-weight: 500; }
+.card h3 small { font: 500 0.9375rem var(--text); color: var(--gold); }
+.chapter > footer { margin-top: 2.5rem; display: grid; gap: 1.75rem; }
+blockquote { margin: 0; max-width: 46rem; }
+blockquote .mantra { color: var(--gold); }
+blockquote p + p { margin-top: 0.4rem; max-width: 40rem; line-height: 1.55; }
+cite { font-style: normal; color: var(--mut); font-size: 0.9375rem; }
+.clocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 3px; margin: 0; }
+.clocks > div { padding: 0.85rem 1rem 1rem; background: var(--clay); box-shadow: inset 0 4px 0 -1px color-mix(in oklab, var(--edge) 55%, transparent); border-radius: 3px; }
+.clocks dt { font-family: var(--verse); font-size: 1.25rem; line-height: 1.4; color: var(--gold); }
+.clocks dd { line-height: 1.5; text-wrap: pretty; }
+.chapter details { font-size: 0.9375rem; color: var(--mut); }
+.chapter summary { cursor: pointer; min-height: 2.5rem; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 0.25em; list-style: none; }
+.chapter summary::-webkit-details-marker { display: none; }
+@media (min-width: 52rem) {
+  .chapter > footer { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; }
+  .chapter > footer details { grid-column: 1 / -1; }
+  .stage .pair { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+}
+
+/* ---- the joints of the day */
+.sandhya { --p: 0.5; position: relative; height: clamp(13rem, 44svh, 24rem); overflow: hidden; }
+.sandhya svg { position: absolute; bottom: 0; left: 50%; translate: -50%; width: auto; max-width: none; height: 100%; aspect-ratio: 400 / 260; overflow: visible; } .sandhya .ground { min-width: 100%; }
+@media (min-width: 48rem) { .sandhya .west { left: 0; translate: none; } .sandhya .east { left: auto; right: 0; translate: none; } }
+.sandhya .orb { transform: translate(200px, calc(250px - var(--p) * 190px)); }
+.sandhya .disc { fill: #ffdf8a; } .sandhya .halo { fill: #ffb65a; opacity: 0.22; } .sandhya .halo.two { opacity: 0.35; }
+.sandhya .rays { stroke: #d8501c; stroke-width: 3; stroke-linecap: round; fill: none; transform: rotate(calc(var(--p) * 140deg)); }
+.sandhya .bird { fill: #45142f; opacity: 0.8; }
+.dawn.sandhya { background: linear-gradient(#0b0f33, #45215c 22%, #a93c56 48%, #f0825a 72%, #ffcdb0); } .dawn .hill { fill: #ffe6dd; } .dawn .far { fill: #d9706a; }
+.noon.sandhya { height: clamp(9rem, 26svh, 14rem); background: linear-gradient(#ffe6dd, #dcf0fb 80%); } .noon .orb { transform: translate(200px, calc(170px - var(--p) * 70px)); } .noon .disc { fill: #fff3c4; } .noon .halo { fill: #ffe08a; }
+.low.sandhya { height: clamp(10rem, 30svh, 16rem); background: linear-gradient(#dcf0fb, #f7ecc8 46%, #ffd982); } .low .orb { transform: translate(300px, calc(78px + var(--p) * 64px)); } .low .hill { fill: #ffe7a6; } .low .far { fill: #e3b85e; }
+.dusk.sandhya { background: linear-gradient(#ffe7a6, #ffae5c 26%, #e8584b 52%, #8c2c5e 74%); } .dusk .orb { transform: translate(200px, calc(58px + var(--p) * 150px)); } .dusk .disc { fill: #ffd06b; } .dusk .water { fill: #2f1347; } .dusk .hill { fill: #35123f; } .dusk .glint { stroke: #ffae5c; stroke-width: 2.6; stroke-linecap: round; opacity: calc(0.85 - var(--n) * 0.07); }
+.moon.sandhya { height: clamp(11rem, 34svh, 18rem); background: linear-gradient(#2f1347, #14123c 60%, #0a1033); } .moon .orb { transform: translate(280px, calc(170px - var(--p) * 110px)); } .moon .disc { fill: #fbf3dc; } .moon .halo { fill: #c9cdf5; opacity: 0.16; } .moon .water { fill: #060b22; } .moon .glint { stroke: #cfd6ff; stroke-width: 1.6; opacity: 0.4; translate: 80px 0; }
+.again.sandhya { background: linear-gradient(#060b22, #3a1c55 24%, #a93c56 50%, #f59a5a 78%, #ffc07c); } .again .hill { fill: #ffd9a8; } .again .far { fill: #d9806a; }
+@media (prefers-reduced-motion: no-preference) { .sandhya .glint { animation: glint 3s ease-in-out calc(var(--n) * -0.6s) infinite alternate; } @keyframes glint { to { transform: scaleX(0.72); transform-origin: 200px 0; } } }
+
+/* ---- 1 time */
+.round { width: min(100%, 27rem); margin-inline: auto; touch-action: pan-y; }
+.round.small { width: min(74vw, 19rem); }
+#kaal .side { justify-items: center; }
+#kaal .steps, #kaal .side > .row { width: 100%; justify-content: center; }
+.limbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.6rem, 1fr)); gap: 3px; margin: 0.9rem 0; }
+.limbs > div { padding: 0.5rem 0.75rem 0.65rem; background: var(--clay); border-radius: 3px; }
+.limbs dt, .facts dt { color: var(--mut); font-size: 0.875rem; }
+.limbs dd, .facts dd { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+#kaal .side .card { width: 100%; max-width: 44rem; }
+@media (min-width: 52rem) { #kaal .side:not([hidden]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 2.5rem; } #kaal .side > .row { grid-column: 1 / -1; } #kaal .side > .round { grid-row: span 2; } #kaal .card.mid { text-align: start; align-self: end; } #kaal .steps { align-self: start; } }
+/* ---- 2 Rigveda */
+.wall { touch-action: pan-y; cursor: crosshair; }
+.under { min-height: 5.4rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: 0.4rem 1.5rem; margin: 0.4rem 0 0; }
+#rig .card { min-height: 16rem; } #rig .card .mantra { font-size: 1.4rem; }
+/* ---- 3 recitation */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+.tile { border: 0; border-radius: 3px; min-height: 4rem; padding: 0.5rem 0.2rem 0.3rem; background: var(--clay); color: var(--ink); font: 400 clamp(1rem, 0.62rem + 1.75vw, 1.65rem)/1.7 var(--verse); box-shadow: inset 0 0 0 1.5px var(--edge); cursor: pointer; transition: background 0.12s; }
+.tile.on { background: var(--hot); color: var(--lit-ink); }
+.loom { max-width: 100%; }
+#shruti .stage > .soft { min-height: 3em; max-width: 38rem; }
+.lamps { margin-top: 1.5rem; border-radius: 3px; overflow: hidden; }
+#shruti .row .brick { flex: 0 1 auto; }
+/* ---- 4 tree */
+.tree { width: min(100%, 30rem); margin-inline: auto; height: auto; }
+.wood path { fill: none; stroke: #a5643f; stroke-linecap: round; transition: stroke 0.5s; }
+.wood .lit { stroke: var(--hot); }
+.leaf { cursor: pointer; } .leaf path { fill: #4f8a3c; stroke: #2f5c25; stroke-width: 1.2; transition: fill 0.3s; } .leaf text { fill: #fff; font: 600 12.5px var(--text); pointer-events: none; }
+.leaf.veda path { fill: #8d4a1f; stroke: #5b2b0d; } .leaf.layer path { fill: #b26a22; stroke: #6f3f0f; } .leaf.darshan path { fill: #1f7a6d; stroke: #0f4c44; } .leaf.upa path { fill: #7a7a1c; stroke: #4b4b0c; }
+.leaf:is(.on, :hover) path { fill: var(--hot); stroke: #7c1606; } .leaf:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .wood path { stroke-dasharray: 1; stroke-dashoffset: 1; } .grown .wood path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s ease-out var(--wait), stroke 0.5s; }
+  .leaf > g { transform: scale(0); } .grown .leaf > g { transform: none; transition: transform 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) var(--wait); } .grown .leaf > g path { animation: sway 4.5s ease-in-out calc(var(--sway) * -1) infinite alternate; }
+  @keyframes sway { from { rotate: -1.6deg; } to { rotate: 1.8deg; } }
+}
+/* ---- 5 numbers */
+.ganit { max-width: 46rem; } .ganit > div > p, .ganit > div > div > p { text-wrap: pretty; }
+.figure { width: 100%; height: auto; max-width: 34rem; } .figure text { font: 600 13px var(--text); fill: var(--ink); text-anchor: middle; }
+.figure .bricks { fill: var(--clay); stroke: var(--edge); stroke-width: 2; } .figure .thin { fill: none; stroke: var(--edge); stroke-width: 1.6; } .figure .rope { fill: none; stroke: var(--hot); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 9 3; } .figure .slim { stroke-width: 2.4; stroke-dasharray: none; stroke-linejoin: round; } .figure .dot { fill: var(--hot); }
+.digits { font-size: clamp(1.8rem, 1.2rem + 3vw, 2.8rem); letter-spacing: 0.01em; color: var(--mut); } .digits b { color: var(--hot); }
+.shloka { padding-inline-start: 1rem; border-inline-start: 6px solid var(--clay); } .shloka .mantra { font-size: 1.35rem; }
+.beats { display: flex; gap: 3px; min-height: 3.4rem; } .beats i { font-style: normal; display: grid; place-items: center; height: 3.4rem; border-radius: 3px; font: 400 1.7rem var(--verse); color: var(--lit-ink); background: var(--hot); } .beats .guru { width: 5rem; } .beats .laghu { width: 2.5rem; background: var(--gold); }
+.hill rect { fill: var(--clay); stroke: var(--edge); stroke-width: 1; } .hill .near { fill: color-mix(in oklab, var(--clay) 60%, var(--gold)); } .hill rect.on { fill: var(--hot); } .hill text.on { fill: var(--lit-ink); }
+.sutras { display: flex; flex-wrap: wrap; gap: 0.55rem; } .sutras > div { display: flex; gap: 2px; } .sutras button { min-width: 2.35rem; min-height: 2.6rem; padding: 0.2rem 0.3rem 0; border: 0; border-radius: 3px; background: var(--clay); color: var(--ink); font: 400 1.25rem var(--verse); cursor: pointer; } .sutras .mark { background: transparent; color: var(--hot); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--hot) 45%, transparent); } .sutras .on { background: var(--hot); color: var(--lit-ink); } .sutras .end { background: var(--ink); color: var(--bg); } .sutras .ready { box-shadow: inset 0 0 0 2px var(--hot); }
+#ganit .big b[lang] { font: 400 2.4rem var(--verse); color: var(--hot); }
+.coins { display: grid; gap: 6px; } .coins > div { display: flex; gap: 5px; min-height: 2.5rem; } .coins i { width: 2.4rem; height: 2.4rem; border-radius: 50%; transition: opacity 0.4s, scale 0.4s; } .coins .dhan { background: radial-gradient(circle at 34% 30%, #ffe9a6, #d79a12 70%); box-shadow: inset 0 0 0 2px #a86f00; } .coins .rina { box-shadow: inset 0 0 0 3px var(--mut); } .coins .met { opacity: 0.25; scale: 0.72; }
+.line { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: center; gap: 0.75rem; max-width: 34rem; }
+/* ---- 6 rites */
+.path { width: 100%; height: auto; } .path .way { fill: none; stroke: var(--line); stroke-width: 3; } .path .ground { stroke: var(--edge); stroke-width: 2; } .path .gone { fill: none; stroke: var(--hot); stroke-width: 3; }
+.ashram { fill: none; stroke-width: 11; stroke-linecap: butt; opacity: 0.55; } .ashram.a0 { stroke: #e0a100; } .ashram.a1 { stroke: #c5390f; } .ashram.a2 { stroke: #3f8a3a; } .ashram.a3 { stroke: #d9691a; } .key .ashram { stroke: none; opacity: 0.85; } .key .a0 { fill: #e0a100; } .key .a1 { fill: #c5390f; } .key .a2 { fill: #3f8a3a; } .key .a3 { fill: #d9691a; } .key text { font: 550 11.5px var(--text); fill: var(--ink); }
+.stop { cursor: pointer; } .stop circle { fill: var(--edge); } .stop.on circle { fill: var(--hot); } .touch, .stop .touch, .stop.on .touch { fill: transparent; } .path .sun { fill: #ffb52b; stroke: #c5390f; stroke-width: 2; } .path .glow { fill: #ffcf5a; opacity: 0.45; }
+.sign { fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 260; animation: trace 1.5s ease-out; } @keyframes trace { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
+/* ---- 7 seasons */
+.season { position: relative; border-radius: 3px; overflow: hidden; } .months { position: absolute; inset: 0; margin: auto; width: min(94%, 32rem); height: auto; max-height: 94%; touch-action: pan-y; cursor: grab; overflow: visible; } .months:active { cursor: grabbing; }
+.slice { cursor: pointer; } .slice path { fill: rgb(255 248 228 / 0.86); stroke: #7a3c12; stroke-width: 1.2; } .slice text { font: 650 13px var(--text); fill: #33190a; } .slice .long { font-size: 11px; } .slice .old { font: 400 12px var(--verse); fill: #8c2a0b; } .slice.on path { fill: #c5390f; } .slice.on text { fill: #fff6ea; } .slice:focus { outline: none; } .slice:focus-visible path { stroke: #0f2540; stroke-width: 3.5; }
+.inner { fill: rgb(51 25 10 / 0.8); } .ritu { font: 650 12.5px var(--text); fill: #ffe7a6; } .hub { fill: #33190a; } .spoke { stroke: #ffc861; stroke-width: 3; stroke-linecap: round; } .pin { fill: #c5390f; stroke: #fff6ea; stroke-width: 1.5; }
+.feast { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 2px solid var(--line); } .feast > p { display: flex; flex-wrap: wrap; gap: 0 0.8rem; } .feast > p b { font: 400 1.35rem/1.4 var(--verse); } .feast > p span { color: var(--mut); align-self: center; }
+.feast ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr)); gap: 3px; margin-top: 0.4rem; } .feast li { background: var(--clay); border-radius: 3px; padding: 0.4rem 0.75rem; line-height: 1.4; } #ritu .card { min-height: 24rem; }
+@media (min-width: 52rem) { #ritu .stage { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 2.5rem; } }
+/* ---- 8 temple */
+.temple { width: min(100%, 30rem); height: auto; margin-inline: auto; } .floor { stroke: var(--edge); stroke-width: 3; } .hall { fill: #d9a860; stroke: #9c6a2c; stroke-width: 1.2; opacity: 0.75; } .part { fill: #e2b26a; stroke: #7d4c17; stroke-width: 1.4; cursor: pointer; transition: fill 0.35s; } .part.garbha { fill: #2c1206; } .part.kalasha { fill: #c98a06; } .part.on { fill: #c5390f; stroke: #6b1804; } .part:hover { fill: #ee8a4a; } .part:focus-visible { outline: 3px solid var(--ink); } .courses { fill: none; stroke: #7d4c17; stroke-width: 0.9; opacity: 0.6; pointer-events: none; } .temple .glow { fill: #ffb347; opacity: 0.4; pointer-events: none; } .temple .fire { fill: #ffdf9a; pointer-events: none; }
+#mandir .part.garbha.on { fill: #7a1f08; } .walk { border-radius: 3px; overflow: hidden; touch-action: pan-y; cursor: ew-resize; max-width: 40rem; width: 100%; margin-inline: auto; } #mandir .side > .steps { margin-inline: auto; width: 100%; }
+/* ---- 9 and 10: maps */
+.map { width: 100%; height: auto; max-height: 44rem; overflow: visible; } .land { fill: var(--clay); stroke: var(--edge); stroke-width: 1.1; stroke-linejoin: round; } .river { fill: none; stroke: #6f9fe0; stroke-width: 1.3; stroke-linejoin: round; opacity: 0.55; transition: stroke-width 0.4s, opacity 0.4s; } .river.saraswati { stroke-dasharray: 1.5 5; stroke-linecap: round; stroke-width: 2; } .nadi .river { opacity: 0.85; stroke-width: 1.9; } .river.on { stroke: #bfe4ff !important; stroke-width: 4; opacity: 1; filter: drop-shadow(0 0 5px #6fb4ff); } .nadi .river.on { stroke-width: 4; } .reach { fill: none; stroke: transparent; stroke-width: 20; cursor: pointer; }
+.tag { font: 650 14.5px var(--text); fill: #fff; paint-order: stroke; stroke: var(--bg); stroke-width: 4.5px; stroke-linejoin: round; pointer-events: none; }
+.route { fill: none; stroke: var(--gold); stroke-width: 1.3; stroke-dasharray: 2 4; stroke-linecap: round; opacity: 0.8; } .spot { cursor: pointer; } .spot path { fill: var(--hot); stroke: var(--bg); stroke-width: 1; } .spot.on path { fill: #ffe39a; transform: scale(1.75); } .spot .touch { fill: transparent; }
+.lamp .glow { fill: #ffb347; opacity: 0.42; } .lamp path { fill: #8d4a1f; } .lamp .fire { fill: #ffe39a; }
+.dark .river { opacity: 0.32; } .web path { fill: none; stroke-width: 1.5; opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s, opacity 0.6s; } .web .lit { opacity: 0.55; stroke-dashoffset: 0; }
+.dhara .veda { --s: #ffd25c; } .dhara .shramana { --s: #7fd6e8; } .dhara .sangam { --s: #8fd68b; } .dhara .bhakti { --s: #ff8a5c; } .dhara .sikh { --s: #b9a5ff; } .web path { stroke: var(--s); } .voice { cursor: pointer; } .voice circle { fill: var(--edge); } .voice .touch { fill: transparent; } .voice .glow { fill: var(--s); opacity: 0; transition: opacity 0.6s; } .voice.lit circle:last-child { fill: var(--s); } .voice.lit .glow { opacity: 0.22; } .voice.on .glow { opacity: 0.6; } .voice.on circle:last-child { fill: #fff; r: 5.4px; }
+p.key { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.9375rem; } p.key i { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--s); margin-inline-end: 0.4em; }
+.card .line { display: block; font: 400 1.5rem/1.65 Tiro, Lines, Letters, serif; color: var(--gold); overflow-wrap: anywhere; } #bhakti .card { min-height: 15rem; }
+/* ---- 11 beyond */
+.sea { width: 100%; height: auto; background: radial-gradient(circle at 50% 40%, #0e2350, #071232 75%); border-radius: 3px; } .sea .land { fill: #26356b; stroke: #5b72b8; stroke-width: calc(0.7px * var(--k, 1)); } .road { fill: none; stroke: #8fa6e6; stroke-width: calc(1px * var(--k, 1)); stroke-dasharray: 1 3; opacity: 0.6; } .wake { fill: none; stroke: #ffcf6b; stroke-width: calc(1.6px * var(--k, 1)); stroke-linecap: round; } .port { cursor: pointer; } .port circle:last-child { fill: #ff9450; } .port.on circle:last-child { fill: #ffe39a; r: 2.6px; } .ship path { fill: #b26a22; } .ship .sail { fill: #fff3d6; } #paar .card { min-height: 9.5rem; }
+/* ---- 12 leaves */
+.desk { width: 100%; } .desk canvas { touch-action: none; cursor: grab; } #lipi .card { min-height: 6.5rem; max-width: 40rem; } .count { display: grid; gap: 0.8rem; margin-top: 1.5rem; } .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(1.15rem, 1fr)); gap: 3px; } .shelf i { height: 1.5rem; border-radius: 2px; background: var(--clay); box-shadow: inset 0 0 0 1px var(--edge); } .shelf.seen .lit { background: linear-gradient(#ffcf6b, #ff9450); box-shadow: 0 0 9px -1px #ff9450; transition: background 0.5s calc(var(--n) * 0.09s), box-shadow 0.5s calc(var(--n) * 0.09s); }
+.meter p { display: grid; grid-template-columns: minmax(0, 1fr) auto 4.6rem; gap: 0.9rem; align-items: baseline; } .meter b { font-size: 1.25rem; } .meter em { font-style: normal; text-align: end; color: var(--gold); font-weight: 650; } .meter > div { height: 0.7rem; margin-top: 0.25rem; background: var(--clay); border-radius: 2px; } .meter i { display: block; height: 100%; min-width: 2px; border-radius: 2px; background: linear-gradient(90deg, #ff9450, #ffcf6b); }
+
+/* ---- the end */
+.finish { padding: 1rem 1rem 4rem; display: grid; justify-items: center; text-align: center; gap: 1.1rem; background: linear-gradient(#ffd9a8, #ffe9cc) !important; overflow: hidden; } .finish .means { max-width: 38rem; line-height: 1.6; } .finish .left { font-weight: 600; } .finish .left:empty { display: none; } .onward { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; } .onward a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) { .flying .bird { animation: rise 7s cubic-bezier(0.45, 0, 0.3, 1); } @keyframes rise { 0% { transform: none; } 14% { transform: translateY(3%) scale(1.02); } 38% { transform: translate(13%, -9%) scale(0.62) rotate(7deg); } 58% { transform: translate(-17%, -20%) scale(0.34) rotate(-9deg); } 74% { transform: translate(9%, -30%) scale(0.16) rotate(6deg); opacity: 1; } 84% { transform: translate(0, -36%) scale(0.06); opacity: 0; } 85% { transform: none; opacity: 0; } 100% { transform: none; opacity: 1; } } .flying .altar text { opacity: 0; } .flying .altar { animation: beat 0.62s ease-in-out 9 alternate; } @keyframes beat { to { transform: scaleX(0.82) scaleY(1.05); } } }
+.flying .altar .fire { opacity: 1; }
+.night .yy-foot { margin-top: 0; }
+
+/* ---- always at hand, and never over the words: the altar, the chapter and the sound */
+.dock { position: sticky; z-index: 8; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; height: 3.1rem; padding: 0 max(0.4rem, calc(50% - 33rem)) 6px; background: #1a0f2e; color: #ffe9c4; }
+.dock button { display: inline-flex; align-items: center; gap: 0.35rem; min-width: 2.9rem; height: 2.75rem; padding: 0 0.6rem; border: 0; background: none; color: inherit; font: 650 0.9375rem var(--text); cursor: pointer; } .dock button:hover { background: #3a2358; } .dock .sound { justify-content: center; }
+.dock .now { flex: 1; min-width: 0; text-align: center; padding-top: 4px; font: 400 1.1875rem/1.3 var(--verse); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.course { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; } .course i { height: 5px; background: #4a3569; transition: background 0.6s; } .course .lit { background: #ff9a45; } .course .here { background: #ffe39a; }
+.chapter, .finish { scroll-margin-top: 3.1rem; }
+.dock svg { width: 1.9rem; height: 1.6rem; fill: #ff9a45; } .dock .off { fill: none; stroke: #ffe9c4; stroke-width: 3.4; stroke-linecap: round; } .dock [aria-pressed='true'] .off { display: none; } .dock [aria-pressed='false'] .bellbody { opacity: 0.55; }
+.plan { border: 0; border-radius: 4px; padding: 1rem 1.1rem 1.25rem; width: min(100% - 1.5rem, 30rem); max-height: calc(100dvh - 2rem); overflow: auto; color-scheme: dark; --bg: #0b0f33; --ink: #f4efff; --mut: #bdb7e0; --clay: #1d2356; --edge: #4d549b; --hot: #ff9a45; --gold: #ffc861; --lit-ink: #2a0d02; background: var(--bg); color: var(--ink); box-shadow: 0 0 0 1.5px var(--edge); }
+.plan::backdrop { background: rgb(6 8 30 / 0.7); } .plan .close { float: inline-end; } .plan ol { margin: 0.75rem 0 0; padding: 0; list-style-position: inside; columns: 2; column-gap: 1rem; } .plan li { break-inside: avoid; } .plan li a { display: inline-flex; align-items: center; min-height: 2.6rem; font-weight: 600; text-decoration: none; color: inherit; line-height: 1.25; } .plan li a:hover { text-decoration: underline; }
+@media (max-width: 26rem) { .plan ol { columns: 1; } }

@@ -4,6 +4,7 @@ import Chart from '../../components/Chart.astro';
 import Icon from '../../components/Icon.astro';
 import Ranges from '../../components/Ranges.astro';
 import Steps from '../../components/Steps.astro';
+import Stream from '../../components/Stream.astro';
 import Page from '../../layouts/Page.astro';
 import { allExhibits, ERAS, short, titleOf } from '../../lib/before';
 import { allTopics, dye } from '../../lib/chapters';
@@ -65,6 +66,7 @@ const all = await allExhibits();
       <h3>{w.archives}</h3>
       <ul>{data.archives.map((a) => <li><a href={a.url}><b>{tr(a.name)}</b><small>{tr(a.plain)}</small></a></li>)}</ul>
     </div>
+    <div class="water"><Stream lang={lang} /></div>
   </section>
 </Page>
 <style>
@@ -108,7 +110,8 @@ const all = await allExhibits();
   .now small { font-size: 0.8125rem; }
   .now :global(.icon) { font-size: 1.05rem; }
   .now:hover b { text-decoration: underline; }
-  .end { background: var(--bg); color: var(--ink); padding: 1rem 0 4rem; margin-bottom: -4rem; }
+  .end { background: var(--bg); color: var(--ink); padding: 1rem 0 0; margin-bottom: -4rem; }
+  .water { padding-top: 3.5rem; }
   .end p { max-width: 52ch; margin-top: 0.3rem; }
   .end h3 { margin: 2rem 0 0.5rem; font-size: 1.125rem; }
   .end ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.5rem; }

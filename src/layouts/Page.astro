@@ -7,15 +7,15 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { titleOf } from '../lib/fonts';
 import { nameSize, type Lang } from '../lib/i18n';
-interface Props { lang: Lang; path: string; title?: string; description: string; picture: string; home?: boolean }
-const { lang, path, home, ...rest } = Astro.props;
+interface Props { lang: Lang; path: string; title?: string; description: string; picture: string; home?: boolean; langs?: Lang[]; night?: boolean }
+const { lang, path, home, langs, night, ...rest } = Astro.props;
 const title = titleOf(lang);
 ---
 <!doctype html>
 <html lang={lang} style={`--name:${nameSize(lang)};--lh:${title.lines};--size:${title.size}`}>
-  <head><Head lang={lang} path={path} {...rest} /></head>
-  <body>
-    <div class="sheet"><Header lang={lang} path={path} home={home} /></div>
+  <head><Head lang={lang} path={path} langs={langs} {...rest} /></head>
+  <body class:list={{ night }}>
+    <div class="sheet"><Header lang={lang} path={path} home={home} langs={langs} /></div>
     <main id="main"><slot /></main>
     <div class="sheet"><Footer lang={lang} /></div>
   </body>

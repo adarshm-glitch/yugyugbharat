@@ -10,6 +10,8 @@
   "beforePlain": {"hi": "1950 से पहले के साढ़े तीन सौ वर्ष", "en": "The 350 years before 1950"},
   "beforeLine": {"hi": "सीढ़ी-सीढ़ी नीचे उतरिए, अकबर के समय तक", "en": "Go down step by step, as far as Akbar’s time"},
   "beforeDescription": {"hi": "1950 से पहले के साढ़े तीन सौ वर्ष अंकों में: अकबर के प्रांत, कंपनी का कर और व्यापार, ब्रिटिश राज की जनगणना, रेल, डाक, वर्षा और अकाल।", "en": "The 350 years before 1950 in figures: Akbar’s provinces, the Company’s taxes and trade, and the census, railways, post, rains and famines of the British Raj."},
+  "stream": {"hi": "सनातन धारा", "en": "The Eternal Stream"},
+  "streamPlain": {"hi": "वेदों से आज तक, एक दिन की यात्रा", "en": "From the Vedas to today, in the course of one day"},
   "homeLink": {"hi": "पहला पन्ना", "en": "First page"},
   "open": {"hi": "देखिए", "en": "Open"},
   "since": {"hi": "मेरे समय से", "en": "In My Time"},

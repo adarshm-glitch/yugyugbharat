@@ -1,5 +1,6 @@
 ---
 import Below from '../../components/Below.astro';
+import Stream from '../../components/Stream.astro';
 import Lane from '../../components/Lane.astro';
 import Mark from '../../components/Mark.astro';
 import Ruler from '../../components/Ruler.astro';
@@ -36,6 +37,7 @@ const topics = await allTopics();
     </div>
     <Ruler bleed />
     <Below lang={lang} />
+    <Stream lang={lang} />
   </div>
 </Page>
 <style>

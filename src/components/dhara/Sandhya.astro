@@ -1,0 +1,28 @@
+---
+// The joints of the day, when the sky changes: dawn, noon, evening, moonrise, and dawn again.
+interface Props { kind: 'dawn' | 'noon' | 'low' | 'dusk' | 'moon' | 'again' }
+const { kind } = Astro.props;
+const again = kind === 'dawn' || kind === 'again', water = kind === 'dusk' || kind === 'moon';
+const birds = [[60, 60, 1], [92, 44, 0.8], [118, 66, 0.7], [286, 52, 0.9], [312, 70, 0.7]];
+---
+<div class={`sandhya ${kind}`} aria-hidden="true">
+  <svg viewBox="0 0 400 260">
+    {kind !== 'moon' && (
+      <g class="orb">
+        <circle class="halo" r="92" /><circle class="halo two" r="62" /><circle class="disc" r="40" />
+        <g class="rays">{Array.from({ length: 12 }, (_, i) => <path d="M0 -14V-38" transform={`rotate(${i * 30})`} />)}<circle r="12" /></g>
+      </g>
+    )}
+    {kind === 'moon' && <g class="orb"><circle class="halo" r="70" /><path class="disc" d="M10 -34A36 36 0 1 0 34 14A30 30 0 1 1 10 -34Z" /></g>}
+    {again && birds.map(([x, y, s]) => <path class="bird" d="M-11 -3Q-5 -9 0 0Q5 -9 11 -3Q5 -5 0 3Q-5 -5 -11 -3Z" transform={`translate(${x} ${y}) scale(${s})`} />)}
+  </svg>
+  {kind !== 'noon' && (
+    <svg class="ground" viewBox="0 0 400 260" preserveAspectRatio="none">
+      {again && <><path class="hill far" d="M0 206C50 176 96 196 142 182C196 166 232 198 288 180C334 166 370 188 400 178V262H0Z" /><path class="hill" d="M0 232C64 208 120 236 190 222C260 208 318 236 400 214V262H0Z" /></>}
+      {kind === 'low' && <><path class="hill far" d="M0 220C70 198 150 226 230 208C300 194 352 214 400 204V262H0Z" /><path class="hill" d="M0 244C90 228 200 250 400 232V262H0Z" /></>}
+      {water && <rect class="water" y="188" width="400" height="74" />}
+    </svg>
+  )}
+  {water && <svg viewBox="0 0 400 260">{Array.from({ length: 9 }, (_, i) => <path class="glint" d={`M${200 - 62 + i * 5.4} ${196 + i * 7.4}H${200 + 62 - i * 5.4}`} style={`--n:${i}`} />)}</svg>}
+  {kind === 'dusk' && <><svg class="west" viewBox="0 0 400 260"><path class="hill" d="M0 189V150h16v-9h9v9h13v-22l9-16l9 16v22h15v-12h12v12h16V189Z" /></svg><svg class="east" viewBox="0 0 400 260"><path class="hill" d="M400 189V160h-22v-10h-10v10h-14v-30l-10-20l-10 20v30h-13v-8h-13v8h-20V189Z" /></svg></>}
+</div>

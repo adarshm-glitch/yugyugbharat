@@ -1,11 +1,11 @@
 ---
 import Icon from './Icon.astro';
 import { language, LANGUAGES, to, words, type Lang } from '../lib/i18n';
-interface Props { lang: Lang; path: string; home?: boolean }
-const { lang, path, home = false } = Astro.props;
+interface Props { lang: Lang; path: string; home?: boolean; langs?: Lang[] }
+const { lang, path, home = false, langs } = Astro.props;
 const t = words(lang);
 const links = [['/yug/', t.history], ['/today/', t.today], ['/since/', t.sinceNav]] as const;
-const here = (href: string) => path === href || (href === '/yug/' && (path === '/before/' || path.startsWith('/topics/')));
+const here = (href: string) => path === href || (href === '/yug/' && (path === '/before/' || path === '/dhara/' || path.startsWith('/topics/')));
 ---
 <a class="skip" href="#main">{t.skip}</a>
 <header class="yy-top">
@@ -18,7 +18,7 @@ const here = (href: string) => path === href || (href === '/yug/' && (path === '
   <details class="yy-lang">
     <summary aria-label={`${t.languages}: ${language(lang).name}`}><Icon name="languages" />{home && <span>{language(lang).name}</span>}</summary>
     <ul>
-      {LANGUAGES.map((l) => <li><a href={to(l.code, path)} lang={l.code} hreflang={l.code} aria-current={l.code === lang ? 'true' : undefined}>{l.name}</a></li>)}
+      {LANGUAGES.filter((l) => !langs || langs.includes(l.code)).map((l) => <li><a href={to(l.code, path)} lang={l.code} hreflang={l.code} aria-current={l.code === lang ? 'true' : undefined}>{l.name}</a></li>)}
     </ul>
   </details>
 </header>

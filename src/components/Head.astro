@@ -1,8 +1,8 @@
 ---
 import { language, LANGS, words, to, type Lang } from '../lib/i18n';
 import { fontsOf } from '../lib/fonts';
-interface Props { lang: Lang; path: string; title?: string; description: string; picture: string }
-const { lang, path, title, description, picture } = Astro.props;
+interface Props { lang: Lang; path: string; title?: string; description: string; picture: string; langs?: Lang[] }
+const { lang, path, title, description, picture, langs = LANGS } = Astro.props;
 const t = words(lang);
 const full = title ? `${title} | ${t.site}` : `${t.site}: ${t.tagline}`;
 const abs = (p: string) => new URL(p, Astro.site).href;
@@ -13,7 +13,7 @@ const { css, preload } = fontsOf(lang);
 <title>{full}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={abs(to(lang, path))} />
-{LANGS.map((l) => <link rel="alternate" hreflang={l} href={abs(to(l, path))} />)}
+{langs.map((l) => <link rel="alternate" hreflang={l} href={abs(to(l, path))} />)}
 <link rel="alternate" hreflang="x-default" href={abs(to('hi', path))} />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={t.site} />

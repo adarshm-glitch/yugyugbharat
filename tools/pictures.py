@@ -58,6 +58,10 @@ def small(picture):
     """Few flat colours need no more than a palette: a tenth of the weight, the same picture."""
     return Image.open(io.BytesIO(picture)).convert('RGB').quantize(96, dither=Image.Dither.NONE)
 
+DHARA = '''body > header, .yy-head, .about, .said, .opening .row, .dock { display: none !important }
+.opening { position: fixed !important; z-index: 99; inset: 0; grid-template-columns: 1.02fr 1fr; grid-template-rows: 1fr auto auto 1fr; justify-items: start !important; text-align: start !important; column-gap: 2.5rem; padding: 0 4.5rem !important }
+.opening h1 { grid-area: 2 / 1; font-size: 104px !important; line-height: 1.15 !important } .opening .lead { grid-area: 3 / 1; font-size: 32px !important; margin-top: 18px !important; color: #ffc861 } .opening .bird { grid-area: 1 / 2 / 5 / 3; align-self: center; width: 100% !important }'''
+
 
 def main():
     langs = sys.argv[1:] or LANGS
@@ -85,6 +89,13 @@ def main():
                 page.evaluate('document.fonts.ready')
                 page.wait_for_timeout(250)
                 small(page.screenshot()).save(OUT / f'{lang}-{name}.png', optimize=True)
+            if (ROOT / 'dist' / root.strip('/') / 'dhara').exists():  # the page of the Vedas has a picture of its own, all bricks alight
+                page.goto(f'{base}{root}dhara/')
+                page.add_style_tag(content=DHARA)
+                page.evaluate("document.querySelectorAll('.altar [data-brick]').forEach((b) => b.classList.add('lit'))")
+                page.evaluate('document.fonts.ready')
+                page.wait_for_timeout(700)
+                small(page.screenshot()).save(OUT / f'{lang}-dhara.png', optimize=True)
         icon = browser.new_page(viewport={'width': 180, 'height': 180})
         svg = (ROOT / 'public' / 'favicon.svg').read_text().replace('rx="12"', 'rx="0"')
         icon.set_content(f'<body style="margin:0">{svg}</body>')
