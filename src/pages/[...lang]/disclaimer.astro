@@ -1,0 +1,28 @@
+---
+// The legal disclaimer: whose site this is, that it can be wrong, and who answers for what is done with it. Its short form is in the footer of every page.
+import Page from '../../layouts/Page.astro';
+import { everyLanguage, to, words } from '../../lib/i18n';
+export const getStaticPaths = everyLanguage;
+const { lang } = Astro.props;
+const t = words(lang);
+const l = t.legal;
+---
+<Page lang={lang} path="/disclaimer/" title={l.title} description={l.description} picture="home">
+  <div class="sheet law">
+    <h1 class="title">{l.title}</h1>
+    <h2>{l.own}</h2>
+    <p>{l.ownText}</p>
+    <h2>{l.errors}</h2>
+    <p>{l.errorsText}</p>
+    <h2>{l.check}</h2>
+    <p>{l.checkText}</p>
+    <p><a href={to(lang, '/sources/')}>{t.sources}: {t.sourcesLine}</a></p>
+    <h2>{l.duty}</h2>
+    <p>{l.dutyText}</p>
+  </div>
+</Page>
+<style>
+  .title { margin-top: 1rem; }
+  h2 { margin-top: 2rem; font-size: 1.375rem; line-height: 1.35; }
+  p { margin-top: 0.35rem; max-width: 60ch; font-size: 1.125rem; line-height: 1.65; }
+</style>

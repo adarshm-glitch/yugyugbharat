@@ -12,12 +12,15 @@ const links = [...ERAS.map((id) => [eraLink(lang, id).href, t.eras[id].name]), .
 ---
 <footer class="yy-foot">
   <nav aria-label={t.site}>{links.map(([href, label]) => <a href={href}>{label}</a>)}</nav>
+  <a class="law" href={to(lang, '/disclaimer/')}>{t.legal.title}</a>
   <p>{t.footer}</p>
   {language(lang).review && <p>{t.review}</p>}
 </footer>
 <style>
   .yy-foot { font-family: var(--text); line-height: 1.5; margin-top: 4rem; padding: 1rem 0 5.5rem; border-top: 1px solid var(--line); color: var(--mut); font-size: 0.875rem; }
   .yy-foot p { margin: 0.5rem 0 0; max-width: 62ch; }
+  .law { margin-top: 0.75rem; text-decoration: underline; text-underline-offset: 0.25em; }
+  .law + p { margin-top: 0; }
   nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
   a { color: var(--ink); font-weight: 550; display: inline-flex; align-items: center; min-height: 2.5rem; text-decoration: none; }
   a:hover { text-decoration: underline; }
